@@ -1,0 +1,315 @@
+/* Lineborn v1.4 "Arena" — playful monster-battler look, drawn from scratch.
+   Thick ink outlines, solid offset shadows, rounded shapes, a bright meadow field, round friendly type.
+   No third-party artwork or marks. Loaded last. Roll back: remove the <link> to theme.css. */
+/* Єдиний шрифт гри, для всього тексту. Одне накреслення на всі ваги, щоб браузер не малював штучний жирний */
+@font-face{font-family:"Lineborn Display";font-weight:100 900;font-display:swap;src:url(fonts/lineborn-display-400-normal.woff2) format("woff2")}
+
+:root{
+  --ui:"Lineborn Display","Segoe UI",system-ui,sans-serif;--display:var(--ui);
+
+}
+body{font-family:var(--ui);font-weight:700;
+  }
+
+button,input,select,textarea{font-family:var(--ui)}
+
+/* ---------- header ---------- */
+
+header>span{color:var(--saffron);font-weight:900;letter-spacing:.08em}
+
+/* ---------- buttons: chunky, press down ---------- */
+button,button:not(.card):not(.empty):not(.pile){
+  background:#3a58cf;color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:var(--pop);font-weight:900;letter-spacing:.01em;
+  transform:none;transition:background-color .12s var(--ease-out),transform .08s var(--ease-out),box-shadow .08s var(--ease-out)}
+button:not(.card):not(.empty):not(.pile):active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.5;box-shadow:0 2px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){
+  button:not(.card):not(.empty):not(.pile):not(:disabled):hover{background:var(--saffron);border-color:var(--ink);color:#2a1f00;box-shadow:var(--pop);transform:translateY(-1px)}
+}
+button.action-ready:not(.card):not(.empty):not(.pile),#endTurn.action-ready{background:var(--saffron);border-color:var(--ink);color:#2a1f00;box-shadow:var(--pop)}
+
+.menu-buttons{gap:14px}
+.menu-buttons button{font-size:22px;padding:14px 18px;border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+.menu-buttons button:nth-child(1){background:#3a58cf}
+.menu-buttons button:nth-child(2){background:#27a966}
+.menu-buttons button:nth-child(3){background:#e5465f}
+.menu-buttons button:nth-child(4){background:#8a58d8}
+.menu-buttons button:nth-child(5){background:#5568a8}
+.menu-buttons button:not(:disabled):hover{background:var(--saffron)}
+
+/* ---------- panels ---------- */
+.table-layout #phaseBar,.action-journal,#scorePanel,#weaponPopup,.game-hints,dialog,#targetPrompt,#coinDialog,
+.release-notes,.deck-builder,.collection-tile,.rules-doc section,.storm-banner,.class-info-note,.class-advantage{
+  background:var(--graphite-2);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink)}
+
+.release-notes-label{font-weight:900}
+.combo-status{background:var(--graphite-3);border:2px solid var(--ink);border-radius:12px}
+
+/* ---------- the field: a bright meadow ---------- */
+.arena{
+  box-shadow:0 7px 0 var(--ink)}
+
+.slot .empty,.slot button.empty,button.empty{color:#fff;background:transparent!important;box-shadow:none!important;border:0!important}
+
+.rest-section{border-top:2px solid #ffffff55}
+.pile{background:var(--graphite-2);border:3px solid var(--ink);border-radius:14px;box-shadow:var(--pop)}
+
+/* ---------- cards ---------- */
+.card{border:3px solid var(--ink);border-radius:13px;
+  background-image:linear-gradient(180deg,#ffffff2e 0,transparent 38%)}
+
+.card .card-art{border-radius:9px;}
+.card .card-heading strong{font-weight:900}
+.card.selected,.card.bond-glow,#hand .card.bond-glow{outline:4px solid var(--saffron);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){
+
+}
+.card-pile[data-back] .pile-layer,.card-pile[data-back] .pile-top{border:2px solid var(--ink);border-radius:10px}
+.card-pile[data-back] .pile-top b{border:3px solid var(--ink);font-weight:900}
+.card-pile[data-back] .pile-top>span:last-child{background:var(--ink);border:0;font-weight:800}
+
+/* ---------- targeting ---------- */
+.drag-valid{outline:4px solid #fff!important;outline-offset:2px}
+.opponent .drag-valid,.opponent .slot.target-ready{outline:4px solid var(--rose)!important;border-color:var(--rose)}
+.drag-over{outline:4px solid var(--saffron)!important}
+
+/* ---------- phase ball, toasts, banner ---------- */
+.phase-station{font-weight:900}
+.phase-track{height:4px;margin-top:-2px}
+#phaseNumber,.fit-content #phaseNumber{font-weight:900}
+.turn-banner span{font-weight:900}
+
+/* ---------- collection ---------- */
+.collection-tools input,.collection-tools select,body input[type="text"],body select{font-weight:700}
+.collection-tile{padding:10px 10px 12px}
+.collection-set-heading{font-weight:900}
+.collection-set-dot{border:2px solid var(--ink)}
+
+/* ---------- rules ---------- */
+.rules-doc section{margin:0 0 16px}
+
+.rules-doc .rule-steps>li{border:2px solid var(--ink);border-radius:14px;background:var(--graphite-3)}
+
+/* ---------- scrollbars ---------- */
+*{scrollbar-color:var(--rule) var(--graphite)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:var(--rule);border:3px solid var(--graphite);border-radius:8px}
+::-webkit-scrollbar-track{background:var(--graphite)}
+
+/* score panel docked under the journal */
+#scorePanel.score-docked{position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;margin-top:10px}
+
+/* ================= v1.5 ================= */
+/* static header and background */
+header{position:sticky;top:0;z-index:60}
+
+/* field colour themes */
+html[data-field="night"]{--field:#2a4380;}
+html[data-field="sand"]{--field:#c9a45c;}
+html[data-field="ocean"]{--field:#2c97b0;}
+body.hide-pos .slot::after{display:none}
+@media (min-width:900px){
+ html[data-card-size="s"]{--card-w:clamp(70px,8.6vw,92px)!important;}
+ html[data-card-size="l"]{--card-w:clamp(96px,12vw,128px)!important;--card-h:178px!important}
+}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+
+/* one frame for every slot; P1 / P1w get the card-back crystal frame */
+
+.side .top .pair .slot .card{border-radius:10px}
+
+/* the whole table is one joined panel */
+.table-layout{gap:0!important;overflow:hidden;align-items:stretch!important;}
+.table-layout>.turn-column{align-self:stretch!important;padding:12px;border-right:4px solid var(--ink)}
+.table-layout>.arena{border:0!important;margin:0!important}
+.table-layout>.hand-section{border-radius:0!important;}
+
+.action-journal{flex:1 1 auto;min-height:0}
+
+/* opponent: hand fan, deck and discard like the player's */
+.opponent{position:relative}
+
+.opp-hand-card{display:block;border:2px solid var(--ink);background:url(backs/colab.png) center/100% 100% no-repeat;
+  }
+
+.opp-hand b{font-weight:900;}
+
+.opp-fly{background:url(backs/colab.png) center/100% 100% no-repeat;border:2px solid var(--ink);border-radius:6px;box-shadow:0 6px 12px #0006}
+.opponent .piles .card-pile{cursor:default}
+
+/* deck: the top card sits right on the stack; hover = spinning hop */
+.card-pile[data-back]{perspective:700px}
+
+.card-pile[data-back] .pile-top{transform-style:preserve-3d}
+
+/* phase ball track runs the full width so the ball can roll out and back in */
+#phaseToken,.fit-content #phaseToken{width:100%!important;max-width:100%;flex:1 1 auto!important;min-width:108px;overflow:hidden;height:40px!important}
+.phase-track{left:0;right:0}
+
+/* black icons -> white, background dropped */
+.type-icon,.empty .type-icon{object-fit:contain;}
+
+/* text must never run over frames */
+
+.card-number{flex:0 0 auto;white-space:nowrap}
+.class-info-note,.class-advantage,.rules-doc p,.rules-doc li,.release-notes p,.game-hints span,dialog p,dialog label,.setting{overflow-wrap:anywhere;word-break:normal}
+.class-info-note,.class-advantage{padding:10px 14px!important;margin:8px 0!important;box-sizing:border-box;max-width:100%}
+.game-hints{box-sizing:border-box;padding:12px 16px}
+.combo-status,#scorePanel>*,.turn-column>*{min-width:0;overflow-wrap:anywhere}
+
+/* hints glide between targets */
+#gameHints{transition:left .55s cubic-bezier(.77,0,.175,1),top .55s cubic-bezier(.77,0,.175,1)}
+
+/* rules as foldable sections */
+.rules-tools{display:flex;gap:8px;margin:0 0 12px}
+.rules-tools button{padding:6px 12px;font-size:14px}
+.rules-doc details.rule-sec{margin:0 0 12px;background:var(--graphite-2);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);overflow:hidden}
+.rules-doc details.rule-sec>summary{cursor:pointer;list-style:none;padding:12px 16px;font-family:var(--display);font-size:18px;font-weight:900;display:flex;align-items:center;gap:10px}
+.rules-doc details.rule-sec>summary::-webkit-details-marker{display:none}
+.rules-doc details.rule-sec>summary::before{content:"▶";font-size:12px;transition:transform .2s var(--ease-out)}
+.rules-doc details.rule-sec[open]>summary::before{transform:rotate(90deg)}
+.rules-doc details.rule-sec>summary:hover{background:#ffffff10}
+.rules-doc .rule-body{padding:2px 18px 14px}
+.rules-doc details.rule-sec{border-color:var(--ink)}
+
+/* settings */
+.settings-extra{display:grid;gap:8px;margin:12px 0}
+.settings-extra h3{margin:8px 0 0;font-size:16px}
+.setting-select{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setting-select select{min-width:140px;}
+.settings-reset{justify-self:start;margin-top:6px}
+/* opponent hand: left column of the opponent field, never over P1 */
+.opp-hand{align-content:flex-start;row-gap:4px;padding:0}
+
+.opp-hand b{width:max-content}
+/* opponent hand sits left of the P1 pair */
+.opponent .top .pair{position:relative}
+.opp-hand{flex-direction:row}
+
+.rules-doc details.rule-sec{padding:0!important;min-height:0!important;height:auto!important}
+.rules-doc details.rule-sec:not([open]){padding:0!important}
+.rules-doc details.rule-sec>summary{margin:0!important}
+/* ===== v1.5.1 ===== */
+/* menu is static: no page scroll, news scroll inside their own panel */
+html:has(#mainMenu:not([hidden])),body:has(#mainMenu:not([hidden])){overflow:hidden;height:100vh}
+#mainMenu{height:calc(100vh - 56px)!important;min-height:0!important;overflow:hidden}
+
+.menu-kicker{display:none!important}
+
+/* deck: plain stack, no hop, top card flush */
+@media (hover:hover) and (pointer:fine){.card-pile[data-back]:not(:disabled):hover .pile-top{animation:none!important;transform:none!important}}
+.card-pile.deck-bump .pile-top{animation:none!important}
+.card-pile[data-back] .pile-layer{transform:translate(calc(var(--layer)*1px),calc(var(--layer)*1px)) rotate(0deg)!important}
+.card-pile[data-back] .pile-top{box-shadow:none!important}
+
+/* no crystals: plain card-back style frame for P1/P1w */
+
+.slot::after{bottom:-27px!important;z-index:2}
+
+/* icons: white lines on transparent, bigger and proportional */
+.type-icon,.empty .type-icon{background:none!important;width:26px!important;height:26px!important;vertical-align:-6px;opacity:1}
+
+/* card header: name + type on the left, number + class glyph on the right, never overlapping */
+.card-heading{display:flex!important;align-items:flex-start;gap:6px;min-width:0}
+.card-title-stack{display:flex!important;flex-direction:column!important;min-width:0;flex:1 1 0;overflow:hidden}
+.card-title-stack>strong{display:block;white-space:normal!important;overflow:hidden;text-overflow:ellipsis;line-height:1.1;max-height:2.3em;overflow-wrap:anywhere}
+.card-title-stack>.hero-traits{display:block;margin:1px 0 0;padding:0;white-space:normal}
+.card-id-stack{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.card-id-stack .hero-class-line{display:flex;margin:0;padding:0}
+.card-id-stack .hero-class-line svg{width:16px;height:16px}
+.card>.hero-traits{display:none}
+.card-rarity,.card .card-rarity{color:#fff!important;text-shadow:0 1px 0 #0a0f2c}
+.card .card-art{position:relative;z-index:0}
+
+/* never clip text */
+.item-description,.weapon-bonus{overflow:visible!important;text-overflow:clip!important;font-size:10px;line-height:1.2;-webkit-line-clamp:unset!important;display:block!important;max-height:none!important}
+.hand-section .card,#rest .card{height:var(--card-h)!important;min-height:0}
+
+/* rounded dialogs */
+dialog{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+dialog{scrollbar-gutter:auto}
+dialog ::-webkit-scrollbar-track,dialog::-webkit-scrollbar-track{margin:14px 0;background:transparent}
+
+/* header gear */
+.gear-button{display:inline-grid;place-items:center;margin-left:12px;vertical-align:middle}
+
+.gear-button:hover svg{transform:rotate(90deg)}
+header>.gear-button{align-self:center}#mainMenu{justify-content:center;gap:clamp(4px,1.2vh,12px)!important;padding:8px 20px!important}
+#mainMenu .menu-logo{height:clamp(70px,17vh,190px)!important}
+
+/* deck: no label and no count on the pile */
+.card-pile[data-back] .pile-top b,.card-pile[data-back] .pile-top>span:last-child{display:none!important}
+
+/* deck: exactly three cards (top + two below) */
+.card-pile[data-back] .pile-layer:nth-child(n+3){display:none!important}
+
+/* deck: three cards evenly spaced (0 / 6 / 12 px, same step on both axes) */
+
+.card-pile[data-back] .pile-layer:nth-child(1){filter:brightness(.72)}
+.card-pile[data-back] .pile-layer:nth-child(2){filter:brightness(.86)}
+
+/* deck: three cards, small even steps (0 / 3 / 6 px) */
+.card-pile[data-back]{margin-right:6px;margin-bottom:6px}
+.card-pile[data-back] .pile-layer:nth-child(1){transform:translate(6px,6px) rotate(0deg)!important}
+.card-pile[data-back] .pile-layer:nth-child(2){transform:translate(3px,3px) rotate(0deg)!important}
+.card-type-icon{filter:drop-shadow(0 1px 0 #0a0f2c)!important}
+
+.fit-content .card-type-icon{width:14px!important;height:14px!important}
+
+/* stat row: text and icon share one centre line and equal 6px corner insets */
+.card .stat{display:flex;align-items:center;height:19px;line-height:19px;padding:0!important;margin:0!important}
+.card-type-icon{bottom:7px!important;width:17px!important;height:17px!important}
+.card-type-icon{right:4px!important}
+
+/* weapon ability text lives only in the tooltip and the right-click inspector */
+.card .weapon-bonus{display:none!important}
+
+/* tooltip in the game's style */
+#bonusTooltip{
+  font-family:var(--ui)!important;font-weight:800;max-width:280px;overflow-wrap:anywhere;
+  }
+/* opponent hand sits right under the OPPONENT label */
+
+.opp-hand b{flex:0 0 auto!important;}
+
+/* hand cards = field card size */
+#hand .card,#hand .card.type-hero,#hand .card.type-weapon,#hand .card.type-item{width:var(--hw,var(--card-w))!important;height:var(--hh,var(--card-h))!important;flex:0 0 var(--hw,var(--card-w))!important;min-width:0}
+
+/* card inspector: the card lifts, grows and turns over (back = full-bleed art + info panel) */
+
+.ip-face{display:flex;flex-direction:column;width:100%;height:100%;background:#fff;border:4px solid var(--ink);overflow:hidden;text-align:left;cursor:default}
+.ip-face .ip-art{flex:1 1 0;min-height:0;width:100%;object-fit:contain;background:#fff;padding:8px 8px 0}
+.ip-face .ip-noart{display:grid;place-items:center;font-size:64px;}
+.ip-face .ip-info{flex:0 0 auto;padding:12px 16px 14px;background:#262528;color:#fff;border-top:4px solid var(--ink)}
+.ip-face.is-item .ip-info{background:#3a2410}
+.ip-face h3{margin:0;font-weight:900;}
+.ip-face p{font-weight:700;overflow-wrap:anywhere}
+.ip-face .ip-sub{margin-top:4px;font-size:13px;}
+
+/* inspector v2: transform-only animation, shadows on faces, matching radii */
+
+.ip-face{border-radius:22px;border-width:4px}
+
+/* inspector: the real card turns over; its original content is hidden while the back face shows */
+
+.card.inspected>*:not(.ip-face){visibility:hidden}
+
+.card[style*="position: fixed"]{filter:drop-shadow(0 16px 24px #0009)}
+/* inspected card: no leftover frame/outline/background from the normal card, only the back face shows */
+.card.inspected,.card.inspected.selected,.card.inspected.action-ready,.card.inspected:hover{outline:none!important;border-color:transparent!important;background:transparent!important;background-image:none!important;}
+.card.inspected .ip-face{box-shadow:none}
+/* ===== Arena "Duel": a soft pastel table with a centre ring and coloured rims (opponent = coral, you = blue) ===== */
+
+html[data-field="night"]{--ink2:#e9eeff}
+html[data-field="sand"]{--ink2:#5b4220}
+html[data-field="ocean"]{--ink2:#1d4466}
+.arena{
+  border:4px solid var(--ink);border-radius:26px}
+
+.side .top .pair .slot,.side .top .pair .slot:nth-child(1),.side .top .pair .slot:nth-child(2){background:#ffffffa6!important;border:4px solid #fff!important;}
+
+.type-icon,.empty .type-icon{filter:invert(1) brightness(.35)!important;mix-blend-mode:normal!important}
+.rest-empty{color:var(--ink2)!important}
+.rest-section{border-top-color:#ffffff99!important}
+.slot::after{opacity:.8}
+.slot.available,.slot.action-ready{background:#fff3b866!important}

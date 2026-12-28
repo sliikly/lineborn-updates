@@ -1,0 +1,27 @@
+/* Стартовий екран: при запуску видно лише логотип по центру; після кліку він стає на місце, а кнопки списком плавно випливають під ним.
+   Клас .intro стоїть на #mainMenu в index.html, керує ним menu-intro.js. translate/scale — окремо від transform, щоб не ламати ефекти кнопок. */
+html body #mainMenu>h1{position:relative;z-index:2}
+html body #mainMenu.intro .menu-logo{cursor:pointer}
+html body #mainMenu.intro>h1{translate:var(--intro-x,0px) var(--intro-y,0px);scale:1.18}
+html body #mainMenu.intro:not(.intro-ready)>h1{opacity:0}
+html body #mainMenu.intro-ready>h1{transition:translate .6s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1),opacity .5s ease-out}
+/* підказка, що логотип можна натиснути: легке «дихання» та реакція на курсор */
+html body #mainMenu.intro .menu-logo{animation:introBreath 3.2s ease-in-out infinite;transition:scale .25s cubic-bezier(.22,1,.36,1)}
+@keyframes introBreath{50%{translate:0 -6px}}
+@media (hover:hover) and (pointer:fine){html body #mainMenu.intro .menu-logo:hover{scale:1.05}}
+html body #mainMenu.intro .menu-logo:active{scale:.98}
+html body #mainMenu .menu-logo:focus-visible{outline:3px solid #7ff3e8;outline-offset:8px;border-radius:20px}
+
+/* кнопки стоять на своїх місцях під логотипом, трохи вище; з'являються згори донизу одна за одною (затримка --d) */
+html body #mainMenu:is(.intro,.intro-done) .menu-buttons button{animation:none!important}
+html body #mainMenu.intro .menu-buttons button{translate:0 -26px;opacity:0!important;pointer-events:none}
+html body #mainMenu.intro-opening .menu-buttons button{
+  transition:translate .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),opacity .5s ease-out var(--d,0ms)!important}
+
+/* решта екрана з'являється разом із кнопками */
+html body #mainMenu .release-notes,html body header{transition:opacity .45s ease-out}
+html body #mainMenu.intro .release-notes,html body:has(#mainMenu.intro) header{opacity:0!important;visibility:hidden}
+
+html body.no-anim #mainMenu,html body.no-anim #mainMenu *{transition:none!important}
+
+@media (prefers-reduced-motion:reduce){html body #mainMenu>h1,html body #mainMenu .menu-buttons button{transition:none!important}}

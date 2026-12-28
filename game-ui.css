@@ -1,0 +1,228 @@
+/* Ігровий екран у стилі головного меню, Налаштувань і колекції.
+   Ліва колонка — три однакові скляні плашки (як вікно Налаштувань), заголовки розділів бурштинові.
+   Журнал — рядки без підкладок, розділені тонкою лінією. Лічильники рук — написи без «пігулок».
+   Підписи на килимку — бурштинові, як заголовки в Налаштуваннях; зони для карток — тонка біла межа без молочної заливки.
+   Стани зон (куди можна покласти, ціль атаки) не чіпаємо. Картки й арт килимка не змінюються.
+   Підключено останнім. Префікс html:not(#_g) body #gameView — щоб перебити старі правила з !important. */
+
+/* ---------- ліва колонка: три однакові скляні плашки ---------- */
+html:not(#_g) body #gameView :is(#phaseBar,.action-journal,#scorePanel){
+  background:transparent!important;border:1px solid var(--glass-line)!important;border-radius:18px!important;box-shadow:none!important;
+  -webkit-backdrop-filter:blur(var(--glass-blur))!important;backdrop-filter:blur(var(--glass-blur))!important;
+  padding:10px!important}
+
+/* «Твій хід» / «Хід бота» — головний напис плашки, як заголовок вікна */
+html:not(#_g) body #gameView #phaseBar #turnOwner{font-weight:900;line-height:1.2;color:#fff!important}
+/* заголовки «Журнал дій» і «Знищені Герої» — бурштинові, як розділи в Налаштуваннях */
+html:not(#_g) body #gameView :is(.action-journal>h2,#scorePanel>strong){color:var(--amber)!important;font-weight:900;}
+
+/* ---------- журнал: рядки без підкладок ---------- */
+html:not(#_g) body #gameView #actionLog li{
+  background:none!important;border:0!important;border-bottom:1px solid var(--glass-rule)!important;border-radius:0!important;box-shadow:none!important;
+  margin:0!important;padding:7px 4px 7px 0!important;color:#fff!important;font-size:13px!important;line-height:1.35;font-weight:700;text-shadow:var(--glass-shadow)!important}
+html:not(#_g) body #gameView #actionLog li.log-opponent{color:#ffc2ba!important}
+html:not(#_g) body #gameView #actionLog li:last-child{border-bottom:0!important}
+
+/* ---------- рахунок ---------- */
+html:not(#_g) body #gameView #scorePanel .score-totals{font-weight:900;line-height:1.25;}
+html:not(#_g) body #gameView #scorePanel small{line-height:1.4}
+
+/* ---------- лічильники рук: написи без «пігулок» ---------- */
+html:not(#_g) body #gameView :is(.opp-hand b,.hand-heading){
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;padding:2px 4px!important;
+  color:#fff!important;font-size:14px!important;font-weight:900;text-shadow:var(--glass-shadow)!important;font-variant-numeric:tabular-nums}
+html:not(#_g) body #gameView .hand-heading :is(#handCount,#drawCount){color:#fff!important;margin-left:4px}
+
+/* ---------- підписи на килимку ---------- */
+/* «ПРОТИВНИК», «ТВОЄ ПОЛЕ», «ЗОНА ВІДПОЧИНКУ», «Відпочинок: 0 / 4» — бурштинові, як заголовки розділів */
+html:not(#_g) body #gameView .arena :is(.side-label,.opponent-rest>span){
+  color:var(--amber)!important;font-weight:900!important;text-shadow:var(--glass-shadow)!important}
+html:not(#_g) body #gameView .arena .side-label>span{color:var(--text-2)!important;font-weight:700!important}
+/* позначки місць P1, P1w… */
+html:not(#_g) body #gameView .slot::after{color:#ffffffb3!important;text-shadow:var(--glass-shadow)!important;font-weight:800}
+
+/* ---------- зони для карток: тонка біла межа замість молочних «віконець» ---------- */
+html:not(#_g) body #gameView :is(.slot,.side .pair .slot:nth-child(n),.side .top .pair .slot:nth-child(n)):not(.available):not(.action-ready):not(.target-ready),
+html:not(#_g) body #gameView .rest-empty,
+html:not(#_g) body #gameView .piles .pile:not([data-back]),
+html:not(#_g) body #gameView .card-pile[data-count="0"]:not([data-back]){
+  background:var(--glass-fill)!important;border:0!important;outline:1px solid #ffffff73!important;outline-offset:-1px;border-radius:14px!important;box-shadow:none!important}
+/* місце Героя — трохи чіткіша межа, ніж місце Зброї */
+html:not(#_g) body #gameView .side .top .pair .slot:nth-child(n):not(.available):not(.action-ready):not(.target-ready){outline-color:#ffffffa6!important}
+html:not(#_g) body #gameView .slot:not(.available):not(.action-ready):not(.target-ready):hover{outline-color:#fff!important}
+/* написи в порожніх зонах */
+html:not(#_g) body #gameView :is(.slot .empty,.slot .empty span,.slot .empty small,.rest-empty){color:#fff!important;text-shadow:var(--glass-shadow)!important}
+html:not(#_g) body #gameView .slot .empty small{color:var(--text-2)!important}
+html:not(#_g) body #gameView .piles .pile:not([data-back]) :is(.pile-top,.pile-top b,.pile-top span,.pile-top strong,b,span){color:#fff!important;text-shadow:var(--glass-shadow)!important}
+
+/* ---------- стани зон: куди можна покласти — бурштин, ціль атаки — корал ----------
+   Раніше підсвітку перебивало правило для пар слотів (table.css), і доступні місця не виділялись.
+   Межа статична (правила з !important глушать анімацію межі), пульсує лише зовнішнє кільце ::before. */
+html:not(#_g) body #gameView :is(.slot,.side .pair .slot:nth-child(n),.side .top .pair .slot:nth-child(n)):is(.available,.action-ready){
+  background:#ffb34724!important;border:0!important;outline:2px solid var(--orange)!important;outline-offset:-2px!important;box-shadow:none!important}
+html:not(#_g) body #gameView :is(.slot,.side .pair .slot:nth-child(n),.side .top .pair .slot:nth-child(n)).target-ready{
+  background:#ff7a6b2e!important;border:0!important;outline:2px solid var(--coral)!important;outline-offset:-2px!important;box-shadow:none!important}
+html:not(#_g) body #gameView .slot:is(.available,.action-ready,.target-ready)::before{
+  content:"";position:absolute;inset:-6px;z-index:2;border:2px solid var(--orange);border-radius:19px;pointer-events:none;
+  animation:guiSlotCall .8s ease-in-out infinite alternate}
+html:not(#_g) body #gameView .slot.target-ready::before{border-color:var(--coral)}
+html:not(#_g) body #gameView .slot:is(.available,.action-ready):hover{background:#ffb34747!important}
+html:not(#_g) body #gameView .slot.target-ready:hover{background:#ff7a6b52!important}
+/* кільце «дихає», але не зникає: над зайнятим місцем це єдина позначка цілі */
+@keyframes guiSlotCall{from{opacity:1;transform:scale(.985)}to{opacity:.35;transform:scale(1.025)}}
+html body.no-anim #gameView .slot::before{animation:none!important;opacity:.6}
+@media (prefers-reduced-motion:reduce){html body #gameView .slot::before{animation:none!important;opacity:.6}}
+
+/* зона відпочинку, куди можна відвести Героя: бурштинова обводка замість старої бірюзової */
+html:not(#_g) body #gameView #rest.action-ready{outline:0!important}
+/* «Відпочинок 4» не вилазить за межі вузької плитки (малі вікна) */
+html:not(#_g) body #gameView .rest-empty{font-size:min(13px,calc(var(--card-w) * .16))!important;line-height:1.2;padding:2px!important}
+
+/* рука противника — праворуч від напису «ПРОТИВНИК», в один рядок; лічильник одразу за картами */
+html:not(#_g) body #gameView .side.opponent .side-label{width:fit-content!important;max-width:none!important}
+html:not(#_g) body #gameView .side.opponent .opp-hand{position:absolute!important;left:calc(100% + 14px)!important;right:auto!important;top:.6em!important;transform:translateY(-50%)!important;width:auto!important;height:auto!important;flex-wrap:nowrap!important;align-items:center;white-space:nowrap}
+html:not(#_g) body #gameView .side.opponent .opp-hand b{position:static!important;margin:0 0 0 10px!important}
+
+/* зайняте місце не підсвічується: пульсує лише порожнє, куди ще можна покласти */
+html:not(#_g):not(#_h):not(#_i) body #gameView .slot:has(>.card):is(.available,.action-ready):not(.target-ready):not(#_j){
+  background:var(--glass-fill)!important;outline:1px solid #ffffff73!important;outline-offset:-1px!important}
+html:not(#_g):not(#_h):not(#_i) body #gameView .slot:has(>.card):is(.available,.action-ready):not(.target-ready):not(#_j)::before{display:none!important;animation:none!important}
+
+/* картка, що лежить на полі, без жовтого кільця й сяйва (selected / action-ready / bond-glow) */
+html:not(#_g):not(#_h):not(#_i) body #gameView .slot>.card:is(.selected,.action-ready,.bond-glow):not(.inspected):not(#_j){
+  outline:0!important;box-shadow:0 2px 0 #12307a66,0 6px 12px #12307a66,inset 0 1px 0 #ffffff59!important}
+
+/* на ігровому екрані сторінка не прокручується: збільшена картка не викликає смугу прокрутки й зсуву фону */
+html:has(#gameView:not([hidden])),html body:has(#gameView:not([hidden])){overflow:hidden!important}
+
+/* під час перетягування картки напису-підказки («Відпусти на підсвіченому місці») немає */
+html body .drag-label{display:none!important}
+
+/* тема поля «Небесні руїни»: відео замість картинки; контент арени лежить над відео */
+html body #gameView .table-layout>.arena{isolation:isolate}
+html body #gameView .arena>video[data-theme]{display:none}
+html[data-field="sky"] body #gameView .arena>video[data-theme="sky"],html[data-field="gate"] body #gameView .arena>video[data-theme="gate"]{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;border-radius:inherit;pointer-events:none}
+html:is([data-field="sky"],[data-field="gate"]) body #gameView .table-layout>.arena{position:relative;overflow:hidden;background-image:linear-gradient(#10163f40,#10163f40)!important}
+
+/* задній фон за полем автоматично відповідає темі поля (кадр із відео теми) */
+html[data-field="sky"] body:has(#gameView:not([hidden])){background:linear-gradient(#0a104040,#0a104080),url(bg-field-sky.webp) center/cover no-repeat,#0c1a52!important;background-attachment:fixed!important}
+html[data-field="gate"] body:has(#gameView:not([hidden])){background:linear-gradient(#0a104040,#0a104080),url(bg-field-gate.webp) center/cover no-repeat,#0c1a52!important;background-attachment:fixed!important}
+
+/* ---------- «Хто ходить першим?»: як головне меню — без плашки, чорнильні написи прямо на арті ---------- */
+html body dialog#coinDialog{width:min(720px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px);padding:12px 20px 18px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible}
+html body:has(dialog#coinDialog[open]) dialog#coinDialog::backdrop{backdrop-filter:blur(3px)!important}
+html body dialog#coinDialog #coinTitle{font-size:44px!important;font-weight:900;line-height:1.1;margin:0 0 6px!important;color:#fff!important;
+  text-shadow:0 3px 0 #0a1040,0 0 18px #0a1040cc,0 0 2px #0a1040!important;letter-spacing:-.01em}
+html body dialog#coinDialog>p:first-of-type{font-size:16px!important;margin:0 auto!important;color:var(--text-2)!important}
+/* монета більша, з бурштиновим обідком і м'яким світлом */
+html body dialog#coinDialog .coin-stage{margin-top:6px}
+
+/* вибір сторони — дві великі «монети» з підписом під ними */
+html body dialog#coinDialog #coinChoices{gap:48px;margin-top:4px}
+html body dialog#coinDialog #coinChoices button{flex-direction:column;gap:10px;padding:6px!important;font-size:18px!important;font-weight:900;color:#fff!important;
+  background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+html body dialog#coinDialog #coinChoices .coin-thumb{width:84px;height:84px;border:3px solid #ffffff8c!important;box-shadow:0 6px 16px #050a2a99!important;transition:border-color .18s,box-shadow .18s}
+html body dialog#coinDialog #coinChoices button:not(:disabled):hover{transform:translateY(-4px)}
+html body dialog#coinDialog #coinChoices button:not(:disabled):hover .coin-thumb,html body dialog#coinDialog #coinChoices button:focus-visible .coin-thumb{border-color:#ffcf8f!important;box-shadow:0 0 0 3px #0a1040,0 0 24px #ffb34799!important}
+html body dialog#coinDialog #coinChoices button:not(:disabled):hover{color:var(--amber)!important}
+html body dialog#coinDialog #coinResult{font-size:16px!important;min-height:28px;margin:20px 0 6px!important}
+/* кнопки й логотип меню не просвічують крізь затемнення */
+html body:has(dialog#coinDialog[open]) #mainMenu>*{opacity:0!important;transition:opacity .2s}
+html body dialog#coinDialog #coinBegin{font-size:24px!important;margin:0 18px 0 0!important}
+html body dialog#coinDialog #coinCancel{font-size:15px!important;color:var(--text-2)!important}
+@media (max-height:640px){html body dialog#coinDialog #coinTitle{font-size:32px!important}html body dialog#coinDialog #coinChoices .coin-thumb{width:60px;height:60px}}
+
+/* ---------- ліва панель: одна скляна колонка, розділи — тонкими лініями ---------- */
+html:not(#_g):not(#_h) body #gameView .turn-column{
+  border:1px solid var(--glass-line)!important;
+  -webkit-backdrop-filter:blur(var(--glass-blur))!important;backdrop-filter:blur(var(--glass-blur))!important;
+  padding:6px 0!important;gap:0!important;box-sizing:border-box}
+html:not(#_g):not(#_h) body #gameView .turn-column>:is(#phaseBar,.action-journal,#scorePanel){
+  background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;
+  margin:0!important;padding:12px 14px!important}
+html:not(#_g):not(#_h) body #gameView .turn-column>:is(.action-journal,#scorePanel){border-top:1px solid var(--glass-rule)!important}
+/* панель і поле — одна плашка: зовнішні кути заокруглені, на стику лише одна лінія */
+html:not(#_g):not(#_h) body #gameView .table-layout>.turn-column{border-right:0!important;margin-right:0!important}
+html:not(#_g):not(#_h) body #gameView .table-layout>.arena{border-top-left-radius:0!important;border-bottom-left-radius:0!important;margin-left:0!important}
+html:not(#_g):not(#_h) body #gameView .table-layout{column-gap:0!important}
+/* хід: великий напис, дрібниці — приглушені */
+html:not(#_g):not(#_h) body #gameView #phaseBar #turnOwner{font-size:22px!important;letter-spacing:-.01em;margin-top:2px}
+html:not(#_g):not(#_h) body #gameView #phaseBar :is(#cycleCount,#specialInfo,#placementCounts){font-size:12px!important;font-weight:700;line-height:1.45;color:var(--text-2)!important;opacity:.9}
+html:not(#_g):not(#_h) body #gameView #phaseBar #endTurn{display:block;width:100%;margin:10px 0 6px!important;text-align:center;}
+/* заголовки розділів — дрібні бурштинові капітелі */
+html:not(#_g):not(#_h) body #gameView :is(.action-journal>h2,#scorePanel>strong){margin:0 0 8px!important}
+/* рахунок: великі цифри по центру */
+html:not(#_g):not(#_h) body #gameView #scorePanel{text-align:center}
+html:not(#_g):not(#_h) body #gameView #scorePanel .score-totals{white-space:nowrap;margin:2px 0 4px}
+html:not(#_g):not(#_h) body #gameView #scorePanel small{display:block;font-size:11px!important;color:var(--text-2)!important}
+
+/* плашка новин: без хрестика біля версії (закривається натиском на версію) */
+html body #releaseNotes .release-chev{display:none!important}
+
+/* рука: один підпис на групу карт одного типу, під групою — біла дужка */
+html body #gameView #hand .card>.card-rarity{visibility:hidden!important}
+html body #gameView #handGroups{position:absolute;inset:0;pointer-events:none;z-index:5}
+html body #gameView .hand-type-bracket{position:absolute;display:flex;align-items:center;gap:8px;height:12px}
+html body #gameView .hand-type-bracket::before,html body #gameView .hand-type-bracket::after{content:"";flex:1;height:6px;border-bottom:1.5px solid #fff;margin-top:-6px;filter:drop-shadow(0 1px 2px #0a1040)}
+html body #gameView .hand-type-bracket::before{border-left:1.5px solid #fff;border-bottom-left-radius:4px}
+html body #gameView .hand-type-bracket::after{border-right:1.5px solid #fff;border-bottom-right-radius:4px}
+html body #gameView .hand-type-bracket>span{color:#fff;font-size:11px;font-weight:800;white-space:nowrap;line-height:1;text-shadow:var(--glass-shadow)}
+
+/* рука повністю в межах столу: без від'ємного відступу, що ховав низ карт за краєм */
+html:not(#_g) body #gameView .hand-section>#hand{margin-bottom:14px!important} /* місце під дужки з підписами типів */
+
+/* огляд картки (ПКМ): меню дій не показується; саму картку поверх усього столу кладе inspect.js (верхній шар браузера) */
+html body:has(.card.ip-live) :is(#weaponPopup,#actionRing,#ringTip){display:none!important}
+
+/* ---------- рамка килимка: та сама тонка лінія, що й у плашок ---------- */
+html:not(#_g) body #gameView .table-layout>.arena{border-radius:18px!important;box-shadow:inset 0 0 0 1px var(--glass-line),inset 0 14px 40px #1c3f9c80,inset 0 -10px 30px #12307a66!important}
+
+/* рядок повідомлень під полем («Дію виконано» тощо) на екрані не показуємо: прибрано на прохання користувача.
+   Прозорий, а не display:none: місце під полем і розмір столу не змінюються, а екранний диктор його читає */
+html:not(#_g) body #gameView #status{opacity:0!important;pointer-events:none;height:18px;overflow:hidden;white-space:nowrap}
+
+/* 3D-монета Lineborn (public/coin/): велика монета у вікні «Хто ходить першим?»; стара CSS-монета схована */
+html body dialog#coinDialog .coin3d{width:min(300px,34vh);margin:0 auto}
+html body dialog#coinDialog .coin-stage{height:auto;padding-bottom:6px;perspective:none;align-items:center}
+@media (max-height:640px){html body dialog#coinDialog .coin3d{width:min(190px,30vh)}}
+/* мініатюри вибору — нові боки монети: прозорий PNG, без кола-підкладки */
+html body dialog#coinDialog #coinChoices .coin-thumb.coin-thumb-new{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible;transition:transform .18s}
+html body dialog#coinDialog #coinChoices .coin-thumb.coin-thumb-new img{position:static;width:100%;height:100%;left:auto;top:auto;object-fit:contain;filter:drop-shadow(0 6px 10px #050a2a99)}
+html body dialog#coinDialog #coinChoices button:not(:disabled):hover .coin-thumb.coin-thumb-new{transform:scale(1.08) rotate(-4deg)}
+
+/* вікно підкидання монети в атаці */
+html body dialog#attackCoinDialog{max-width:min(420px,92vw)}
+html body dialog#attackCoinDialog .ac-coin{width:min(240px,32vh);margin:6px auto}
+html body dialog#attackCoinDialog .ac-buttons{display:flex;gap:10px;justify-content:center;margin-top:8px}
+html body dialog#attackCoinDialog #acToss{background:var(--orange,#ffb347)!important;color:#0a1040!important;border:3px solid #0a1040!important;font-size:18px;padding:8px 22px}
+
+/* 3D-кубик (public/dice.js): велике полотно у вікні кидка й мале — у плашці про кидок противника */
+html body dialog#diceDialog #diceStage{width:min(300px,36vh);aspect-ratio:1;margin:0 auto}
+html body #diceFaces{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:center;gap:4px 44px;margin:0;padding:0 0 0 18px;text-align:left;white-space:nowrap}
+html body #diceFaces[hidden]{display:none}
+html body #diceFaces li{transition:color .2s}
+html body #diceFaces li.rolled{color:var(--amber)!important}
+html body #diceResult{min-height:1.45em}
+html body #diceStage canvas,html body .dice-result canvas{display:block;width:100%;height:100%}
+html body .dice-result canvas{flex:none;width:92px;height:92px;margin:-8px 0}
+
+/* рядок онлайн-кімнати: код і кнопки не торкаються заокруглених країв */
+html body #onlineBar{padding-inline:16px!important}
+
+/* Малі вікна: назва картки зменшується за найдовшим словом (--word із game.js), а не рветься по літерах */
+html:not(#_g) body #gameView .card-heading{container-type:inline-size}
+html:not(#_g) body #gameView .fit-content .card-title-stack>strong{overflow-wrap:normal;font-size:clamp(7px,calc((100cqw - var(--id,30px)) / var(--word,8) / .68),14px)!important}
+/* на вузькій картці назва займає всю ширину, а в Героя — до значка класу */
+@container (max-width:78px){
+ html:not(#_g) body #gameView .fit-content .card-title-stack>strong{--id:2px}
+ html:not(#_g) body #gameView .fit-content .type-hero .card-title-stack>strong{--id:24px}
+}
+/* рядок ХП / ХіТ не вужчий за сам напис, щоб малюнок його не накривав */
+html:not(#_g) body #gameView .fit-content .card:not(.type-item){grid-template-rows:19% 8% minmax(0,1fr) max(12%,19px)!important}
+/* картка в огляді непрозора й під час ходу противника */
+html:not(#_g) body #gameView .card.ip-live{opacity:1!important}
+
+/* порожнє місце: напис стоїть над іконкою, а не під нею */
+html:not(#_g) body #gameView .slot .empty:has(.type-icon){padding-bottom:clamp(0px,calc(150px - var(--card-h)),30px)!important}

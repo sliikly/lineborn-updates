@@ -1,0 +1,130 @@
+<!doctype html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#0c1b29"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lineborn"><title>Lineborn</title><meta name="description" content="Lineborn — картковий стіл із Зоною Відпочинку."><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="items.css"><link rel="stylesheet" href="locale.css">
+<link rel="stylesheet" href="design.css"><link rel="stylesheet" href="anim.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="duel.css"><link rel="stylesheet" href="table.css"><link rel="stylesheet" href="ink.css"><link rel="stylesheet" href="perf.css"><link rel="stylesheet" href="deck-panel.css"><link rel="stylesheet" href="game-ui.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="leaders.css"><link rel="stylesheet" href="menu-intro.css"><link rel="stylesheet" href="game-update.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="unify.css"></head><body class="duel"><video id="menuVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><header><img class="header-logo" src="logo.svg" alt="Lineborn"><button id="headerSettings" class="gear-button" type="button" aria-label="Налаштування" title="Налаштування"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.6 7.6 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.8a.5.5 0 0 0 .1.6l2 1.6a7.7 7.7 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button><nav hidden><button id="menuButton">Вийти</button><button id="helpButton">Підказки</button><button id="reset">Нова гра</button></nav></header><section id="mainMenu" class="main-menu intro"><p class="menu-kicker">КАРТКОВА ГРА</p><h1><img class="menu-logo" src="logo.svg" alt="Lineborn"></h1><div class="menu-buttons"><button id="startGame" hidden>Тест</button><button id="botGame">Гра з ботом</button><button id="onlineButton">Онлайн</button><button id="settingsButton">Налаштування</button></div><aside class="release-notes" id="releaseNotes" aria-live="polite"></aside></section><main id="gameView" hidden><aside id="gameHints" class="game-hints"><strong id="hintTitle"></strong><span id="hintText"></span><div class="win-actions"><button id="nextHint" class="win-main">Далі</button><button id="dismissHints">Закрити</button></div></aside><section id="onlineBar" hidden><span id="onlineStatus" data-no-translate></span><button id="copyInvite">Копіювати код</button><button id="exitOnline">Вийти до меню</button></section><div class="table-layout"><section id="phaseBar"><div id="phaseToken" role="img"><span id="phaseNumber">1</span></div><div><strong id="turnOwner"></strong><div id="cycleCount"></div></div><div><div id="specialInfo"></div></div><button id="endTurn">Завершити хід</button></section><section class="arena"><video id="fieldVideo" data-theme="sky" src="bg-field-sky.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video id="fieldVideoGate" data-theme="gate" src="bg-field-gate.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div id="stormBanner" class="storm-banner" hidden><strong id="stormTitle"></strong><span id="stormText"></span><button id="stormHealButton" hidden></button></div><section class="side opponent" aria-label="Поле противника, лише перегляд"><div class="side-label">ПРОТИВНИК</div><div class="formation"><div class="top"><div class="pair"><div class="slot" data-position="P1"><div class="empty"><span>Герой<img class="type-icon" alt="" src="hero-icon-w.png"></span><small>110+ ХП</small></div></div><div class="slot" data-position="P1w"><div class="empty"><span>Зброя<img class="type-icon" alt="" src="weapon-icon-w.png"></span><small></small></div></div></div></div><div class="lower"><div class="pair"><div class="slot" data-position="P2"><div class="empty"><span>Герой<img class="type-icon" alt="" src="hero-icon-w.png"></span><small>5–105 ХП</small></div></div><div class="slot" data-position="P2w"><div class="empty"><span>Зброя<img class="type-icon" alt="" src="weapon-icon-w.png"></span><small></small></div></div></div><div class="pair"><div class="slot" data-position="P3"><div class="empty"><span>Герой<img class="type-icon" alt="" src="hero-icon-w.png"></span><small>5–105 ХП</small></div></div><div class="slot" data-position="P3w"><div class="empty"><span>Зброя<img class="type-icon" alt="" src="weapon-icon-w.png"></span><small></small></div></div></div></div></div><aside class="piles"><div class="pile">Колода</div><div class="pile" role="button" tabindex="0">Смітник</div></aside><div class="opponent-rest"><span>Відпочинок: 0 / 4</span><div class="rest-grid"><div class="rest-empty">Відпочинок 1</div><div class="rest-empty">Відпочинок 2</div><div class="rest-empty">Відпочинок 3</div><div class="rest-empty">Відпочинок 4</div></div></div></section><div class="divider">LINEBORN</div><section class="side player" aria-label="Твоє поле"><div class="side-label">ТВОЄ ПОЛЕ</div><div class="formation"><div class="top"><div class="pair"><div class="slot" id="hero0" data-position="P1"></div><div class="slot" id="weapon0" data-position="P1w"></div></div></div><div class="lower"><div class="pair"><div class="slot" id="hero1" data-position="P2"></div><div class="slot" id="weapon1" data-position="P2w"></div></div><div class="pair"><div class="slot" id="hero2" data-position="P3"></div><div class="slot" id="weapon2" data-position="P3w"></div></div></div></div><aside class="piles"><button id="deck" class="pile"></button><button id="trash" class="pile"></button></aside><section class="rest-section"><div class="side-label">ЗОНА ВІДПОЧИНКУ <span>Тільки Герої з поля</span></div><div id="rest"></div></section></section></section></div><section class="hand-section"><div class="hand-heading"><b>Добір <span id="drawCount"></span></b><b>Рука <span id="handCount"></span></b><span id="selection"></span><div id="selectedActions" hidden><button id="toDeck">У колоду</button><button id="cancel">Скасувати</button></div></div><div id="hand"></div></section><p id="status" role="status" aria-live="polite"></p><details><summary>Правила гри</summary><div class="rules-tools"><button type="button" id="rulesOpenAll">Розгорнути все</button><button type="button" id="rulesCloseAll">Згорнути все</button></div><div class="rules-doc">
+<details class="rule-sec" open><summary>Мета гри</summary><div class="rule-body">
+<ul>
+<li>Перемога: 9 знищених Героїв або перевага щонайменше у 4.</li>
+<li>Усі знищення, включно з отрутою та штрафом ЗВ, зараховуються противнику; скидання з руки не зараховується.</li>
+<li>Перемога за рахунком має пріоритет над Last Chance.</li>
+<li>Після завершення партії ігрові дії заблоковані.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>1. Підготовка до гри</summary><div class="rule-body">
+<ol>
+<li><b>Колода.</b> Стандартна колода: 50 карток — 24 Герої, 16 одиниць Зброї та 10 Item. Бот використовує стандартну колоду.</li>
+<li><b>Власна колода.</b> У Колекції можна скласти колоду: рівно 24 Герої, 16 Зброї та 10 Item. Дозволено до 3 копій кожного Героя та від 1 до кількості його копій відповідної Зброї. Без цього Героя його Зброю в колоду додати не можна. Item: максимум 2 копії одного виду, рівно 10 у колоді з 50 карток. Збережений склад використовується з початку нової партії.</li>
+<li><b>Роздача.</b> Перед початком нової гри кожен отримує 6 карток зі своєї перемішаної колоди. Добір першої фази додається до цієї роздачі: на початку свого першого ходу гравець має 7 карток. Серед стартових 6 карток завжди 2 або 3 Герої.</li>
+<li><b>Хто ходить першим.</b> У грі з ботом перший гравець визначається монетою Joop: обери Joop (head) або X (tails); якщо вгадаєш — ходиш першим, інакше починає бот. В онлайні монету кидає один із гравців, щойно обидва зайшли в кімнату: вгадав сторону — ходить першим, не вгадав — починає суперник.</li>
+</ol></div></details>
+
+<details class="rule-sec"><summary>2. Цикл і фази</summary><div class="rule-body">
+<ul>
+<li>Один цикл — три фази. Обидва гравці по черзі проходять фазу 1, потім фазу 2 і фазу 3.</li>
+<li>Після шостого ходу починається новий цикл.</li>
+<li><b>Початок партії.</b> Хто ходить першим, не атакує у свій перший хід: можна викладати картки, застосовувати Item і БЗ без атаки. Другий гравець може атакувати одразу.</li>
+<li><b>З 3-го циклу</b> стають доступні БГ Героїв і Герої зі 110+ ХП.</li>
+<li>Кнопка «Завершити хід» передає чергу. В онлайні кожен завершує власний хід.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>3. Хід крок за кроком</summary><div class="rule-body">
+<ol class="rule-steps">
+<li><b>Добір (автоматично).</b> Фаза 1 — 1 картка, фаза 2 — 1 картка, фаза 3 — 2 картки. Якщо рука заповнена або колода порожня, добирається лише доступна кількість; решта залишається в колоді. Відкладеного добору немає. Ліміт руки для добору — 8 карток; картки від БЗ, Item та інших ефектів можна взяти й понад нього.</li>
+<li><b>Викладання карток.</b> За хід можна викласти 2 Герої та 1 Зброю; у перший хід кожного гравця — 2 Герої та 2 Зброї. Заміни й повернення з відпочинку також витрачають ліміт. Замінити Героя чи Зброю на полі можна лише спеціальною дією. Порожні місця можна заповнювати у свій хід. Картки з руки й ЗВ перетягуються на доступні місця свого поля.</li>
+<li><b>Атака.</b> За хід можуть атакувати максимум 2 різні Герої, кожен — 1 раз (див. розділ «Атака і шкода»).</li>
+<li><b>Спеціальна дія.</b> Лише у фазах 1 та 3 і лише одна за хід (див. розділ «Спеціальна дія»).</li>
+<li><b>Item.</b> Працюють у будь-якій фазі власного ходу й не витрачають ні БЗ, ні БГ, ні спеціальну дію (див. розділ «Item»).</li>
+<li><b>Завершення ходу.</b> Натисни «Завершити хід» — черга переходить до противника. Після другої атаки повернутися до інших дій не можна: хід завершується сам.</li>
+</ol></div></details>
+
+<details class="rule-sec"><summary>4. Атака і шкода</summary><div class="rule-body">
+<ol>
+<li>Перетягни свого Героя разом із його Зброєю на підсвіченого Героя противника. Атака виконується тільки перетягуванням.</li>
+<li>Відпускання Героя над ціллю оголошує атаку: ціль фіксується, а шкода застосовується одразу. Відпусти Героя поза ціллю, щоб скасувати перетягування.</li>
+<li>ХіТ — шкода зброї, ХП — здоров’я героя. Атака потребує зброї поруч; відповідність герою потрібна тільки для БЗ. Герой без зброї поки не атакує.</li>
+<li>Повторна атака по тій самій копії героя за хід завдає половину ХіТ з округленням угору до 5; після неї нові ефекти на цю ціль заблоковані до кінця ходу. Наявні ефекти залишаються.</li>
+</ol>
+<p class="rule-example">Приклад: 80 ХП − 30 ХіТ = 50 ХП. Значення змінюються кроками по 5; результати ділення округлюються вгору до найближчого кратного 5.</p></div></details>
+
+<details class="rule-sec"><summary>5. Життя і знищення</summary><div class="rule-body">
+<ul>
+<li>При 0 ХП або менше Герой втрачає життя. Якщо це останнє життя — Герой і його Зброя потрапляють у смітник.</li>
+<li><b>Слайм</b> починає з 2 життями по 35 ХП. Одна атака, один тик отрути або один штраф ЗВ забирає максимум 1 життя. Надлишок шкоди не переноситься: наступне життя починається з 35 ХП.</li>
+<li>Зброя та негативний ефект зберігаються; знищення зараховується лише після останнього життя. Повернення в руку не відновлює витрачені життя.</li>
+<li>БЗ Чхання додає 1 життя, але не лікує поточне.</li>
+</ul>
+<p class="rule-example">Приклад: Слайм із 5 ХП і 2 життями отримує 30 ХіТ — залишається 1 життя з 35 ХП.</p></div></details>
+
+<details class="rule-sec"><summary>6. Зброя та БЗ</summary><div class="rule-body">
+<ol>
+<li>Наведи курсор на зброю на полі й натисни кружечок БЗ над нею, потім підсвіченого героя противника.</li>
+<li>Кожна копія зброї активує свій БЗ один раз за гру. Загалом дозволено тільки одну активацію БЗ за хід; це не витрачає спеціальну дію фази.</li>
+<li>Для БЗ потрібен саме її Герой: Льодяний Меч потребує Інею поруч, Дротики — Гобліна, Магічна Книга — Сумного Хлопа, Кремеч — Морозиво, Бластери — А.З.О.</li>
+</ol>
+<p>БЗ повного лікування недоступний, лише якщо Герой здоровий, без негативного ефекту, а максимум ХП уже не підвищити. Бонуси атаки готуються через меню Зброї й витрачаються при перетягуванні Героя на ціль. Додаткова шкода, зміна максимального ХП та додавання життя — дії БЗ, а не окремі ефекти.</p></div></details>
+
+<details class="rule-sec"><summary>7. БГ Героїв</summary><div class="rule-body">
+<ol>
+<li>БГ — бонус самого Героя, позначка «+іконка» під його назвою. Наведи курсор на свого Героя на полі й натисни кружечок із цією іконкою.</li>
+<li>БГ доступні з 3-го циклу. За хід можна застосувати один БГ, окремо від БЗ. Кожен Герой робить це 1 раз за гру, навіть якщо його повернули зі смітника. Використаний БГ — блідий.</li>
+<li>БГ застосовують до першої атаки або між першою й другою; після другої вже ні. Героєві не обов’язково атакувати самому.</li>
+<li>Заморожений Герой не може застосувати БГ, а Герой у стані Сну чи Шоку — може. Герой у ЗВ теж не може.</li>
+</ol>
+<h4>Прості здібності</h4>
+<ul>
+<li><b>Збільшувач Сили</b> (Морозиво, Мисливець). Кидай монету, доки випадає Joop. Кожен Joop додає +10 ХіТ до атаки цього Героя в цьому ході, X закінчує кидки.</li>
+<li><b>Щитове Підвищення</b> (Сумний Хлоп, Голем). ХіТ від атак по одному твоєму Герою на полі або в ЗВ удвічі менший протягом наступного ходу противника. У ЗВ щит чекає, доки Герой повернеться.</li>
+<li><b>Блок</b> (Іній, Слайм, Що?, Тенісний М’яч). Противник не може ставити або змінювати Зброю протягом свого наступного ходу.</li>
+<li><b>Шок</b> (А.З.О., Торнадорі, Хмаринка, Шахтар, Містер Чому). Один Герой противника не може атакувати у свій найближчий хід фази 2.</li>
+<li><b>Вудка</b> (Гоблін). Удари противника по цьому Герою слабші на 20 ХіТ протягом двох циклів.</li>
+<li><b>Магніт</b> (Летюча Миша). Зброя двох Героїв противника повертається йому в руку. У свій наступний хід він не може її використати.</li>
+<li><b>Сон</b> (Ключник, Фермер, Сова). Кинь 2 монети. Один Joop — звичайний удар; два Joop — +20 ХіТ до атаки цього Героя в цьому ході; два X — він спить цей хід.</li>
+</ul>
+<h4>Рідкісні здібності</h4>
+<ul>
+<li><b>Час</b> (Поганий Кіт). Візьми в руку 1 будь-яку картку зі свого смітника або смітника противника. Картка противника потім повертається в його смітник. Герой повертається з повним ХП, але використані БГ і БЗ не відновлюються, а рахунок знищень не змінюється.</li>
+</ul>
+<p>Збільшувач Сили та Сон застосовуй до атаки цього Героя. Вудка й Щит діють разом: спершу −20 ХіТ, потім половина. Повернути Героя із ЗВ разом із його Зброєю можна й під час Блоку.</p></div></details>
+
+<details class="rule-sec"><summary>8. Ефекти</summary><div class="rule-body">
+<ul>
+<li>Види ефектів: Замороження, Отруєння, Повне лікування, Сон і Weapon Shock.</li>
+<li><b>Отрута</b> завдає 5 ХіТ на початку кожного ходу власника, лише на бойовому полі; у Зоні Відпочинку дія й таймери ефектів на паузі.</li>
+<li><b>Замороження, Сон і Weapon Shock</b> забороняють лише атаку; Замороження — ще й БГ. Інші дії та БЗ дозволені за звичайними правилами. Шок від БГ діє тільки в найближчий хід фази 2. Тип Героя сам по собі не змінює дію Шоку.</li>
+<li>Шокери: виняток зазначено саме в БЗ — 1 хід, а для Мага — 2 ходи.</li>
+<li>На одному герої може бути лише один негативний ефект: новий повністю замінює старий, навіть якщо він слабший.</li>
+<li><b>Сон</b> від Ключа триває 2 ходи. Герой прокидається раніше, якщо отримає шкоду від удару, також від Кайла. Удар на 0 ХіТ, отрута чи штраф ЗВ його не будять.</li>
+<li>Таймер зменшується наприкінці ходу власника; у ЗВ стоїть на паузі.</li>
+<li><b>Повне лікування</b> відновлює ХП до поточного максимуму та знімає негативний ефект. Лікування на кілька ХП ефектів не знімає.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>9. Спеціальна дія</summary><div class="rule-body">
+<ul>
+<li>У фазах 1 та 3 дозволена лише одна спеціальна дія за хід. Обери одну з чотирьох: скинути 1 картку з руки у смітник; відправити активного героя у Зону Відпочинку; замінити Героя на полі іншим Героєм із руки або ЗВ; замінити зброю карткою з руки. Замінена картка повертається в руку, а заміна витрачає ще й викладання.</li>
+<li>У фазі 2 ці дії недоступні.</li>
+<li>Вільне знищення, повернення зі смітника та перекладання у колоду вимкнені.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>10. Зона Відпочинку (ЗВ)</summary><div class="rule-body">
+<ul>
+<li>Герой може піти у ЗВ зі Зброєю або без неї.</li>
+<li>Перший вхід коштує 5 ХП, наступні — 15 ХП. Повернення в руку скидає історію входів.</li>
+<li>Повернення зі ЗВ зі Зброєю потребує вільного місця Зброї поруч і витрачає лише викладання Героя.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>11. Item</summary><div class="rule-body">
+<ul>
+<li>Перетягни підтримку з руки на поле: для цільових дій обери Героя.</li>
+<li>Item працює в будь-якій фазі власного ходу, не витрачає БЗ чи спеціальну дію та йде у смітник.</li>
+<li>Удар, ослаблений до 0 ХіТ, не витрачає Камінь і Дзеркало: вони чекають на справжній. Бомбочка від такого удару спрацьовує.</li>
+<li>Переворот — виняток: реакція на чужу атаку. Під час вибору Item або реакції інші дії призупинені.</li>
+</ul></div></details>
+
+<details class="rule-sec"><summary>12. Last Chance</summary><div class="rule-body">
+<ol>
+<li>Якщо немає Героїв на полі, в руці та у ЗВ, автоматично виконується Last Chance — один раз за партію: верхня карта власної колоди.</li>
+<li>Якщо верхня карта — Герой, він рятує тебе: ти береш його й граєш далі. Якщо це не Герой, або колода порожня, або шанс уже було використано раніше — ти програєш.</li>
+<li>Якщо рука заповнена, для врятованого Героя потрібно вибрати й скинути одну картку; це не витрачає спеціальну дію.</li>
+</ol></div></details>
+
+<details class="rule-sec"><summary>Головне правило</summary><div class="rule-body">
+<p>«Не можна» сильніше за «можна»: дозвіл здібності не скасовує чинних заборон.</p></div></details>
+</div></details></main><dialog id="settingsDialog"><div class="dialog-head"><h2>Налаштування</h2><button id="closeSettings">Закрити</button></div><div class="setting language-setting"><span>Мова</span><div class="language-switch" role="group" aria-label="Мова"><button type="button" data-set-language="uk" aria-pressed="true">UA</button><button type="button" data-set-language="en" aria-pressed="false">EN</button></div></div><label class="setting"><input id="hintsEnabled" type="checkbox" checked> Показувати підказки під час гри</label><label class="setting"><input id="largeText" type="checkbox"> Збільшений текст на картках</label><label class="setting"><input id="stormMode" type="checkbox"> Режим «Шторм»</label><details class="storm-rules"><summary>Що робить режим «Шторм»?</summary><p>На початку кожного циклу гра випадково обирає один глобальний Баф або Дебаф, який однаково діє на обох гравців до наступного циклу (фази 1–3).</p><p>Баф: +15 поточного й максимального ХП Людям; добір 2 карток на початку ходу; раз за хід відновлення 20 ХП одному своєму Герою; P1 приймає Героїв із 5–500 ХП.</p><p>Дебаф: лікування та збільшення ХП не діють; за хід можна викласти 1 Героя й 1 Зброю; БЗ недоступні; ліміт руки 5, зайві картки одразу скидаються.</p><p>В онлайні режим визначається налаштуванням творця кімнати й діє для обох. Перемикач впливає на нові партії.</p></details><p>Налаштування зберігаються на цьому пристрої.</p></dialog><dialog id="onlineDialog"><div class="dialog-head"><h2>Онлайн · 2 гравці</h2><button id="closeOnline">Закрити</button></div><p>Створи кімнату й надішли другові її код. Друг вводить код у своїй грі: Онлайн → «Приєднатися».</p><button id="createRoom">Створити кімнату</button><form id="joinForm"><label for="inviteInput">Код кімнати</label><input id="inviteInput" type="text" required autocomplete="off" placeholder="Наприклад, K7QF2M" maxlength="12" spellcheck="false"><button type="submit" class="win-main">Приєднатися</button></form><p id="lobbyStatus" role="status"></p></dialog><script src="server-config.js"></script><script src="rules.js"></script><script src="deck-store.js"></script><script src="game.js"></script><script src="turns.js"></script><script src="menu.js"></script><script src="online.js"></script><script src="attack-coin.js"></script><script src="bot.js"></script><script src="updates.js"></script><script src="action-ring.js"></script><script src="targeting.js"></script><script src="card-ui.js"></script><script src="fit-screen.js"></script><script src="coin/LinebornCoin.js"></script><script src="web.js"></script><script src="coin.js"></script><script src="victory.js"></script><script src="duel.js"></script><script src="motion.js"></script><script src="drag.js"></script><script src="settings-links.js"></script><script src="game-ui.js"></script><script src="collection.js"></script><script src="deck-panel.js"></script><script src="picker.js"></script><script src="items.js"></script><script src="hero-bonus.js"></script><script src="locale.js"></script><script src="account.js"></script><script src="profile.js"></script><script src="leaders.js"></script><script src="class-system.js"></script><script src="bot-brain.js"></script><script src="bot-levels.js"></script><script src="nav.js"></script><script src="inspect.js"></script><script src="anim.js"></script><script src="opp.js"></script><script src="auto-end.js"></script><script src="rules-i18n.js"></script><script src="ui15.js"></script><script src="fx.js"></script><script src="changelog.js"></script><script src="perf.js"></script><script src="menu-intro.js"></script><script src="game-update.js"></script><script src="tips.js"></script><script src="sound.js"></script><script src="music.js"></script><script src="dice/LinebornD6.js"></script><script src="dice.js"></script><script src="phone.js"></script></body></html>

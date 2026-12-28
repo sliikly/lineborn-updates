@@ -1,0 +1,128 @@
+/* Візуальні правки карток, поля й тем. Вікна, плашки, кнопки й поля вводу описані в unify.css (підключений після цього файлу).
+   Префікс html:not(#_v)… потрібен, щоб перебити старі правила з !important. */
+
+/* ---------- скляні вікна: прозорі, лише трішки затемнені. Тон нейтральний (чорний), без синього; сила — в --glass-dim ---------- */
+html{--glass-dim:#00000038}
+html:not(#_v):not(#_w):not(#_x) body dialog:not(#coinDialog),
+html:not(#_v):not(#_w):not(#_x) body :is(#weaponPopup,#ringTip,#gameHints,#bonusTooltip),
+html:not(#_v) body #mainMenu .release-notes:not(.collapsed){background:var(--glass-dim)!important}
+/* меню «…» у панелі колоди лежить просто на кнопках, тому непрозоре */
+
+/* логотип і пункти меню не просвічують крізь відкрите вікно */
+html body #mainMenu>:is(h1,.menu-buttons){transition:opacity .2s}
+html:not(#_v) body:has(dialog[open]) #mainMenu>:is(h1,.menu-buttons){opacity:0!important}
+
+/* «Хто ходить першим?»: останнє слово не лишається саме в рядку */
+html:not(#_v) body dialog#coinDialog>p:first-of-type{max-width:640px!important;text-wrap:balance}
+
+/* ---------- картки ---------- */
+/* назва зменшується за найдовшим словом (--word), а не рветься по літерах: Колекція, як і стіл */
+html body #collectionView .collection-tile .card-heading{container-type:inline-size}
+html:not(#_v) body #collectionView .collection-tile .card-title-stack>strong{overflow-wrap:normal;font-size:min(14px,calc((100cqw - var(--id,34px)) / var(--word,8) / .68))!important}
+/* Зброя й Item: назва займає всю ширину (--word — ширина слова, --tmax — найбільший кегль назви) */
+html:not(#_v) body .card:is(.type-weapon,.type-item):is(#gameView .fit-content *,#collectionView *) .card-heading{--tmax:14px;gap:0!important}
+html:not(#_v) body.large-card-text #gameView .fit-content .card:is(.type-weapon,.type-item) .card-heading{--tmax:17px}
+html:not(#_v) body .card:is(.type-weapon,.type-item):is(#gameView .fit-content *,#collectionView *) .card-title-stack>strong{--id:2px}
+/* Герой: справа від назви — лише значок класу */
+html:not(#_v) body .card.type-hero:is(#gameView .fit-content *,#collectionView *) .card-title-stack>strong{--id:calc(clamp(15px,calc(var(--card-w) * .155),20px) + 8px)}
+/* опис Item: що довший, то дрібніший (--df із game.js), щоб не заходив на значок */
+html:not(#_v) body #gameView .fit-content .card .item-description{font-size:clamp(7px,calc((var(--card-w) - 10px) * var(--df,.09)),12px)!important}
+html:not(#_v) body #gameView .fit-content .card.type-item .item-symbol{font-size:calc(var(--card-w) * .2)!important}
+html[data-card-size="s"]:not(#_v) body #gameView .fit-content .card.type-item .item-symbol{display:none!important} /* малій картці все місце потрібне для опису */
+/* назва у два рядки не штовхає позначку БГ на малюнок */
+html:not(#_v):not(#_w):not(#_x):not(#_y) body #gameView .fit-content .card.type-hero .card-title-stack.two>strong{font-size:clamp(7px,calc((100cqw - var(--id,30px)) / var(--word,8) / .68),min(14px,calc(var(--card-w) * .125)))!important}
+html:not(#_v) body #gameView .fit-content .card .card-title-stack>strong{line-height:1.03;padding-bottom:.06em}
+html:not(#_v):not(#_w):not(#_x) body #gameView .fit-content .card .card-title-stack.two>strong{font-size:clamp(7px,calc((100cqw - var(--id,30px)) / var(--word,8) / .68),min(14px,calc(var(--card-w) * .135)))!important}
+/* підпис під карткою не ширший за неї */
+html:not(#_v) body #gameView .fit-content .slot .card>.card-rarity{font-size:min(10px,calc(var(--card-w) * .112))!important}
+html:not(#_v) body #gameView .fit-content .slot .card.type-weapon>.card-rarity{font-size:min(9px,calc(var(--card-w) * .095))!important}
+/* клас Героя: помітний значок на темному колі */
+html:not(#_v) body .card .hero-class-line{display:grid!important;place-items:center;width:clamp(15px,calc(var(--card-w) * .155),20px);height:clamp(15px,calc(var(--card-w) * .155),20px);margin:0!important;padding:0!important;border-radius:50%;background:#101a44}
+html:not(#_v) body #collectionView .card .hero-class-line{width:20px;height:20px}
+html:not(#_v) body .card .hero-class-line .class-glyph{width:74%!important;height:74%!important;flex:none;stroke-width:2.4}
+/* «20 +10 Joop ХіТ» займає весь рядок: значок зброї поступається місцем */
+html:not(#_v) body .fit-content .card .stat.stat-long{font-size:min(14px,calc(var(--card-w) * .084))!important;word-spacing:-.07em}
+html:not(#_v) body .fit-content .card:has(.stat-long,.stat-max) .card-type-icon{display:none}
+
+/* ХП і ХіТ: напис завжди в межах картки й не заходить на значок (--sw — його ширина, game.js). «85 / 105 ХП» займає весь рядок: значок поступається місцем */
+html:not(#_v) body #gameView .fit-content .card .stat:not(.stat-long){font-size:min(var(--stat-top,14px),calc((var(--stat-w,var(--card-w)) - var(--stat-gap,29px)) / var(--sw,6) / .68))!important}
+html:not(#_v) body #gameView .fit-content .card .stat.stat-max{--stat-gap:17px}
+html:not(#_v) body #gameView .fit-content .slot .card.type-weapon{--stat-w:calc(var(--card-w) * .81);--stat-top:12px}
+html:not(#_v) body #gameView .fit-content .card .life-count{margin-left:3px}
+
+/* ефекти: кольорові плашки з чітким текстом, у кожного ефекту свій колір */
+html:not(#_v) body .card .effect-tag{display:block;left:5px;right:auto;max-width:calc(100% - 10px);padding:.25em .6em!important;border-radius:7px;font-size:clamp(8px,calc(var(--card-w) * .087),12px)!important;white-space:nowrap;font-weight:900;line-height:1.15;color:#fff!important;background:#101a44!important;box-shadow:0 0 0 1.5px #fff}
+html:not(#_v) body .card .effect-tag.effect-poison{background:#1d7a3c!important}
+html:not(#_v) body .card .effect-tag.effect-frozen{background:#1268b3!important}
+html:not(#_v) body .card .effect-tag.effect-sleep{background:#5a3db3!important}
+html:not(#_v) body .card .effect-tag.effect-shock{background:#ffd24a!important;color:#2a1f00!important}
+html:not(#_v) body .card .effect-tag.effect-lock{background:#5b2330!important}
+/* позначка БГ під назвою Героя: «+іконка». Використаний БГ — бліда */
+html:not(#_g):not(#_v) body #gameView .fit-content .card.type-hero{grid-template-rows:23% 8% minmax(0,1fr) max(12%,19px)!important} /* назва на два рядки й позначка вміщаються над малюнком */
+html body .card .hero-bonus{display:flex;align-items:center;gap:1px;flex:none;margin:1px 0 0;padding:.1em .36em .1em .32em;border-radius:7px;font-size:clamp(8px,calc(var(--card-w,120px) * .115),15px);font-weight:900;line-height:1;color:#fff;background:#101a44}
+html body #collectionView .card .hero-bonus{font-size:13px}
+html body .card .hero-bonus .bonus-glyph{width:1.25em;height:1.25em;flex:none}
+html body .card.bonus-spent .hero-bonus{color:#101a44;background:#b9c3d6;text-decoration:line-through}
+html body .card .item-status b.bonus-on{display:flex;align-items:center;gap:2px;background:#101a44}
+html body .card .item-status .bonus-glyph{width:1.2em;height:1.2em;flex:none}
+html:not(#_v) body .card .item-status{display:flex;flex-wrap:wrap-reverse;gap:4px 5px;left:5px;right:5px;bottom:18%;font-size:clamp(7.5px,calc(var(--card-w) * .08),11px)}
+html:not(#_v) body .card:has(.effect-tag) .item-status{bottom:calc(18% + 7px + clamp(8px,calc(var(--card-w) * .087),12px) * 1.45)}
+html body .card .item-status b{padding:.2em .6em;white-space:nowrap;border-radius:7px;font-weight:900;line-height:1.15;color:#fff;background:#b3400f;box-shadow:0 0 0 1.5px #fff}
+
+/* хід противника: картки темніші, але непрозорі, щоб у віялі не просвічували одна крізь одну (не filter: perf.css вимикає його заради швидкодії) */
+html:not(#_v) body #gameView .card:disabled{opacity:1!important}
+html:not(#_v) body #gameView .card:disabled:not(.ip-live)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;z-index:4;border-radius:inherit;background:#00000059!important;pointer-events:none}
+
+/* Зона Відпочинку: підпис під карткою не налазить на нижнє місце; зброя з Героєм підписана без переносу */
+html body #gameView :is(#rest,.opponent-rest) .card>.card-rarity{display:none!important}
+html body .rest-weapon{width:47%;container-type:inline-size}
+html body .rest-weapon>span{overflow-wrap:normal;text-align:center;font-size:min(9px,calc((100cqw - 4px) / var(--word,8) / .68))}
+
+/* список знищених карток противника відкривається з його смітника */
+
+html body .opponent .pile[role=button]{cursor:pointer}
+html body .pile-top{text-align:center} /* у противника смітник — не кнопка, тож напис у два рядки сам не центрується */
+html:not(#_v) body #gameView .fit-content .pile-top>strong{font-size:min(1em,calc((var(--card-w) - 10px) / var(--word,8) / .68))!important} /* довга назва («Душеносець») не вилазить за рамку Смітника */
+
+/* картки противника реагують на мишу: опис зброї та огляд правою кнопкою (крім вибору цілі, там натискають саме місце) */
+html:not(#_v) body .opponent :is(.slot:not(.target-ready),.rest-grid)>.card{pointer-events:auto!important}
+
+/* ---------- стіл ---------- */
+html body .storm-banner{margin-bottom:18px}
+/* підказка про поле обводить самі місця, а не рамку повз них */
+html:not(#_v) body .formation.hint-focus{outline:0!important;box-shadow:none!important;animation:none!important}
+html:not(#_v):not(#_w):not(#_x):not(#_y) body #gameView .formation.hint-focus .slot{outline:2px solid var(--saffron)!important;outline-offset:3px!important}
+html:not(#_v) body .turn-banner{top:44%;left:calc(var(--arena-x,50vw) * 2 - 100vw)} /* по центру поля, а не вікна */
+
+/* теми поля: коло завжди навколо напису LINEBORN (--mid рахує fit-screen.js) */
+html{--f-glow:#5a64a8;--f1:#424c8a;--f2:#2c356b;--f3:#222852}
+html[data-field="grass"]{--f-glow:#6fae62;--f1:#3f8a4f;--f2:#286544;--f3:#194633}
+html[data-field="night"]{--f-glow:#2c3566;--f1:#1b2145;--f2:#11162f;--f3:#090c1e}
+html[data-field="sand"]{--f-glow:#c2924c;--f1:#a37338;--f2:#7f562b;--f3:#5a3a1d}
+html[data-field="ocean"]{--f-glow:#4fb4c4;--f1:#23809a;--f2:#145c75;--f3:#0c3d52}
+html:not(#_v):not([data-field="sky"]):not([data-field="gate"]) body #gameView .table-layout>.arena{background-color:var(--f2)!important;background-image:
+  radial-gradient(circle at 50% var(--mid,50%),#fff0 0 92px,#ffffff38 92px 96px,#fff0 96px 132px,#ffffff1f 132px 134px,#fff0 134px),
+  linear-gradient(115deg,#fff0 0 38%,#ffffff17 38% 46%,#fff0 46% 58%,#ffffff0f 58% 62%,#fff0 62%),
+  radial-gradient(90% 70% at 50% 0,var(--f-glow) 0,#fff0 70%),
+  linear-gradient(170deg,var(--f1),var(--f2) 55%,var(--f3))!important}
+
+/* «Пісок»: написи й значки світлі, як на решті тем */
+html[data-field="sand"]:not(#_v):not(#_w) body #gameView .arena :is(.divider,.side-label,.opponent-rest>span){color:#fff!important}
+html[data-field="sand"]:not(#_v):not(#_w) body #gameView .arena .divider::before,html[data-field="sand"]:not(#_v):not(#_w) body #gameView .arena .divider::after{background:#ffffff80!important}
+html[data-field="sand"]:not(#_v):not(#_w) body #gameView .type-icon{filter:none!important}
+
+/* розмір карток із налаштувань. «Великі» збільшують поле й руку: Зона Відпочинку має два ряди, їй рости нікуди */
+html[data-card-size="s"]:not(#_v),html[data-card-size="s"]:not(#_v) .fit-content{--card-h:clamp(84px,calc((var(--fit-table,calc(100vh - 106px)) - 278px) / 4 * .85),148px)!important}
+html[data-card-size="l"]:not(#_v) .fit-content .formation{--card-h:clamp(100px,calc((var(--fit-table,calc(100vh - 106px)) - 278px) / 4 * 1.14),199px)!important;--card-w:calc(var(--card-h) * .735)!important}
+
+/* збільшений текст на картках */
+html:not(#_v):not(#_w) body.large-card-text #gameView .fit-content .card .card-title-stack>strong{font-size:clamp(9px,calc((100cqw - var(--id,30px)) / var(--word,8) / .68),17px)!important}
+html:not(#_v):not(#_w) body.large-card-text #gameView .fit-content .card{--stat-top:min(16.5px,calc(var(--card-w) * .13))!important}
+html:not(#_v):not(#_w) body.large-card-text #gameView .fit-content .card .stat.stat-long{font-size:min(16px,calc(var(--card-w) * .084))!important}
+html:not(#_v):not(#_w) body.large-card-text #gameView .fit-content .card .item-description{font-size:clamp(7px,calc((var(--card-w) - 10px) * var(--df,.09) * 1.1),13.5px)!important}
+html:not(#_v):not(#_w) body.large-card-text #gameView .fit-content .card.type-item .item-symbol{display:none!important} /* більшому тексту потрібне все місце */
+html:not(#_v):not(#_w) body.large-card-text #gameView .card .effect-tag{font-size:clamp(8px,calc(var(--card-w) * .09),14px)!important}
+
+/* ---------- панель колоди ---------- */
+html body #deckPanel .db-name-t{white-space:normal;overflow-wrap:normal;line-height:1.15}
+html body #deckPanel .db-foot-row>button{white-space:nowrap}

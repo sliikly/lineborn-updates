@@ -1,0 +1,208 @@
+/* Lineborn v2.0 "Cobalt"
+   Identity: every card is cobalt blue, printed with an ivory art window.
+   The table is warm graphite so the blue is the only strong colour on screen.
+   Saffron marks what you can do now. Rose marks the opponent.
+   Roll back: remove the <link> to this file in index.html, or restore backup-v1.0.1-public. */
+:root{
+  --cobalt:#2a52bf;--cobalt-light:#6f93f0;
+
+}
+body{letter-spacing:0}
+h1,h2,h3,dialog h2,.release-notes h2{color:var(--ivory)}
+a{color:var(--cobalt-light)}
+
+/* ---------- chrome ---------- */
+
+.menu-kicker,header>span{color:var(--ivory-dim);letter-spacing:.04em;text-transform:none}
+
+button,button:not(.card):not(.empty):not(.pile){
+  font-family:var(--ui);
+  }
+
+button:focus-visible,a:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+
+button.action-ready:not(.card):not(.empty):not(.pile),#endTurn.action-ready{
+  font-weight:700;}
+@media (hover:hover) and (pointer:fine){
+  button.action-ready:not(.card):not(.empty):not(.pile):not(:disabled):hover,#endTurn.action-ready:hover{background:#f8c25c;border-color:#f8c25c}
+}
+
+/* ---------- table ---------- */
+.arena{background:var(--graphite-2);}
+.divider{color:var(--ivory-dim);}
+.divider:before,.divider:after{background:var(--rule);height:1px}
+.side-label{font-size:13px;color:var(--ivory);}
+.side-label span{font-size:13px;color:var(--ivory-dim)}
+
+.rest-empty{font-size:13px;}
+
+/* slots are cut-outs where a blue card will sit */
+.slot,.side .pair .slot{transition:border-color .15s var(--ease-out)}
+
+.empty span{font-size:15px;}
+.empty small{font-size:13px;}
+
+.pile{font-size:13px;}
+
+/* ---------- cards: Colab blue, items from the item back ---------- */
+:root{--colab:#2e78af;--colab-edge:#8cc0e6;--colab-ink:#f4f0e4;--item:#e39447;--item-edge:#f4c58e;--item-ink:#2b1a08}
+.card{background:var(--colab);color:var(--colab-ink);transition:transform .15s var(--ease-out)}
+.card.type-hero,.card.type-weapon{background:var(--colab);}
+.card[class*="type-"]:not(.type-hero):not(.type-weapon){background:var(--item);color:var(--item-ink)}
+.card .card-heading,.card .card-heading strong,.card .stat{color:var(--colab-ink)}
+.card .card-number,.card .card-rarity,.card .hero-traits,.card small,.card .hero-class-line,.card .hero-class-line strong{color:#e8f2fa}
+.card .card-art{background:#fff;}
+.card .stat{font-weight:700}
+
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .card-heading,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .card-heading strong,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .stat,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .card-number,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .card-rarity,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .hero-traits,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) small,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .effect-tag{color:var(--item-ink)}
+
+.card:disabled{filter:none;opacity:.55}
+
+
+.rest-weapon{background:var(--colab);color:var(--colab-ink);border-color:var(--colab-edge)}
+/* deck: a stack of real card backs; the top back is the card you draw next */
+.card-pile .pile-layer{background:#1f5f8c;border:1px solid #0e2a40;border-radius:7px;box-shadow:none}
+.card-pile[data-back="item"] .pile-layer{background:#b5702c;border-color:#5c3511}
+.card-pile[data-back] .pile-top{color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 7px}
+.card-pile[data-back="item"] .pile-top{background-color:#e39447;background-image:url(backs/item.png)}
+
+.card-pile[data-back] .pile-top>span{background:#14131acc;padding:1px 8px 2px;border-radius:0 0 6px 6px;font-size:11px;line-height:1.2;color:var(--ivory)}
+.card-pile:not([data-back]) .pile-top{background:var(--graphite-3);border:1px solid var(--rule);box-shadow:none;text-shadow:none;color:var(--ivory)}
+.card-pile:not([data-back]) .pile-layer{background:var(--graphite-3)}
+.card-pile[data-count="0"] .pile-top{background:transparent!important;border:1px dashed var(--rule);box-shadow:none}
+.card-pile[data-count="0"] .pile-top b,.card-pile[data-count="0"] .pile-top>span{background:transparent}
+
+/* ---------- panels and dialogs ---------- */
+.table-layout #phaseBar,.action-journal,#scorePanel,#weaponPopup,.game-hints,dialog,#targetPrompt,#coinDialog{
+  color:var(--ivory);}
+
+aside,.panel{border-radius:8px}
+
+.combo-status{color:var(--ivory-dim)}
+#weaponPopup button,#weaponPopup button:not(.card):not(.empty):not(.pile){background:var(--graphite);border:1px solid var(--rule);color:var(--ivory)}
+#weaponPopup button:not(:disabled):hover{border-color:var(--saffron);background:var(--saffron);color:#201808}
+.release-notes{backdrop-filter:none}
+.release-notes-label{letter-spacing:.04em;text-transform:none}
+
+.release-new{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:700;animation:none}
+.release-notes h2 small{font-size:12px;font-weight:400;color:var(--ivory-dim);margin-left:6px}
+.release-older{margin-top:10px;border-top:1px solid var(--rule-soft);padding-top:6px}
+.release-older summary{cursor:pointer;color:var(--ivory-dim);font-size:13px;padding:3px 0}
+.release-older ul{margin-top:6px}
+
+/* ---------- targeting and drag ---------- */
+.hint-focus,.burst-armed,.drag-valid,.drag-over,.opponent .drag-valid,
+.opponent .slot.target-ready,.opponent .slot.target-ready:hover,.opponent .slot.target-ready:focus-visible,
+.slot.action-ready{box-shadow:none!important}
+
+.hint-focus,.burst-armed{outline:2px solid var(--saffron)!important;outline-offset:2px}
+
+/* ---------- battle effects ---------- */
+.motion-ghost{filter:none}
+.motion-beam,.motion-beam.motion-freeze,.motion-beam.motion-poison,.motion-beam.motion-burst{height:3px;background:var(--ivory);box-shadow:none}
+.motion-beam.motion-poison{background:#8bd9a6}
+.motion-beam.motion-burst{background:var(--saffron)}
+
+.motion-sleep,.motion-shock{box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+
+/* unify text colours outside cards */
+aside *:not(.card):not(.card *):not(button):not(b),.table-layout #phaseBar *:not(button):not(b),.action-journal *:not(b),.hand-group-title,.score-totals,.side-label *,small{color:var(--ivory-dim)}
+aside h2,aside h3,.action-journal h2,.score-totals,.hand-group-title{color:var(--ivory)}
+.card small,.card .card-rarity{color:#c9d6fb}
+b{color:var(--saffron)}
+.card b{color:inherit}
+
+/* phase badge: a round turn counter instead of the old triangle */
+#phaseToken,.fit-content #phaseToken{clip-path:none!important;border-radius:50%;padding:0!important;align-items:center!important;
+  background:var(--graphite);border:2px solid var(--saffron);color:var(--ivory)}
+#phaseNumber,.fit-content #phaseNumber{font-family:var(--display);font-size:20px;line-height:1;}
+
+/* logo returns to the menu */
+.header-logo{cursor:pointer;border-radius:4px;transition:opacity .15s var(--ease-out)}
+.header-logo:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.header-logo:hover{opacity:.8}}
+
+/* exit confirmation */
+.exit-confirm{max-width:min(380px,calc(100vw - 24px));padding:20px}
+.exit-confirm h2{margin:0 0 8px;font-size:20px}
+.exit-confirm p{margin:0 0 16px;color:var(--ivory-dim)}
+.exit-confirm-actions{display:flex;gap:8px;justify-content:flex-end}
+.exit-confirm-actions .danger{border-color:var(--rose)}
+
+/* final card text colours (after the generic panel text rules) */
+.card.type-hero small,.card.type-weapon small,.card.type-hero .card-rarity,.card.type-weapon .card-rarity{color:#e8f2fa}
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) small,
+.card[class*="type-"]:not(.type-hero):not(.type-weapon) .card-rarity{color:var(--item-ink)}
+.card .life-count{color:#ffd37a}
+.card-pile[data-back] .pile-brand{display:none}
+
+/* collection and deck builder: same system */
+body input,body select,body textarea{font-family:var(--ui)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:2px}
+
+.collection-set-dot{background:var(--colab);}
+.collection-set-dot.item-dot{background:var(--item);border-color:var(--item-edge)}
+
+/* class line on cards: letters no longer cut off */
+.card .card-heading{overflow:visible}
+.card .card-heading .card-title-stack{overflow:visible}
+.card .hero-class-line{min-height:12px;overflow:visible;line-height:1.25;}
+.card .hero-class-line strong{font-size:9px;line-height:1.25;padding-bottom:1px;display:inline-block}
+
+/* focus ring is yellow everywhere (summary, inputs, links) */
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+summary{cursor:pointer;color:var(--ivory)}
+summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:4px}
+details>summary{border:0}
+*{scrollbar-width:thin}
+
+/* collection */
+.collection-tools label{color:var(--ivory-dim)}
+
+.collection-set-heading{color:var(--ivory)}
+.collection-set-heading::after{background:var(--rule)}
+.collection-set-dot{box-shadow:none}
+
+.deck-builder>small{color:var(--ivory-dim)}
+
+.collection-detail .collection-big-stat{color:var(--saffron)}
+
+/* class dialog */
+
+.class-combo-row{border-color:var(--rule-soft)}
+.class-combo-row p{color:var(--ivory-dim)}
+
+.rules-doc,.rules-doc *{color:inherit}
+
+/* Головне меню: без кнопок, лише написи. Наведення: збільшення, жирніший шрифт, підкреслення з анімацією */
+#mainMenu .menu-buttons{display:flex!important;flex-direction:column;align-items:center;width:auto!important}
+#mainMenu .menu-buttons button,#mainMenu .menu-buttons button:nth-child(n),#mainMenu .menu-buttons button:not(:disabled):hover{
+  background-color:transparent!important;border:0!important;box-shadow:none!important;width:auto;min-height:0;
+  padding:4px 6px 8px!important;
+  background-position:50% 100%!important;
+  transition:transform .25s cubic-bezier(.23,1,.32,1),background-size .3s cubic-bezier(.23,1,.32,1),color .2s;transform:none}
+
+/* Перемикач мови: без кнопок, при наведенні лише змінюється колір; активна мова шафранова */
+.language-switch{background:transparent!important;border:0!important;box-shadow:none!important}
+.language-switch button,.language-switch button:not(:disabled):hover{transform:none!important;}
+
+/* «Правила» і перемикач мови — ідентично до пунктів головного меню */
+.language-switch button,.language-switch button:not(:disabled):hover{padding:4px 6px 8px!important;font-weight:700;text-decoration:none;
+
+  transition:transform .25s cubic-bezier(.23,1,.32,1),background-size .3s cubic-bezier(.23,1,.32,1),color .2s}
+.language-switch{gap:10px}
+@media (hover:hover) and (pointer:fine){
+  .language-switch button:not(:disabled):hover,.language-switch button:not(:disabled):focus-visible{transform:scale(1.12)!important;font-weight:900;color:var(--saffron,#f2b134)!important;}
+}
+
+/* «Правила» і перемикач мови: без підкреслення */
+.language-switch button,.language-switch button:not(:disabled):hover,.language-switch button:not(:disabled):focus-visible{background-image:none!important;background-size:0 0!important}

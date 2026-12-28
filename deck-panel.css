@@ -1,0 +1,155 @@
+/* Панель «Склад колоди» (Колекція): шапка зі статистикою → список груп Герой/Зброя → футер з діями.
+   Підключено останнім; селектори з #deckPanel, щоб перебити загальні стилі .deck-builder. */
+
+/* ---------- каркас і розмір ---------- */
+@media (min-width:1101px){.collection-layout{grid-template-columns:minmax(0,1fr) 380px!important}}
+@media (min-width:621px) and (max-width:1100px){.collection-layout{grid-template-columns:minmax(0,1fr) 320px!important}}
+html body.collection-open #collectionView #deckPanel{
+  display:flex!important;flex-direction:column;padding:0!important;overflow:hidden!important;
+
+  color:#fff}
+@media (min-width:621px){
+  html body.collection-open #collectionView #deckPanel{position:fixed!important;top:94px!important;height:calc(100dvh - 106px);max-height:none!important;width:380px;right:max(12px,calc((100% - 1500px)/2 + 12px));left:auto!important;z-index:40!important}
+}
+@media (min-width:621px) and (max-width:1100px){html body.collection-open #collectionView #deckPanel{width:320px}}
+
+/* ---------- шапка ---------- */
+#deckPanel .db-head{flex:0 0 auto;padding:16px 16px 12px;border-bottom:1px solid #ffffff1f}
+#deckPanel .db-top{display:flex;align-items:center;gap:10px}
+#deckPanel .db-top h2{margin:0;line-height:1.2;color:#fff!important;flex:1}
+#deckPanel .db-link{background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;text-underline-offset:3px;cursor:pointer}
+
+#deckPanel .db-sheet-close{display:none;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font-size:26px;line-height:1;padding:0 6px!important}
+#deckPanel .db-stats{display:grid;gap:12px;margin-top:12px}
+#deckPanel .db-stat{display:grid;gap:3px;min-width:0}
+#deckPanel .db-stat>span{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deckPanel .db-stat>b{font-size:17px;line-height:1.1;font-weight:900;color:#fff}
+#deckPanel .db-bar{display:block;height:5px;border-radius:99px;overflow:hidden}
+#deckPanel .db-bar u{display:block;height:100%;border-radius:inherit;background:#ffb347;text-decoration:none;transition:width .3s var(--ease-out),background-color .2s}
+#deckPanel .db-stat[data-state="ok"]>b{color:#7ff0b9}#deckPanel .db-stat[data-state="ok"] u{background:#4fe3a0}
+#deckPanel .db-stat[data-state="warn"]>b{color:#ffd38a}#deckPanel .db-stat[data-state="warn"] u{background:#ffb347}
+#deckPanel .db-stat[data-state="bad"]>b{color:#ff9e91}#deckPanel .db-stat[data-state="bad"] u{background:#ff7a6b}
+#deckPanel .db-valid{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+#deckPanel .db-valid li{position:relative;padding-left:16px;line-height:1.35;color:#e3e8ff}
+#deckPanel .db-valid li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:currentColor}
+
+#deckPanel .db-valid .db-more-issues{color:#cfd6fb;font-weight:600}#deckPanel .db-valid .db-more-issues::before{display:none}
+
+#deckPanel .db-suggest p{margin:0 0 8px;line-height:1.4;color:#fff}
+#deckPanel .db-suggest-actions{display:flex;flex-wrap:wrap}
+
+#deckPanel .db-suggest-actions button:first-child{background:#ffb347!important;border:2px solid #0a1040!important}
+
+/* ---------- панель інструментів: фільтр і вигляд ---------- */
+#deckPanel .db-toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;}
+#deckPanel .db-seg{display:inline-flex;padding:3px;border-radius:11px;}
+#deckPanel .db-seg button{background:none!important;border:0!important;box-shadow:none!important;border-radius:8px!important;min-height:0!important;font-weight:800;color:#cfd6fb!important;transition:background-color .15s,color .15s}
+#deckPanel .db-seg button:hover{color:#fff!important;background:#ffffff14!important}
+
+/* ---------- список ---------- */
+#deckPanel .db-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 10px 12px 16px;display:flex;flex-direction:column;}
+#deckPanel .db-empty{margin:24px 8px;text-align:center;color:#cfd6fb;font-size:13px;line-height:1.5}
+#deckPanel .db-section{margin:10px 4px 0;text-transform:uppercase;color:#ffcf8f!important}
+#deckPanel .db-group{transition:border-color .15s,background-color .15s}
+
+#deckPanel .db-grouprow{display:flex;align-items:center}
+#deckPanel .db-toggle{flex:0 0 26px;width:26px;height:34px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:8px!important;color:#cfd6fb!important;display:grid;place-items:center}
+#deckPanel .db-toggle svg{transition:transform .2s var(--ease-out)}
+#deckPanel .db-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
+#deckPanel .db-toggle:hover{color:#fff!important}
+#deckPanel .db-row{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 6px;border-radius:10px}
+#deckPanel .db-row.db-zero{opacity:.62}
+
+#deckPanel .db-weapon{margin:2px 0 0 36px}
+#deckPanel .db-weapon::before{content:"";position:absolute;left:-16px;top:-6px;width:13px;height:calc(50% + 6px);border-left:1px solid #ffffff59;border-bottom:1px solid #ffffff59;border-bottom-left-radius:8px}
+#deckPanel .db-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff;border:1px solid #0a1040;flex:none}
+#deckPanel .db-glyph{display:grid;place-items:center;background:#ffffff1a;color:#ffcf8f;font-size:18px;border-color:#ffffff40}
+#deckPanel[data-mode="visual"] .db-thumb{width:54px;height:54px;border-radius:10px}
+#deckPanel[data-mode="visual"] .db-row{padding:7px 6px}
+#deckPanel .db-name{min-width:0;display:grid;gap:2px;text-align:left;background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;padding:2px 0!important;color:#fff!important;cursor:pointer}
+#deckPanel .db-name:hover .db-name-t{text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:3px}
+#deckPanel .db-name-t{font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;}
+#deckPanel .db-sub{font-size:12px;font-weight:600;line-height:1.3;color:#cfd6fb;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#deckPanel .db-badge{display:block;margin:0 0 6px 38px;font-size:12px;font-weight:700;color:#cfd6fb}
+
+/* кнопки кількості: арти-стрілки, але з великою зоною натискання */
+#deckPanel .deck-controls{display:flex!important;align-items:center;gap:0!important;justify-content:flex-end}
+#deckPanel .deck-controls>span{min-width:44px!important;text-align:center;font-size:14px!important;font-weight:900;color:#fff!important;}
+html body.collection-open #collectionView #deckPanel .deck-controls button{width:36px!important;height:36px!important;min-width:0!important}
+html body.collection-open #collectionView #deckPanel .deck-controls button::before{inset:6px}
+
+/* ---------- футер ---------- */
+#deckPanel .db-foot{flex:0 0 auto;padding:12px 16px 14px;border-top:1px solid #ffffff1f;display:grid;gap:8px;position:relative}
+html body.collection-open #collectionView #deckPanel #saveDeck{width:100%;padding:12px 16px!important;}
+#deckPanel #saveDeck:disabled{border:2px solid #ffffff33!important;cursor:not-allowed;}
+#deckPanel .db-foot-row{display:flex;}
+#deckPanel .db-foot-row>button{line-height:1.2}
+#deckPanel .db-more{position:relative;flex:0 0 auto}
+#deckPanel .db-more>button{height:100%;font-size:18px;line-height:1}
+#deckPanel .db-menu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:200px;z-index:5}
+
+#deckPanel .db-menu button{width:100%;text-align:left;border-radius:8px!important}
+#deckPanel #collectionStatus{margin:0;min-height:0;font-size:12px;line-height:1.35;color:#cfd6fb}
+#deckPanel #collectionStatus:empty{display:none}
+
+/* діалоги панелі */
+#deckRulesDialog{max-width:min(480px,calc(100vw - 32px))}
+.db-rules-list{margin:10px 0;padding-left:20px;display:grid;gap:6px}
+.db-rules-list li{line-height:1.45}
+
+/* підсвічування карток у колекції при наведенні на групу в колоді */
+html body #collectionView .collection-tile.linked-hl{outline:2px solid #7ff3e8;outline-offset:3px;transition:outline-color .15s}
+html body #collectionView .collection-tile.linked-hl .card{box-shadow:0 0 0 2px #7ff3e8!important}
+
+/* ---------- плаваюча кнопка (мобільні) ---------- */
+.db-fab{display:none}
+
+/* ---------- мобільний шар: панель — нижня шторка ---------- */
+@media (max-width:620px){
+  html body.collection-open #collectionView #deckPanel{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;width:auto;height:auto;max-height:86dvh!important;
+    transform:translateY(106%);transition:transform .35s var(--ease-out);z-index:90!important;visibility:hidden}
+  html body.collection-open #collectionView #deckPanel.open{transform:none;visibility:visible}
+  #deckPanel .db-sheet-close{display:block}
+  #deckPanel .db-list{max-height:34dvh}
+  html body.collection-open #collectionView #deckPanel .deck-controls button{width:44px!important;height:44px!important}
+  html body.collection-open #collectionView #deckPanel .deck-controls button::before{inset:8px}
+
+  .db-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:80;padding:12px 18px!important;
+    background:#ffb347!important;border:3px solid #0a1040!important;border-radius:999px!important;box-shadow:0 0 0 1px #ffffff40,0 12px 28px #050a2acc!important;font-weight:900;font-size:15px}
+  .db-fab b{font-variant-numeric:tabular-nums}
+  .db-fab[data-state="invalid"]{background:#ff9e91!important}
+  .db-fab[data-state="valid"]{background:#7ff0b9!important}
+  .db-fab[aria-expanded="true"]{opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){#deckPanel *,html body.collection-open #collectionView #deckPanel{transition:none!important}}
+
+/* кнопки футера: однакові скляні, незалежно від старих правил для #randomDeck/#defaultDeck */
+html body.collection-open #collectionView #deckPanel .db-foot-row>button,html body.collection-open #collectionView #deckPanel .db-more>button{
+  background:#ffffff14!important;background-image:none!important;border:1px solid #ffffff59!important;border-radius:12px!important;box-shadow:none!important;color:#fff!important;
+  font-size:13px!important;font-weight:800;text-shadow:none!important;transform:none!important}
+html body.collection-open #collectionView #deckPanel .db-foot-row>button:hover,html body.collection-open #collectionView #deckPanel .db-more>button:hover{background:#ffffff2b!important;border-color:#fff!important}
+html body.collection-open #collectionView #deckPanel .db-menu button#clearDeck{background:none!important;border:0!important;color:#ff7a6b!important;text-align:left;}
+html body.collection-open #collectionView #deckPanel .db-menu button#clearDeck:hover{background:#ff7a6b1f!important}
+#deckPanel .db-toolbar{padding:10px 16px 6px}
+
+@media (min-width:621px) and (max-width:1100px){#deckPanel[data-mode="visual"] .db-thumb{width:42px;height:42px}#deckPanel .db-row{gap:8px}#deckPanel .db-weapon{margin-left:30px}}
+html body .db-fab b,html body .db-fab{color:#0a1040!important;text-shadow:none!important}
+/* список заповнює всю висоту панелі, футер притиснутий донизу (старе обмеження 40dvh прибрано) */
+html body.collection-open #collectionView #deckPanel #builderList{max-height:none!important;flex:1 1 0!important;min-height:0}
+@media (max-width:620px){html body.collection-open #collectionView #deckPanel #builderList{flex:0 1 auto!important;max-height:34dvh!important}}
+
+/* ---------- панель без кольору: лише розмиття фону, тонка біла межа, текст із м'якою тінню ---------- */
+html body.collection-open #collectionView #deckPanel{
+  box-shadow:none!important;
+  }
+#deckPanel :is(h2,h3,p,span,b,li,button,small,u){text-shadow:0 1px 3px #0a1040e6,0 0 8px #0a104099}
+#deckPanel .db-bar{background:#ffffff3d;box-shadow:0 0 0 1px #0a104033}
+
+#deckPanel .db-seg{background:#0a104059;border:1px solid #ffffff2e}
+
+#deckPanel #saveDeck:disabled{background:none!important;border-color:#ffffff59!important;color:#fff!important;opacity:.7}
+#deckPanel .db-thumb{box-shadow:0 2px 8px #0a104099}
+#deckPanel .db-valid li{font-weight:800}
+/* перемикач: суцільна підкладка не потрібна, активний — світла пігулка */
+#deckPanel .db-seg button[aria-pressed="true"]{background:#ffffff2e!important;color:#fff!important;}
+

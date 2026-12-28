@@ -1,0 +1,203 @@
+/* Redesign "Duel": one table, mirrored sides around a centre line, hands are fans (opponent top, you bottom).
+   Loaded after theme.css. Roll back: remove the <link> to duel.css and the duel.js <script> from index.html. */
+
+/* ---------- layout: slim turn column on the left, the rest is the table ---------- */
+.table-layout{position:relative;display:grid!important;grid-template-columns:210px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)}
+.table-layout>.turn-column{grid-column:1;grid-row:1}
+.table-layout>.arena{grid-column:2;grid-row:1;padding-top:44px!important;}
+
+/* ---------- table surface: rims only; the centre line + ring are drawn by the divider so they sit exactly between the sides ---------- */
+
+.arena .divider{position:relative;z-index:0;padding:0!important;border-radius:0;
+  overflow:visible}
+.arena .divider::before{left:50%;top:50%;
+  pointer-events:none}
+.arena .divider::after{left:50%;top:50%;font-size:11px;font-weight:900;letter-spacing:.12em;}
+.arena .side{position:relative;z-index:1}
+
+/* ---------- mirror the opponent: their bench on top, their P1 next to the centre line, facing yours ---------- */
+
+.opponent .formation .slot::after{bottom:auto!important;top:-20px}
+
+/* ---------- your hand: a fan along the bottom edge ---------- */
+.table-layout>.hand-section{position:absolute!important;grid-column:1/-1!important;grid-row:1/-1!important;left:210px;right:0;bottom:0;top:auto;height:230px;width:auto!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important;pointer-events:none;z-index:40}
+.hand-section>*{pointer-events:auto}
+#hand{position:absolute;left:0;right:0;bottom:0;height:230px;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  overflow:visible!important;max-height:none!important;padding:0!important;gap:0!important;}
+#hand .hand-group,#hand .hand-group-cards{display:contents!important}
+#hand .hand-group-title{display:none!important}
+#hand .card:not(.ip-live){pointer-events:auto;flex:0 0 auto!important;margin-left:calc(var(--ov,40px)*-1)!important;position:relative;z-index:var(--fan-z,1);
+  transform:translateY(0);
+  transition:transform .22s cubic-bezier(.23,1,.32,1),filter .2s ease}
+#hand .card-ph{margin-left:calc(var(--ov,40px)*-1)!important}
+#hand>.hand-group:first-child .card:first-child,#hand>.card:first-child{margin-left:0!important}
+@media (hover:hover) and (pointer:fine){
+ #hand .card:not(.ip-live):not(:disabled):hover{z-index:200;}
+}
+#hand .card.selected:not(.ip-live){transform:translateY(-35px) rotate(0deg) scale(1.06)!important;z-index:190}
+
+/* hand counter and combo status sit in the bottom corners, clear of the fan */
+.hand-heading{position:absolute;right:14px;left:auto;bottom:10px;display:flex;gap:8px;font-size:13px;z-index:60}
+.hand-heading #selection{display:none}
+.hand-heading #selectedActions{display:flex;gap:6px}
+.combo-status{position:absolute!important;left:14px;right:auto;bottom:10px;max-width:240px;z-index:60}
+
+/* ---------- opponent hand: fan of backs hanging from the top edge, centred ---------- */
+
+.opp-hand{position:absolute!important;width:auto!important;height:64px!important;
+  display:flex;align-items:flex-start;flex-wrap:nowrap!important;pointer-events:none;z-index:6}
+.opp-hand-card{width:40px!important;height:56px!important;margin-left:-24px!important;border-width:2px;border-radius:7px;
+  transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*-6deg))!important;}
+.opp-hand-card:first-child{margin-left:0!important}
+.opp-hand b{position:absolute;left:100%;margin:0 0 0 12px!important;}
+
+/* reserve a strip for the fan so it never covers the bench row */
+.table-layout>.arena{padding-bottom:128px!important}
+
+/* card size follows the window height: two mirrored sides (2 rows each) + the hand strip must fit */
+.fit-content,:root{--card-w:calc(var(--card-h) * .735)!important}
+
+/* the fan shows the top ~55% of each card */
+
+#hand{justify-content:center!important;align-items:flex-end!important}
+
+#hand{margin-bottom:calc(var(--hh,174px) * -0.12)!important}
+
+/* opponent hand: directly under the OPPONENT label */
+.opponent .side-label{position:relative!important}
+.opp-hand{left:0!important;right:auto!important;top:calc(100% + 8px)!important;transform:none!important;justify-content:flex-start}
+.opp-hand-card{transform-origin:50% 120%}
+.opp-hand b{top:14px}
+/* both sides take the height of their content; the divider then sits exactly midway between the two benches */
+.arena .side{height:auto!important;min-height:0!important;}
+.arena .divider{margin:0!important}
+
+/* each formation hugs the centre line: opponent's sits at the bottom of its side, yours at the top of yours */
+
+.player .formation{align-self:start!important}
+
+.opponent .formation .lower{margin:0!important}
+.opponent .formation .top{margin:0!important}
+
+.opponent .formation{justify-items:center!important;}
+
+/* discard piles: readable text on the pastel table */
+.piles .pile:not([data-back]),.piles .pile:not([data-back]) .pile-top{color:var(--ink2)!important}
+.piles .pile:not([data-back]) .pile-top b,.piles .pile:not([data-back]) b{color:var(--ink2)!important;font-size:26px!important;font-weight:900!important;text-shadow:none!important;background:none!important;border:0!important;position:static!important;min-width:0}
+.piles .pile:not([data-back]) .pile-top>span:last-child,.piles .pile:not([data-back]) span{color:var(--ink2)!important;font-size:13px!important;font-weight:900!important;opacity:1!important;background:none!important;border:0!important;text-shadow:none!important;position:static!important;transform:none!important}
+.piles .pile:not([data-back]) .pile-top strong{color:var(--ink2)!important}
+
+/* field palettes are back to the original coloured fields with diagonal stripes (no pastel, no coloured rims) */
+
+.arena{background-color:var(--field)!important;
+  background-image:repeating-linear-gradient(45deg,#ffffff12 0 44px,transparent 44px 88px)!important}
+
+.arena .divider::after{color:#fff;}
+/* slots as in the original fields: dark translucent with white text (sand keeps dark text) */
+
+html:not([data-field="sand"]) .side .top .pair .slot,html:not([data-field="sand"]) .side .top .pair .slot:nth-child(1),html:not([data-field="sand"]) .side .top .pair .slot:nth-child(2){background:#0a0f2c59!important;}
+html:not([data-field="sand"]) .arena .side-label,html:not([data-field="sand"]) .arena .side-label span,html:not([data-field="sand"]) .arena small,html:not([data-field="sand"]) .empty span,html:not([data-field="sand"]) .empty small,html:not([data-field="sand"]) .slot .empty,html:not([data-field="sand"]) .slot::after,html:not([data-field="sand"]) .arena .rest-empty,html:not([data-field="sand"]) .arena .opponent-rest>span,html:not([data-field="sand"]) .arena .rest-section>*:not(.slot):not(.card){color:#fff!important;text-shadow:0 2px 0 #0a0f2c99!important}
+
+html:not([data-field="sand"]) .type-icon,html:not([data-field="sand"]) .empty .type-icon{filter:none!important}
+html:not([data-field="sand"]) .piles .pile:not([data-back]),html:not([data-field="sand"]) .piles .pile:not([data-back]) .pile-top,html:not([data-field="sand"]) .piles .pile:not([data-back]) b,html:not([data-field="sand"]) .piles .pile:not([data-back]) span{color:#fff!important}
+
+/* no dashes anywhere: every empty place gets a solid light frame with a thin dark outline (a flatter version of the P1 frame) */
+.slot,.side .pair .slot,.side .pair .slot:nth-child(1),.side .pair .slot:nth-child(2),
+.rest-empty,.piles .pile:not([data-back]),.card-pile[data-count="0"]:not([data-back]){
+  border:3px solid #cfe6ff!important;border-radius:16px!important;box-shadow:0 0 0 2px var(--ink)!important;background:#0a0f2c40!important}
+html[data-field="sand"] .slot,html[data-field="sand"] .rest-empty,html[data-field="sand"] .piles .pile:not([data-back]){background:#ffffff59!important}
+.side .top .pair .slot,.side .top .pair .slot:nth-child(1),.side .top .pair .slot:nth-child(2){border-width:4px!important;box-shadow:inset 0 0 0 3px #2e78af,0 0 0 3px var(--ink)!important}
+.slot.available,.slot.action-ready{border-color:var(--saffron)!important}
+.piles .pile:not([data-back]){border-radius:14px!important}
+html:not([data-field="sand"]) .slot,html:not([data-field="sand"]) .side .pair .slot,html:not([data-field="sand"]) .side .pair .slot:nth-child(1),html:not([data-field="sand"]) .side .pair .slot:nth-child(2),html:not([data-field="sand"]) .rest-empty,html:not([data-field="sand"]) .piles .pile:not([data-back]){
+  border:3px solid #cfe6ff!important;box-shadow:0 0 0 2px var(--ink)!important;background:#0a0f2c40!important}
+html:not([data-field="sand"]) .side .top .pair .slot,html:not([data-field="sand"]) .side .top .pair .slot:nth-child(1),html:not([data-field="sand"]) .side .top .pair .slot:nth-child(2){border:4px solid #cfe6ff!important;box-shadow:inset 0 0 0 3px #2e78af,0 0 0 3px var(--ink)!important}
+/* hover jitter fix: the card keeps a hit area below it, so lifting it never moves it out from under the pointer */
+#hand .card:not(.ip-live)::after{content:"";position:absolute;left:0;right:0;top:100%;height:150px}
+#hand{pointer-events:none}
+#hand .card{pointer-events:auto}
+#hand .card:not(.ip-live):not(:disabled):hover{transition:transform .2s cubic-bezier(.23,1,.32,1)!important}
+/* centre divider: the original thin line with the LINEBORN label in the middle (no band, no ring) */
+.arena .divider{display:flex!important;align-items:center;gap:14px;height:22px;background:none!important;font-size:12px!important;}
+html[data-field="sand"] .arena .divider{color:#5b4220!important;}
+.arena .divider::before,.arena .divider::after{content:""!important;position:static!important;flex:1;width:auto!important;height:2px!important;transform:none!important;border:0!important;border-radius:0!important;background:#ffffff80!important;opacity:1!important}
+html[data-field="sand"] .arena .divider::before,html[data-field="sand"] .arena .divider::after{background:#5b422080!important}
+/* ===== one row per side: P2 pair at the left edge, P1 pair in the middle, P3 pair at the right edge ===== */
+.arena .side .formation,.opponent .formation{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+  align-content:normal!important;width:100%!important;max-width:none!important;padding:0 12px!important;gap:12px}
+.arena .side .formation>.lower{display:contents!important}
+
+.opponent .formation .lower,.opponent .formation .top{grid-row:auto!important}
+
+#rest,.rest-grid{grid-template-rows:repeat(2,max-content)!important;grid-auto-rows:max-content!important;align-content:start!important;height:auto!important;min-height:0!important}
+.opponent-rest,.rest-section{align-self:start!important;height:auto!important;min-height:0!important}
+.arena .side{grid-template-rows:auto auto!important;align-content:start}
+.opponent .formation{align-self:center!important}
+.opponent .piles,.player .piles{align-self:center!important}
+.opponent{padding-bottom:0!important}
+.piles{gap:12px!important;top:auto!important}
+
+.opponent .formation{margin-top:14px!important}
+
+/* ===== P1 pair at the left, P2/P3 pairs close together on the right (no shrinking of anything) ===== */
+.arena .side .formation{justify-content:flex-start!important;gap:0!important}
+.arena .side .formation>.top{order:1!important;}
+.arena .side .formation>.lower>.pair:nth-child(1){order:2!important;margin-left:0!important}
+.arena .side .formation>.lower>.pair:nth-child(2){order:3!important;margin-left:10px!important}
+.arena .side .formation{padding:0 12px 0 0!important}
+#rest,.rest-grid{grid-template-columns:repeat(2,max-content)!important;gap:10px!important}
+/* every card place (field, rest, hand) uses one size, derived from the window height so two sides with a 2x2 rest zone fit */
+.fit-content,:root{--card-h:clamp(88px,calc((var(--fit-table,calc(100vh - 106px)) - 278px) / 4),174px)!important}
+.arena .side .formation{box-sizing:border-box!important;min-width:0}
+/* P2/P3 group sits close to the P1 pair and a little further from the centre line (mirrored for the opponent) */
+.arena .side .formation>.top{margin:0 56px 0 28px!important}
+.player .formation>.lower>.pair{transform:translateY(34px)}
+
+/* P1 pair on the same level as P2/P3 */
+.player .formation>.top{transform:translateY(34px)}
+
+/* opponent = exact mirror of your side around the centre line: far edges aligned, same distance from the line */
+
+.opponent .pair{align-items:flex-start!important}
+.opponent .pair .slot,.opponent .pair .slot:nth-child(2){align-self:flex-start!important}
+.opponent .formation>.top,.opponent .formation>.lower>.pair{transform:translateY(13px)!important}
+
+/* ===== opponent = your side rotated by 180 degrees (not mirrored): piles on the left, rest zone on the right, P1 pair on the right ===== */
+.opponent{grid-template-columns:auto minmax(0,1fr) auto!important}
+.opponent .side-label{grid-column:2!important;grid-row:1!important}
+.opponent .formation{grid-column:2!important;grid-row:2!important;}
+.opponent .piles{grid-column:1!important;grid-row:1/3!important;flex-direction:column-reverse!important}
+.opponent .opponent-rest{grid-column:3!important;grid-row:1/3!important}
+.opponent .formation>.top{margin:0 28px 0 56px!important}
+.opponent .pair{flex-direction:row-reverse!important}
+.opponent .formation>.lower>.pair:nth-child(1){margin:0!important}
+.opponent .formation>.lower>.pair:nth-child(2){margin:0 10px 0 0!important}
+.opponent .slot::after{left:4px!important;right:auto!important}
+.opponent .rest-grid{display:flex!important;flex-wrap:wrap-reverse!important;flex-direction:row-reverse!important;gap:10px!important;width:calc(var(--card-w)*2 + 12px)!important;}
+.opponent .opponent-rest{border:0!important}
+.opponent .formation{display:flex!important;flex-direction:row-reverse!important;justify-content:flex-start!important;align-items:center!important;align-content:normal!important;grid-template-rows:none!important}
+.opponent .formation>.top{order:1!important}
+.opponent .formation>.lower>.pair:nth-child(1){order:2!important}
+.opponent .formation>.lower>.pair:nth-child(2){order:3!important}
+.arena .side.opponent .formation{flex-direction:row-reverse!important;justify-content:flex-start!important;padding:0 0 0 12px!important}
+.arena .side.opponent .formation>.top{margin:0 28px 0 56px!important}
+.arena .side.opponent .formation>.lower>.pair:nth-child(1){margin:0!important}
+.arena .side.opponent .formation>.lower>.pair:nth-child(2){margin:0 10px 0 0!important}
+
+/* значок Герой/Зброя ближче до тексту */
+.empty>span{gap:0!important}
+.type-icon,.empty .type-icon{margin-left:1px!important}
+
+/* у іконки Зброї є прозорі поля зліва: підтягуємо ближче до напису */
+.empty .type-icon[src*="weapon"]{margin-left:-7px!important}
+
+/* центруємо лише напис Герой/Зброя, іконка висить праворуч від нього */
+
+.empty>span .type-icon{position:absolute!important;vertical-align:baseline!important}
+
+/* іконка Герой/Зброя — знизу по центру слота */
+.empty:has(.type-icon){position:relative!important}
+.empty>span{position:static!important}
+.empty>span .type-icon{left:50%!important;top:auto!important;bottom:8px;transform:translateX(-50%)!important;margin:0!important}
+.empty>span .type-icon[src*="weapon"]{margin-left:0!important}

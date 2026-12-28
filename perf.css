@@ -1,0 +1,21 @@
+/* Оптимізація: менше розмитих шарів над живою сценою, менше роботи для відеокарти. Підключено останнім. */
+:root{--glass-blur:8px}
+/* під час партії дрібні «пігулки» без розмиття: їх десятки, а за ними рухаються картки */
+html body:has(#gameView:not([hidden])) :is(.opp-hand b,.hand-heading,#comboStatus,#targetPrompt,#itemWait,#phaseBar){backdrop-filter:none!important;background:#0b124a73!important}
+/* поля вводу в колекції: розмиття не потрібне */
+html body.collection-open #collectionView :is(.collection-tools input,.collection-tools select){backdrop-filter:none!important}
+/* кнопка без розмиття на тлі відео меню */
+html body #mainMenu .release-notes:not(.collapsed){backdrop-filter:blur(4px)!important;}
+
+/* лічильник FPS */
+#fpsMeter{position:fixed;right:10px;bottom:10px;z-index:99999;font:700 13px/1.25 var(--ui);
+  pointer-events:none;white-space:pre;text-align:right}
+
+/* фон окремим шаром (а не background-attachment:fixed): не перемальовується при прокрутці */
+html body.collection-open{background:none!important;background-color:#0c1f5c!important}
+html body.collection-open::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:linear-gradient(#0a104059,#0a104099),url(bg-collection.webp) center/cover no-repeat}
+/* вимкнені кнопки: лише прозорість, без filter (їх у колекції сотня, кожна ставала окремим шаром) */
+html body button:disabled{filter:none!important}
+/* панель колоди прилипає й рухається над плитками: розмиття за нею перераховувалось би щокадру */
+html body.collection-open #collectionView .deck-builder{backdrop-filter:none!important;background:#0b124ae6!important}

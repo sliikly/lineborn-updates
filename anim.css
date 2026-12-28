@@ -1,0 +1,109 @@
+/* Lineborn v1.3 — motion, new deck, phase ball, card inspector.
+   Loaded after design.css. Every animation answers an action or marks a state change. */
+
+/* ---------- text can not be selected (inputs stay editable) ---------- */
+*{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+
+/* ---------- deck: a real stack of card backs ---------- */
+.card-pile[data-back]{position:relative;isolation:isolate;overflow:visible;--back:url(backs/colab.png);
+  transition:transform .15s var(--ease-out),opacity .2s var(--ease-out)}
+.card-pile[data-back="item"]{--back:url(backs/item.png)}
+.card-pile[data-back] .pile-layer{position:absolute;inset:0;width:100%;height:100%;background:var(--back) center/100% 100% no-repeat;
+  box-shadow:none;filter:brightness(.8);
+  z-index:calc(-12 + var(--layer))}
+
+.card-pile[data-back] .pile-top{position:relative;inset:auto;width:100%;height:100%;min-height:0;z-index:1;
+  background:var(--back) center/100% 100% no-repeat;
+  text-shadow:none;transition:transform .22s var(--ease-out)}
+.card-pile[data-back] .pile-top .pile-brand{display:none}
+.card-pile[data-back] .pile-top b{position:absolute;top:-10px;right:-10px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;
+  place-items:center;background:var(--saffron);color:#201808;font-size:15px;line-height:1;z-index:3}
+.card-pile[data-back] .pile-top>span:last-child{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:2px 10px;border-radius:10px;
+  color:var(--ivory);font-size:11px;line-height:1.2;white-space:nowrap;z-index:3}
+
+.card-pile[data-back]:not(:disabled):active{transform:scale(.97)}
+
+.card-pile[data-back][data-count="0"] .pile-top{border:1px dashed var(--rule);}
+.card-pile[data-back][data-count="0"] .pile-top b{background:var(--graphite-3);color:var(--ivory-dim)}
+
+/* ---------- hints: yellow frame, entrance, animated focus ring ---------- */
+
+.hint-focus{animation:hintRing 1.5s ease-in-out infinite}
+@keyframes hintRing{0%,100%{outline-offset:2px;outline-color:var(--saffron)}50%{outline-offset:7px;outline-color:#f2b13466}}
+
+/* ---------- combo notification ---------- */
+.combo-toast{position:fixed;top:78px;left:50%;z-index:700;display:flex;align-items:center;max-width:min(520px,calc(100vw - 24px));
+
+  pointer-events:none;animation:comboIn .55s var(--ease-out) both;}
+.combo-toast.leaving{animation:comboOut .35s var(--ease-out) both}
+
+.combo-toast strong{display:block;}
+.combo-toast span{font-size:13px;color:var(--ivory-dim)}
+@keyframes comboIn{from{opacity:0;transform:translate(-50%,-20px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes comboOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-12px) scale(.96)}}
+
+.combo-pulse{animation:comboPulse 1.1s var(--ease-out) 2}
+@keyframes comboPulse{0%{outline:3px solid var(--ca,#fff);outline-offset:0;transform:scale(1)}50%{outline:3px solid var(--cb,#fff);outline-offset:6px;transform:scale(1.05)}100%{outline:3px solid transparent;outline-offset:10px;transform:scale(1)}}
+.combo-status.combo-flash{animation:comboFlash 1.2s var(--ease-out)}
+@keyframes comboFlash{0%{background:#f2b13433}100%{background:transparent}}
+
+/* ---------- turn banner ---------- */
+.turn-banner{position:fixed;right:0;z-index:650;display:flex;justify-content:center;pointer-events:none}
+.turn-banner span{
+  font-family:var(--display);animation:bannerSweep 1.5s var(--ease-in-out) both}
+@keyframes bannerSweep{0%{opacity:0;transform:translateX(-120px) scaleX(.9)}22%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateX(120px) scaleX(.9)}}
+
+/* ---------- board entrance and dialogs ---------- */
+.board-enter .arena{animation:boardIn .5s var(--ease-out) both}
+.board-enter .slot{animation:slotIn .45s var(--ease-out) both;animation-delay:calc(var(--n,0)*28ms)}
+@keyframes boardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes slotIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+dialog[open]{animation:dialogIn .22s var(--ease-out)}
+dialog[open]::backdrop{animation:backdropIn .22s var(--ease-out)}
+@keyframes dialogIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+.menu-buttons button{animation:menuRise .5s var(--ease-out) both}
+.menu-buttons button:nth-child(2){animation-delay:.06s}.menu-buttons button:nth-child(3){animation-delay:.12s}
+.menu-buttons button:nth-child(4){animation-delay:.18s}.menu-buttons button:nth-child(5){animation-delay:.24s}
+.menu-buttons button:nth-child(6){animation-delay:.3s}.menu-buttons button:nth-child(7){animation-delay:.36s}.menu-buttons button:nth-child(n+8){animation-delay:.42s}
+@keyframes menuRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slot.available,.slot.action-ready{animation:slotCall 1.6s ease-in-out infinite}
+@keyframes slotCall{0%,100%{border-color:var(--saffron)}50%{border-color:#f2b13455}}
+
+/* картка в польоті двобічна: лице (точна копія картки) і сорочка; перевертає їх .fly-flip */
+.fly-card{will-change:transform;perspective:800px}
+.fly-flip,.fly-face,.fly-back{position:absolute;inset:0}
+.fly-flip{transform-style:preserve-3d;will-change:transform}
+.fly-face,.fly-back{backface-visibility:hidden}
+.fly-back{transform:rotateY(180deg);background:var(--fb) center/100% 100% no-repeat;box-shadow:0 6px 14px #0a104073}
+
+/* ---------- card inspector (right click) ---------- */
+dialog.inspect{padding:0;overflow:visible;animation:none}
+
+/* ---------- rules ---------- */
+.rules-doc{max-width:760px;margin:0 auto;padding:4px 4px 24px;color:var(--ivory)}
+.rules-doc section{padding:14px 16px;}
+.rules-doc h3{margin:0 0 10px;font-size:19px;}
+.rules-doc ol,.rules-doc ul{margin:0;padding-left:22px}
+.rules-doc li{margin:0 0 8px;line-height:1.55;color:var(--ivory)}
+.rules-doc li::marker{font-weight:700}
+.rules-doc p{margin:8px 0 0;line-height:1.55;color:var(--ivory)}
+.rules-doc b{color:var(--ivory);}
+.rules-doc .rule-example{padding:8px 12px;border-left:3px solid var(--saffron);background:var(--graphite);color:var(--ivory-dim);border-radius:0 6px 6px 0}
+.rules-doc .rule-steps{counter-reset:step;list-style:none;padding-left:0}
+.rules-doc .rule-steps>li{counter-increment:step;position:relative;padding:8px 10px 8px 46px;}
+.rules-doc .rule-steps>li::before{position:absolute;place-items:center;
+  }
+
+@media (prefers-reduced-motion:reduce){
+  .combo-toast,.turn-banner span,.hint-focus,.slot.available,.slot.action-ready,.combo-pulse,.card.just-placed,.card-pile.deck-bump .pile-top{animation:none!important}
+  #phaseNumber{transition:none!important}
+}
+
+dialog.inspect{position:fixed!important;inset:0!important;margin:auto!important;width:max-content!important;height:max-content!important;max-width:100vw!important;max-height:100vh!important;display:none}
+dialog.inspect[open]{display:block;animation:none}
+
+.rules-doc li,.rules-doc p{font-weight:400}
+.rules-doc b{font-weight:700}

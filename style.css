@@ -1,0 +1,464 @@
+:root{color-scheme:dark;}*{box-sizing:border-box}body{margin:0;font:14px/1.35 system-ui,sans-serif}button{font:inherit;cursor:pointer;padding:5px 9px}button:hover{border-color:#c1edff}button:disabled{cursor:default}header{margin:auto;display:flex;align-items:center;gap:18px;padding:6px 18px}header strong{font-size:23px;letter-spacing:-1px}header span{font-size:12px;letter-spacing:2px}header button{margin-left:auto}main{margin:auto;padding:0 14px}.side{position:relative;}.side-label{display:flex;justify-content:space-between;margin-bottom:4px}.side-label span{letter-spacing:0;}.formation{display:flex;}.pair{display:flex;}.lower{display:flex;}.top{display:flex;justify-content:center}.slot{flex-shrink:0}.empty{width:100%;height:100%;border:0;flex-direction:column;align-items:center;justify-content:center;padding:3px}.card{width:var(--card-w);height:var(--card-h);flex-direction:column;text-align:left;overflow-wrap:anywhere;flex-shrink:0}.card strong{font-size:14px;line-height:1.12}.stat{font-size:14px;font-weight:700}.slot .card{width:100%;height:100%}.piles{position:absolute;right:0;display:flex;}.pile{min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}.pile b{font-size:21px}.divider{display:flex;align-items:center;gap:16px;font-size:12px;margin:6px 0}.divider:before,.divider:after{content:'';flex:1}.rest-section{margin:8px 94px 0 0;padding-top:5px}#rest{display:flex;justify-content:center}.rest-empty{display:flex;align-items:center;justify-content:center;text-align:center;}.hand-heading{flex-wrap:wrap}#handCount{color:#aac3d1;font-weight:400;margin-left:8px}#selection{color:#9cb4c2;font-size:12px}#selectedActions{margin-left:auto}#selectedActions button{font-size:12px;padding:3px 7px}#status{min-height:18px;margin:5px 0;font-size:14px;}details{font-size:14px;color:#a5bac5;padding:6px 0 14px}details p{max-width:850px}dialog{max-width:850px;width:90%;}.dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.dialog-head h2{font-size:20px}@media(max-width:620px){header span{display:none}.pile{padding:3px}.side-label span{display:none}main{padding:0 5px}.card strong{font-size:14px}#selection{display:none}}
+.main-menu{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}.menu-kicker{font-size:12px;}.main-menu h1{font-size:clamp(48px,9vw,82px);letter-spacing:-4px;}.menu-buttons{display:grid;}.menu-buttons button:first-child{background:#b8e9fa;color:#122630}.main-menu>p:last-child{color:#a5bac5}.setting{display:flex;gap:12px;align-items:center;padding:16px 0;font-size:16px}.setting input{width:20px;height:20px;accent-color:#b8e9fa}.game-hints{align-items:center;font-size:14px}.game-hints span{flex:1}.large-card-text .card{min-height:120px}.large-card-text .card strong{font-size:17px}.large-card-text .arena{overflow-x:auto}@media(max-width:620px){.game-hints{flex-wrap:wrap}.game-hints span{flex-basis:80%}header{gap:8px}}
+#onlineBar{display:flex;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:14px}#onlineStatus{flex:1;color:#b8e9fa}#joinForm input{padding:10px;font:inherit;min-width:0}#onlineDialog p{font-size:16px}.opponent .card{pointer-events:none}.opponent-rest{display:flex;gap:5px;align-items:center;justify-content:center;margin-top:5px;font-size:12px}
+.header-logo{width:110px;height:40px;object-position:center}.menu-logo{object-position:center}#phaseBar{display:flex;align-items:center;gap:16px;padding:8px 12px;margin:7px 0;font-size:14px}#phaseBar button{margin-left:auto}#phaseToken{display:flex;justify-content:center;}#cycleCount{color:#aec8d5}#specialInfo{color:#e4cb91}@media(max-width:620px){#phaseBar{gap:8px;flex-wrap:wrap}.header-logo{width:80px}}
+.table-layout #phaseBar{flex-direction:column;align-items:flex-start;gap:14px;margin:0;padding:14px}.table-layout #phaseBar button{margin:0;width:100%}.arena{min-width:0;padding:16px 14px}.formation,.opponent .formation{flex-direction:row;align-items:center;gap:30px;padding:5px 0 23px}.top{flex-shrink:0}.lower{gap:12px}.pair{gap:10px}.slot,.opponent .slot{height:var(--card-h);width:var(--card-w)}.card{position:relative;overflow:visible;isolation:isolate}.card-heading{width:100%}.card .card-heading strong{line-height:1.15;flex:1;min-width:0;text-align:left}.card-number{font-size:12px;margin-left:auto}.card-rarity{position:absolute;top:calc(100% + 3px);left:0;right:0;font-size:12px;line-height:16px;text-align:center;pointer-events:none;white-space:nowrap}.piles{align-content:center}.card-pile{position:relative;padding:0;opacity:1!important}.pile-layer{position:absolute;inset:0;border:1px solid #729ccb;border-radius:5px;background:#163f70;transform:translate(calc(var(--layer)*1.6px),calc(var(--layer)*-1.4px));z-index:calc(-10 + var(--layer))}.pile-top{background:linear-gradient(145deg,#28598d,#123456);border:1px solid #78a9d4;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;gap:2px;font-size:12px}.pile-top strong{font-size:12px;line-height:1.1}.pile-top b{font-size:19px}.pile-brand{font-size:12px;letter-spacing:.5px;color:#bfddfb}.card-pile[data-count="0"] .pile-top{color:#98aebd}.rest-section #rest{padding-bottom:20px;}#rest .card,#rest .rest-empty{height:var(--card-h);width:var(--card-w)}#hand{min-height:calc(var(--card-h) + 30px)}.opponent-rest{flex-wrap:wrap}.game-hints{position:fixed;z-index:100;width:min(310px,calc(100vw - 20px));display:grid;grid-template-columns:1fr auto;gap:10px;margin:0}.game-hints strong{white-space:normal}.game-hints #hintText{grid-column:1/-1;grid-row:2}.game-hints #nextHint{grid-column:1;justify-self:start}.game-hints #dismissHints{grid-column:2;grid-row:1}.hint-focus{outline-offset:5px!important}.large-card-text .formation{min-width:0}@media(max-width:700px){.table-layout #phaseBar{padding:9px;}.table-layout #phaseBar button{font-size:12px}.game-hints{display:grid}.game-hints span{flex-basis:auto}}
+.card-art{display:block;width:100%;overflow:hidden;border-radius:3px}.card-art img{width:100%;height:100%;object-position:center;}.weapon-bonus{text-align:left;}.weapon-bonus b{color:#c5e9ff}.weapon-bonus small{display:block;margin-top:5px;color:#a9d4fa;font-size:12px}.effect-tag{font-size:12px;color:#e5f596;line-height:1.1}
+.card-art img{object-fit:contain;}
+.card-art{height:clamp(55px,9vh,90px);flex:1;min-height:35px}.card{padding:6px}.card .card-heading strong{font-size:14px}.opponent-rest .card,#rest .card{height:var(--card-h)}.formation,.opponent .formation{padding-top:0;}.arena{padding-top:8px;padding-bottom:7px}.large-card-text .card,.large-card-text .slot,.large-card-text #rest .card{height:200px;width:145px;min-width:145px}.large-card-text .card-art{height:90px}#bonusTooltip{position:fixed;z-index:200;pointer-events:none}
+
+/* Responsive table: desktop row, portrait pairs, independently scrollable hand. */
+html{max-width:100%;scroll-padding-bottom:190px}
+header{height:auto;flex-wrap:wrap}
+main{min-width:0}
+.table-layout{min-width:0}
+.side,.rest-section,.large-card-text .side,.large-card-text .rest-section{min-width:0}
+.arena{overflow:visible}
+.formation,.opponent .formation{justify-content:flex-start}
+.hand-section{min-width:0}
+#hand{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#hand .card{scroll-snap-align:start}
+button,input,summary{touch-action:manipulation}
+dialog{max-height:85dvh;overflow:auto}
+@media(max-width:1250px){
+ .table-layout #phaseBar{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 12px}
+ .table-layout #phaseBar button{width:auto;margin-left:auto;min-height:44px}
+ .formation,.opponent .formation{justify-content:center;gap:22px}
+
+}
+@media(min-width:701px) and (max-width:1050px){
+ .pair{gap:5px}.lower{gap:9px}
+ .formation,.opponent .formation{gap:18px}
+ .large-card-text .formation{flex-wrap:wrap}
+ .large-card-text .lower{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ header{gap:6px;padding:6px 8px}
+ header span{display:none}
+ header button{margin-left:0;padding:8px;min-height:44px;font-size:14px}
+ .header-logo{width:66px;margin-right:auto}
+ main{padding:0 6px}
+
+ .menu-logo{max-width:100%;}
+
+ .table-layout #phaseBar{font-size:14px;gap:8px}
+
+ .table-layout #phaseBar>div:nth-child(3){flex-basis:100%;order:3}
+ .table-layout #phaseBar button{max-width:145px}
+ .arena{padding:8px}
+ .side{display:grid;}
+ .side-label{grid-column:1/-1;flex-wrap:wrap;gap:4px}
+ .formation,.opponent .formation{display:flex;flex-direction:column;align-items:center;min-width:0}
+ .lower{flex-direction:column;}
+
+ .top{padding-bottom:8px}
+ .piles{align-self:start;margin-top:6px;display:flex;}
+
+ .pile-top{padding:3px}
+ .pile-top strong{overflow-wrap:anywhere}
+ .card,.slot,.large-card-text .card,.large-card-text .slot,.large-card-text #rest .card{width:var(--card-w);min-width:0;height:var(--card-h)}
+ .card .card-heading strong{font-size:14px}
+ .large-card-text{--card-h:200px}
+ .large-card-text .card .card-heading strong{font-size:17px}
+ .rest-section{margin:4px 0 0;padding:8px 0 0}
+ #rest{display:grid;justify-items:center}
+
+ #rest .rest-empty{width:var(--card-w);height:80px}
+ .opponent-rest{display:flex;flex-wrap:wrap;gap:24px 8px}
+
+ .hand-section{position:sticky;bottom:0;z-index:20;background:#0b141cf5;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+ #selection{display:block;flex-basis:100%;font-size:14px}
+ #selectedActions{margin-left:0;display:flex;gap:8px}
+
+ #selectedActions button{min-height:44px;font-size:14px}
+ #hand{min-height:0;}
+
+ #hand .card-art{min-height:25px}
+
+ #status{font-size:14px}
+ dialog{width:calc(100% - 16px);max-width:none;padding:14px}
+ dialog button{min-height:44px}
+ .dialog-head{gap:8px;align-items:flex-start}
+ .dialog-head h2{font-size:18px;overflow-wrap:anywhere}
+
+ #onlineBar button{min-height:44px}
+ #joinForm input{font-size:16px}
+}
+@media(hover:none){button:hover{border-color:#496573}}
+.turn-column{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:start}
+.action-journal{padding:10px;min-width:0}
+.action-journal h2{font-size:14px;margin:0 0 8px}
+#actionLog{list-style:none;padding:0;margin:0;max-height:290px;overflow:auto;font-size:14px;overflow-wrap:anywhere}
+
+#placementCounts{font-size:14px;margin:0}
+
+#rest.action-ready{outline:1px solid #83e4cd;outline-offset:3px}
+button.action-ready{box-shadow:0 0 10px #4ee9c54d;border-color:#83e4cd}
+
+@media(max-width:1250px){.turn-column{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr)}#actionLog{max-height:140px}}
+@media(max-width:700px){.turn-column{display:flex}#actionLog{max-height:105px}.action-journal{padding:8px}}
+
+/* Wider desktop controls and direct targeting. */
+
+@media(min-width:1251px){#actionLog{max-height:380px}.table-layout #phaseBar{padding:18px}}
+
+#actionLog li{padding:10px 8px;margin-bottom:5px;}
+#actionLog .log-self{color:#c6efff;background:#153747;border-left-color:#7bd7ff}
+#actionLog .log-opponent{color:#ffd3a4;background:#3c2c25;border-left-color:#ffad65}
+#weaponPopup{position:fixed;z-index:210;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;display:grid;gap:8px}
+#weaponPopup p{margin:0;}
+#weaponPopup button{min-height:44px;text-align:left}
+#weaponPopup button:not(:disabled):not(:last-child){border-color:#8ce6cf;background:#1b4c50}
+#targetPrompt{justify-content:space-between;}
+.slot.source-active{outline:3px solid #ffd77f;outline-offset:3px}
+.opponent:has(.target-ready){opacity:1}
+.opponent .slot.target-ready{position:relative;outline-offset:3px;cursor:crosshair}
+.opponent .slot.target-ready .card{pointer-events:none}
+
+.target-hit{position:absolute;bottom:26px;right:4px;z-index:3;background:#4b300a;color:#fff2bf;border:1px solid #ffd77f;border-radius:4px;padding:3px 6px;font-size:14px;font-weight:700;pointer-events:none}
+@media(max-width:700px){#targetPrompt button{min-height:44px}}
+.card.type-hero{border:2px solid #69b5ff}
+.card.type-weapon{border:2px solid #64db96}
+.type-icon{display:inline-block;flex-shrink:0}
+.empty>span{display:flex;align-items:center;justify-content:center;}
+.card-type-icon{position:absolute;}
+
+.piles{width:var(--card-w);bottom:auto;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start}
+.card-pile,.pile-top{width:var(--card-w);height:var(--card-h);min-height:var(--card-h)}
+
+.rest-section{margin-right:0}
+.popup-trash-list{max-height:230px;overflow:auto}
+.popup-trash-list p{padding:7px 0;border-bottom:1px solid #466074}
+@media(max-width:700px){
+ .side{grid-template-columns:minmax(0,1fr) var(--card-w);gap:8px}
+ .piles{width:var(--card-w);position:static}
+
+ .pair{gap:5px}
+
+}
+/* One combat-height row, with discard piles aligned with the rest zones. */
+.side{min-height:0;padding-right:calc(var(--card-w) + 24px)}
+.side>.piles{bottom:auto;}
+
+.rest-section{position:relative;padding-right:calc(var(--card-w) + 24px)}
+.rest-section>#trash{position:absolute;right:0;top:22px}
+.opponent-rest{position:relative;border-top:1px solid #3a5360;padding:14px 0 24px;margin-right:0}
+.opponent-rest>.pile{position:absolute;left:calc(100% + 24px);top:14px}
+.opponent-rest>span{align-self:flex-start}
+.slot{position:relative}
+.slot::after{content:attr(data-position);position:absolute;right:4px;line-height:18px;pointer-events:none}
+
+.empty{display:grid;grid-template-rows:24px 20px;align-content:center;justify-items:center;gap:5px}
+.empty>span{height:24px;line-height:24px}
+.empty>small{height:20px;line-height:20px}
+.empty{isolation:isolate;background:#142a36}
+
+.opponent{opacity:1}
+@media(max-width:700px){
+ .side{padding-right:0}
+ .rest-section{padding-right:calc(var(--card-w) + 12px)}
+ .opponent-rest{grid-column:1;}
+ .opponent-rest>.pile{left:calc(100% + 8px)}
+
+ .rest-section>#trash{top:28px}
+
+ .slot::after{right:0}
+}
+.slot::after{font-size:12px}
+.slot .card-rarity{left:0;right:0;padding:0;text-align:center;font-size:12px}
+.formation,.opponent .formation{padding-bottom:44px}
+@media(max-width:700px){.lower{gap:38px}.formation,.opponent .formation{gap:38px}.slot::after{font-size:12px}}
+#fitFrame{position:relative;width:100%;min-width:0}
+.fit-content{position:absolute;top:0;left:var(--fit-offset,0px);transform-origin:top left;}
+
+.fit-content .turn-column{display:flex;flex-direction:column;gap:8px}
+.fit-content #phaseBar{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:10px;font-size:14px}
+.fit-content #phaseBar>div:nth-child(3){order:0;flex-basis:auto}
+.fit-content #phaseBar button{width:100%;max-width:none;min-height:30px;margin:0}
+
+.fit-content .side{min-height:0;}
+.fit-content .formation,.fit-content .opponent .formation{min-width:0}
+.fit-content .top{padding:0}
+.fit-content .lower{display:flex;flex-direction:row;}
+
+.fit-content .slot,.fit-content .card,.fit-content #rest .card{width:var(--card-w);height:var(--card-h);min-width:0;min-height:0}
+.fit-content .card{padding:4px;gap:2px}
+.fit-content .card-art{height:38px;}
+
+.fit-content .stat{font-size:12px}
+
+.fit-content .card-rarity,.fit-content .slot .card-rarity{font-size:10px;line-height:12px}
+
+.fit-content .side-label{font-size:11px;margin-bottom:4px}
+.fit-content .piles{position:absolute;right:0;width:var(--card-w);margin:0}
+.fit-content .card-pile,.fit-content .pile-top{width:var(--card-w);height:var(--card-h);min-height:var(--card-h)}
+
+.fit-content .rest-section>#trash{top:18px}
+
+.fit-content #rest .rest-empty{width:var(--card-w);height:var(--card-h)}
+
+.fit-content .opponent-rest>.pile{left:calc(100% + 24px);top:5px}
+.fit-content .opponent-rest .card{height:var(--card-h)}
+
+.fit-content .hand-section{position:static;padding:0;border:0;background:transparent}
+.fit-content .hand-heading{gap:8px}
+.fit-content #selection{flex-basis:auto}
+.fit-content #hand{min-height:0;}
+
+.fit-content #selectedActions button{min-height:26px;font-size:12px}
+.fit-content #status{margin:2px 0;font-size:12px;min-height:16px}
+.fit-content .empty{grid-template-rows:20px 16px;gap:3px}
+.fit-content .empty>span{height:20px;line-height:20px;font-size:12px}
+.fit-content .empty>small{height:16px;line-height:16px;font-size:11px}
+#rulesDialog{font-size:16px}
+
+/* Rest at left, a centered command pair above the two lower combat pairs. */
+
+.fit-content .turn-column{height:100%;min-height:0;overflow:hidden}
+.fit-content #phaseBar{flex:0 0 auto}
+.fit-content .action-journal{flex:1;min-height:0;position:relative;padding:10px}
+.fit-content .action-journal h2{margin:0;font-size:15px}
+.fit-content #actionLog{position:absolute;inset:40px 10px 10px;max-height:none;overflow:auto}
+.fit-content .arena{padding:8px 12px}
+.fit-content .side{display:grid;grid-template-columns:calc(var(--card-w)*2 + 22px) minmax(0,1fr) var(--card-w);grid-template-rows:20px auto;gap:3px 20px;padding:0;min-width:0}
+.fit-content .side>.side-label{grid-column:2/4;grid-row:1;margin:0}
+.fit-content .formation,.fit-content .opponent .formation{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:start;padding:0 0 22px}
+.fit-content .lower{gap:14px}
+.fit-content .pair{gap:8px}
+.fit-content .slot::after{right:3px;font-size:11px;line-height:13px}
+.fit-content .slot .card-rarity{top:calc(100% + 3px);bottom:auto;left:2px;right:28px;font-size:10px;line-height:11px;text-align:left}
+.fit-content .slot .card{padding-bottom:4px}
+
+.fit-content .card .card-heading strong{font-size:14px}
+.fit-content .card .stat{font-size:14px}
+.fit-content .side>.piles{position:static;grid-column:3;grid-row:2;display:flex;flex-direction:column;flex-wrap:nowrap;align-content:normal;justify-content:flex-start;width:var(--card-w);margin:0}
+.fit-content .rest-section,.fit-content .opponent-rest{position:static;grid-column:1;grid-row:1/3;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;min-width:0;border:0;border-right:1px solid #3a5360;padding:0 12px 0 0;margin:0}
+.fit-content .rest-section>.side-label,.fit-content .opponent-rest>span{height:20px;flex:none;font-size:11px;line-height:17px;white-space:nowrap;margin:0;letter-spacing:0}
+.fit-content .rest-section>.side-label>span{display:none}
+.fit-content #rest,.fit-content .rest-grid{display:grid;justify-content:start;padding:0;margin:0}
+.fit-content .rest-empty{width:var(--card-w);height:var(--card-h)}
+
+.fit-content .divider{margin:0 0 5px}
+
+/* Joop uses the two original photographs as the coin faces. */
+#coinDialog{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:22px;text-align:center;overflow:auto;}
+#coinDialog h2{margin:0 0 10px;font-size:24px}
+#coinDialog p{font-size:15px;color:#c6dbe9}
+.coin-stage{height:230px;display:flex;align-items:flex-end;justify-content:center;position:relative;perspective:850px;padding-bottom:24px;margin-top:12px}
+
+.coin-thumb{display:block;overflow:hidden;border-radius:50%;background:#28213e;border:3px solid #a99869;backface-visibility:hidden}
+.coin-thumb img{position:absolute;width:142%;height:130%;max-width:none;left:-22%;top:-16%}
+.coin-tail{transform:rotateY(180deg)}
+.coin-thumb.coin-tail{transform:none}
+
+#coinChoices{display:flex;justify-content:center;gap:16px}
+#coinChoices button{display:flex;align-items:center;gap:10px;padding:10px;font-size:16px}
+.coin-thumb{position:relative;inset:auto;width:45px;height:45px;flex:none;border-width:1px;box-shadow:none}
+#coinResult{min-height:42px}
+#coinBegin{background:#285b82;border-color:#97d4ff;margin-right:10px;padding:10px 16px}
+#coinCancel{padding:10px 16px}
+@media(max-height:600px){#coinDialog{padding:12px}.coin-stage{height:165px;margin-top:0}#coinDialog p{margin:8px 0}}
+#scorePanel{position:absolute;z-index:2;right:calc(var(--card-w) + 28px);top:28px;width:176px;box-sizing:border-box;padding:10px 11px;font-size:12px;line-height:1.35;}
+#scorePanel strong,#scorePanel small{display:block}
+#scorePanel strong{font-size:12px}
+#scorePanel small{margin-top:3px}
+#scorePanel .score-totals{font-weight:700;margin:4px 0;white-space:nowrap}
+.side.player{position:relative}
+#resultDialog,#chanceDialog{max-width:440px;padding:24px;text-align:center}#resultDialog button,#chanceChoices button{margin:5px}#chanceChoices{flex-wrap:wrap;justify-content:center}
+.resting-card .card-art{padding-right:30%}.rest-weapon{position:absolute;right:3px;top:32%;height:45%;display:flex;flex-direction:column;border:1px solid #68d4b6;border-radius:4px;overflow:hidden;}.rest-weapon img{width:100%;height:65%;object-fit:contain;}.rest-weapon span{font-size:9px;line-height:1.1;padding:2px}
+.motion-ghost{position:fixed!important;z-index:220;pointer-events:none!important;overflow:hidden!important;box-sizing:border-box;margin:0!important;transform-origin:center center;}
+.motion-beam{position:fixed;z-index:210;border-radius:999px;transform-origin:left center;pointer-events:none;}
+
+/* The weapon remains in its own slot, but reads as a smaller companion card. */
+
+.player .formation .card.type-hero,#hand .card,#rest .card{touch-action:none}
+
+.drag-source{opacity:.38!important}
+.drag-ghost{position:fixed;left:0;top:0;z-index:230;pointer-events:none;transform-origin:top left;filter:drop-shadow(0 14px 15px #000b)}
+.drag-ghost .card{position:absolute;margin:0!important;min-width:0;min-height:0;}
+
+.drag-ghost .drag-label{position:absolute;left:0;top:calc(100% + 7px);white-space:nowrap;border:1px solid #afd9eb;border-radius:5px;background:#142e40;padding:5px 8px;font-size:12px;color:#e8f6ff;box-shadow:0 3px 10px #0009}
+.drag-ghost .card-art{min-height:18px;height:38px;flex:1}
+.player .formation .card.type-hero:not(:disabled),#hand .card:not(:disabled),#rest .card:not(:disabled){cursor:grab}
+.drag-source{cursor:grabbing!important}
+
+/* Lineborn tabletop refresh. All effects are paint-only unless a slot changes size. */
+
+header span{color:#aad7e5;font-weight:650}
+
+button:not(.card):not(.empty):not(.pile):not(:disabled):hover{background:linear-gradient(145deg,#315973,#1d4052);border-color:#a9e8f3;box-shadow:inset 0 1px #e8faff44,0 4px 14px #2ca6c233;transform:translateY(-1px)}
+button:not(.card):not(.empty):not(.pile):active{transform:translateY(1px)}
+
+button:focus-visible,.slot[tabindex]:focus-visible{outline:3px solid #ffe4a1;outline-offset:3px}
+
+.side .pair .slot:nth-child(2){width:calc(var(--card-w)*.82);height:calc(var(--card-h)*.84);align-self:flex-end;}
+
+.side .pair .slot:nth-child(2) .card,.fit-content .pair .slot:nth-child(2) .card{width:100%;height:100%;margin:0;min-width:0;min-height:0}
+.side .pair .slot:nth-child(2) .card .card-heading strong{font-size:12px}
+.side .pair .slot:nth-child(2) .card .stat{font-size:12px}
+.side .pair .slot:nth-child(2) .card-art{min-height:20px}
+.side .pair .slot:nth-child(2) .card-rarity{font-size:9px}
+.slot .empty{border-radius:7px;}
+
+.hand-section{border-top:1px solid #63869b44}
+
+#targetPrompt{position:fixed;z-index:220;top:0;left:0;width:min(265px,calc(100vw - 16px));max-width:calc(100vw - 16px);margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+#targetPrompt span{flex:1 1 100%}
+#targetPrompt button{margin-left:auto}
+@media(prefers-reduced-motion:reduce){button:not(.card):not(.empty):not(.pile):hover{transform:none}}
+
+/* Keep the menu, header, and tabletop aligned with the visible screen. */
+header{width:100%;padding-inline:clamp(12px,1.2vw,22px)}
+.main-menu{width:100%;max-width:none;padding:clamp(12px,2.5vh,32px) 20px;}
+.main-menu h1{margin:0}.menu-logo{display:block;}
+.menu-buttons{width:min(100%,360px)}
+
+.main-menu>p:last-child{margin:0}
+@media(max-height:650px){.main-menu .menu-kicker{margin:0}}
+@media(max-width:700px){header{flex-wrap:wrap;height:auto;}}
+
+/* Lift only visual card faces; dragging and reduced-motion settings take priority. */
+
+@media(hover:hover){.card:not(:disabled):not(.drag-source):hover{z-index:5}} /* підйом під курсором — у кінці unify.css */
+
+/* A shrinking stack of separate card backs, with the live count on its face. */
+.card-pile{border:0!important;background:transparent!important;box-shadow:none!important;isolation:isolate;overflow:visible}
+.card-pile .pile-layer{inset:7px 7px 1px 1px;transform:translate(calc(var(--layer)*1.3px),calc(var(--layer)*-1.2px));z-index:calc(-12 + var(--layer))}
+.card-pile .pile-top{position:relative;z-index:1;width:calc(100% - 9px);height:calc(100% - 9px);min-height:0;border:2px solid #a7d5f0;border-radius:7px;background:radial-gradient(circle at 50% 43%,#316f9d 0 16%,transparent 17%),repeating-linear-gradient(135deg,#245987 0 10px,#194771 10px 20px);box-shadow:inset 0 0 0 4px #163954,inset 0 0 0 5px #9bc5df99,0 5px 11px #0008;text-shadow:0 1px 3px #071624}
+.card-pile .pile-brand{font-size:11px;font-weight:700;letter-spacing:1px}
+.card-pile .pile-top b{font-size:22px}
+.card-pile[data-count="0"] .pile-top{width:100%;height:100%;text-shadow:none}
+.card-pile[data-count="0"] .pile-brand{display:none}
+
+
+/* The full viewport is available to the menu and battlefield. The cropped logo
+   has the same artwork without the transparent padding in the source image. */
+header{max-width:none;min-height:46px}
+main{max-width:none;width:100%;padding-inline:clamp(8px,1vw,20px)}
+.main-menu{min-height:calc(100dvh - 46px);height:auto;justify-content:center;gap:clamp(7px,1.5vh,16px)}
+.menu-logo{width:min(85vw,560px);height:min(27dvh,265px);object-fit:contain}
+.header-logo{object-fit:contain}
+.release-notes{position:absolute;top:20px;left:clamp(16px,4vw,72px);width:min(330px,28vw);padding:14px 16px;text-align:left}.release-notes-label{margin:0;font-size:11px;}.release-notes h2{margin:4px 0 9px;font-size:20px}.release-notes ul{display:grid;gap:7px;margin:0;padding-left:17px;color:#c7d6df;font-size:13px}@media(max-width:900px){.release-notes{position:static;order:-1;width:min(100%,420px);margin:0 auto}.main-menu{justify-content:flex-start;padding-top:18px}}
+@media(max-height:650px){.menu-logo{height:min(23dvh,170px)}.main-menu{gap:5px}}
+@media(max-width:700px){.main-menu{min-height:calc(100dvh - 50px)}.menu-logo{width:min(90vw,480px);height:min(25dvh,230px)}}
+
+/* Confirmed hit feedback sits above both cards and the dragging ghost. */
+.hit-flash,.hit-sparks,.hit-number{position:fixed;z-index:240;pointer-events:none;transform:translate(-50%,-50%)}
+.hit-flash{width:var(--hit-size,110px);height:var(--hit-size,110px);border:3px solid #ffe89c;border-radius:50%;}
+.hit-sparks{width:100px;height:100px;background:conic-gradient(from 15deg,transparent 0 8%,#fff4ba 8% 10%,transparent 10% 29%,#ffd17b 29% 32%,transparent 32% 49%,#fff4ba 49% 52%,transparent 52% 70%,#ffd17b 70% 73%,transparent 73%);clip-path:polygon(50% 0,65% 34%,100% 25%,71% 51%,100% 78%,62% 66%,50% 100%,36% 65%,0 79%,27% 49%,0 22%,38% 34%)}
+.hit-number{text-align:center;}
+.hit-number.heal{border-color:#90f3c0;background:#193d37e8;}
+.drag-ghost .card{padding:4px;gap:2px}
+.drag-ghost .card-rarity{font-size:10px;line-height:11px}
+.drag-ghost .card .stat{font-size:14px}
+
+/* Compact type labels keep the illustration flexible in the fitted board. */
+.hero-traits{display:block;flex:none;font-size:9px;line-height:1.15;color:#c5dcf8;text-align:left;overflow-wrap:anywhere}
+.motion-sleep{background:#c2a5fa;}
+.motion-shock{background:#ffe680;}
+.attack-coin-result{position:fixed;right:12px;top:72px;z-index:1500;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);pointer-events:none}
+.attack-coin-result img{width:42px;height:42px;border-radius:50%;}
+.attack-coin-result img:nth-of-type(n+3){width:32px;height:32px}
+
+.life-count{font-size:.75em;white-space:nowrap;margin-left:4px;color:#b5e6ff}
+
+/* Show the original uploaded drawings on their white paper background. */
+.card-art{background:#fff}
+.card-art img,.rest-weapon img{background:#fff;mix-blend-mode:normal;filter:none}
+
+/* Wide desktop board: cards remain portrait and the hand sits in the right rail. */
+@media(min-width:761px){
+ .fit-content .table-layout{grid-template-rows:minmax(0,1fr);height:calc(100dvh - 74px)}
+ .fit-content .turn-column{grid-column:1;grid-row:1;height:100%;min-height:0}
+ .fit-content .arena{grid-column:2;grid-row:1;height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:visible}
+ .fit-content .side.opponent,.fit-content .side.player{flex:1 1 0;min-height:0}
+ .fit-content .hand-section{grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0;max-height:100%;overflow:hidden;padding:8px 0 0 8px;border-left:1px solid #456374}
+ .fit-content .combo-status{flex:none;align-items:flex-start;margin:0 0 8px;padding:7px;font-size:11px}
+ .fit-content .combo-action-button{margin:4px 0 0}
+ .fit-content .hand-heading{flex:none;flex-direction:column;gap:4px;font-size:12px}
+ .fit-content #selection{font-size:10px;line-height:1.25}
+ .fit-content #hand{flex:1;min-height:0;overscroll-behavior:contain}
+ .fit-content .hand-group{min-width:0;}
+ .fit-content .hand-group-title{white-space:normal;font-size:10px}
+ .fit-content .hand-group-cards{flex-direction:column;}
+
+ .fit-content #status{grid-column:1/-1}
+}
+/* Separate cards in hand into readable hero and support groups. */
+
+.hand-group{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0;padding:2px 9px 3px 2px;border-right:1px solid #49657388}
+.hand-group:last-child{border-right:0}
+.hand-group-title{margin:0;font-size:10px;line-height:1.2;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
+.hand-group-cards{display:flex;align-items:flex-start;gap:8px;min-height:var(--card-h)}
+.hand-group-empty{display:flex;align-items:center;min-height:var(--card-h);padding:0 8px;color:#8199a6;font-size:12px;white-space:nowrap}
+@media(max-width:700px){.hand-group{gap:3px;padding-right:7px}.hand-group-cards{gap:6px}.hand-group-title{font-size:9px;letter-spacing:.4px}}
+
+/* Storm mode: cycle-wide rule banner, settings details, and a target picker. */
+.storm-banner{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px;}
+.storm-banner strong{white-space:nowrap}
+.storm-banner span{flex:1;min-width:170px;line-height:1.35}
+.storm-banner button{background:#205d53;border-color:#80d7b5}
+.storm-rules{margin:0 0 12px;padding:0 0 4px;color:#a5bac5}
+.storm-rules summary{padding:8px 0;color:#b8e9fa;cursor:pointer}
+.storm-rules p{margin:6px 0;font-size:13px;line-height:1.45}
+#stormHealDialog{width:min(430px,calc(100vw - 24px));padding:18px}
+.storm-heal-targets{display:flex;flex-direction:column;gap:8px}
+.storm-heal-targets button{text-align:left;min-height:42px}
+@media(max-width:700px){.storm-banner{gap:5px;}.storm-banner span{min-width:125px}.storm-banner button{min-height:36px;padding:6px 9px}.storm-rules p{font-size:12px}}
+
+/* Hero classes, paired abilities, and their compact in-game reference. */
+.hero-class-line{display:flex;align-items:center;gap:2px;min-width:0;width:100%;height:10px;line-height:1;color:#c8d8e2;white-space:nowrap;overflow:hidden}
+.hero-class-line .class-glyph{width:9px;height:9px;flex:0 0 9px}
+.hero-class-line strong{font-size:9px;line-height:1;font-weight:800;letter-spacing:.1px}
+.hero-class-line small{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:8px;line-height:1;color:#b9cbd5}
+.class-name.class-tank,.hero-class-line.class-tank strong,.class-chip.class-tank{color:#58d895}
+.class-name.class-attack,.hero-class-line.class-attack strong,.class-chip.class-attack{color:#f4d34f}
+.class-name.class-support,.hero-class-line.class-support strong,.class-chip.class-support{color:#65b8f3}
+.class-name.class-control,.hero-class-line.class-control strong,.class-chip.class-control{color:#b391f0}
+.class-name.class-balance,.hero-class-line.class-balance strong,.class-chip.class-balance{color:#fa7886}
+.class-info-button{min-height:34px!important;width:auto!important;margin:0!important;padding:6px 10px!important;font-size:12px!important;color:#b9c9d3;background:#172a36;border-color:#536a78;box-shadow:none!important}
+.combo-status{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px;padding:5px 8px;font-size:11px;line-height:1.3}
+
+.combo-action-button{min-height:28px!important;padding:4px 9px!important;font-size:11px!important;margin-left:auto;background:#1e3b45;border-color:#5c9291}
+.class-info-dialog,.class-target-dialog{width:min(690px,calc(100vw - 22px));max-height:min(86dvh,850px);padding:clamp(12px,2vw,20px);overflow:auto}
+.class-info-dialog .dialog-head,.class-target-dialog .dialog-head{position:sticky;top:-2px;z-index:2;background:#12232e;padding:4px 0 8px}
+.class-info-dialog h2,.class-target-dialog h2{font-size:clamp(17px,2.3vw,22px)}
+.class-info-note,.class-advantage{font-size:12px;line-height:1.45}
+
+.class-legend{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.class-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid currentColor;border-radius:20px;background:#101e28;font-size:11px}
+.class-glyph{display:inline-block;width:16px;height:16px;vertical-align:middle;flex:none}
+.class-combo-list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;border-top:1px solid #354956}
+.class-combo-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:start;padding:11px 5px;border-bottom:1px solid #354956}
+.class-combo-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#172b37;color:#b9d9e8;font-size:19px}
+.class-combo-row strong{font-size:12px;line-height:1.35}
+.class-combo-row p{margin:4px 0 0;font-size:11px;line-height:1.4}
+.class-target-dialog{width:min(430px,calc(100vw - 22px))}
+
+.class-target-list button{min-height:42px}
+@media(max-width:700px){.hero-class-line{height:10px;gap:2px}.hero-class-line .class-glyph{width:9px;height:9px;flex-basis:9px}.hero-class-line strong{font-size:9px}.combo-status{font-size:10px;gap:5px}.combo-action-button{margin-left:0}.class-combo-list{grid-template-columns:1fr}.class-combo-row{padding:9px 3px}.class-combo-row p{font-size:12px}.class-info-dialog,.class-target-dialog{max-height:88dvh}}
+
+/* Give the hand its own two-column rail and keep the field within the marked width. */
+@media(min-width:761px){
+ .fit-content .hand-section{grid-column:3}
+
+ .fit-content .hand-group{width:100%;flex:none;padding:4px 0 12px;border:0;border-bottom:1px solid #49657388}
+ .fit-content .hand-group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px 10px;min-height:0}
+ .fit-content #hand .card{min-width:0;overflow:visible}
+ .fit-content #hand .card-art{flex:1 1 52px;min-height:52px;margin-top:3px}
+}
+
+/* Keep card metadata on its own line so it never touches the artwork. */
+.fit-content .card-heading{flex:none;min-height:min-content}
+.fit-content .card-title-stack{align-items:flex-start;min-width:0}
+.fit-content .hero-traits{display:block;flex:none;min-height:15px;padding:1px 2px 3px;line-height:1.2;overflow-wrap:anywhere}
+.fit-content .card-art{flex:1 1 45px;min-height:45px;margin-top:3px}
+
+/* Keep all in-game controls together in a predictable toolbar. */
+
+.class-info-dialog .dialog-head{background:transparent!important}
+.class-info-button{align-self:center}
+
+.hero-class-line.class-tank .class-glyph{color:#58d895}.hero-class-line.class-attack .class-glyph{color:#f4d34f}.hero-class-line.class-support .class-glyph{color:#65b8f3}.hero-class-line.class-control .class-glyph{color:#b391f0}.hero-class-line.class-balance .class-glyph{color:#fa7886}

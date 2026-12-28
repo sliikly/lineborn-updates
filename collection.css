@@ -1,0 +1,40 @@
+/* Identical title/type rows give each equal-sized card an equal art viewport. */
+.card{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:stretch;grid-template-rows:19% 8% minmax(0,1fr) 12%;gap:1px;align-content:stretch}
+.card .card-heading{grid-row:1;grid-template-columns:minmax(0,1fr) auto;min-height:0;align-self:start}
+.card .card-heading .card-title-stack{align-items:flex-start;gap:0;min-width:0;}
+.card .card-heading .card-title-stack>strong{flex:none;min-width:0;font-size:min(14px,calc(var(--card-w)*.105));line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.card .hero-traits{grid-row:2;min-height:0;overflow:hidden;line-height:1.1}
+.card .card-art,.fit-content .card .card-art,.drag-ghost .card .card-art{grid-row:3;width:100%;height:100%;min-width:0;min-height:0;flex:none;padding:0}
+.card .card-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.card .stat{grid-row:4;min-height:0;align-self:center;white-space:nowrap}
+.card .effect-tag{position:absolute;bottom:18%;z-index:1}
+.collection-open #gameView{display:none}
+#collectionView{max-width:1500px;margin:auto;padding:24px 12px 48px}
+.collection-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.collection-tools{display:flex;gap:12px;margin-bottom:20px;align-items:end}
+.collection-tools label{display:grid;gap:5px;font-size:13px}.collection-tools label:first-child{flex:1}
+.collection-tools input,.collection-tools select{width:100%;min-width:0;padding:11px;font:inherit}
+#collectionGrid,#itemGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px 16px}
+.collection-tile{min-width:0}
+.collection-tile .card{width:100%;height:210px;min-width:0;min-height:0;padding:7px;grid-template-rows:28px 17px minmax(0,1fr) 20px;margin-bottom:22px}
+.collection-tile .card .card-heading strong{font-size:14px}.collection-tile .hero-traits{font-size:10px}.collection-tile .card-rarity{font-size:11px}
+.deck-controls{display:flex;gap:6px;align-items:center;justify-content:center;flex-shrink:0}
+.deck-controls button{width:32px;height:32px;padding:0;font-size:20px;line-height:1}.deck-controls span{min-width:34px;text-align:center;font-size:12px;}
+.deck-builder{position:sticky;top:16px;padding:20px;}
+.deck-builder h2{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin:0 0 12px;gap:8px}
+
+#builderList{max-height:40dvh;overflow:auto;}
+
+#builderValidation,#collectionStatus{font-size:13px;line-height:1.45}
+#saveDeck{width:100%;min-height:44px;}
+.deck-builder>small{display:block;font-size:11px;line-height:1.5}
+#collectionCardDialog{width:min(720px,calc(100vw - 24px));max-height:90dvh;padding:22px}
+.collection-detail{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+.collection-detail>.card{width:220px;height:300px;min-width:0;min-height:0;grid-template-rows:36px 22px minmax(0,1fr) 26px;padding:10px;margin-bottom:24px;pointer-events:none}
+.collection-detail .hero-traits{font-size:12px}.collection-detail h2{margin-top:0;font-size:25px}.collection-detail p{font-size:14px;line-height:1.6}.collection-detail .collection-big-stat{font-size:22px;font-weight:700;}.collection-detail .deck-controls{justify-content:flex-start}
+@media(max-width:850px){.collection-layout{grid-template-columns:minmax(0,1fr) 290px;gap:14px}.deck-builder{padding:14px}#collectionGrid,#itemGrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.collection-tile .card{height:195px}}
+@media(max-width:620px){#collectionView{padding:16px 0 32px}.collection-layout{display:flex;flex-direction:column}.collection-catalog,.deck-builder{width:100%}.deck-builder{position:static}.collection-tools{gap:8px}.collection-tools label{font-size:12px}.collection-tools label:last-child{max-width:120px}#collectionGrid,#itemGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.deck-controls button{width:40px;height:40px}.collection-detail{grid-template-columns:1fr;gap:8px}.collection-detail>.card{margin:0 auto 24px}.collection-detail .deck-controls{justify-content:center}.collection-detail h2{font-size:22px}.collection-tile .card{height:210px}}
+
+.collection-set-heading{display:flex;align-items:center;gap:9px;margin:15px 0 5px;font-size:18px;line-height:1.3;}
+.collection-set-heading::after{content:"";height:1px;flex:1;align-self:center;margin-left:6px}
+.collection-set-dot{display:inline-block;width:12px;height:12px;flex:0 0 12px;border-radius:50%;}

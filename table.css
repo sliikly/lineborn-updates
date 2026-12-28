@@ -1,0 +1,412 @@
+/* Редизайн «Яскравий TCG»: світлий глянцевий інтерфейс у дусі сучасних цифрових карткових ігор —
+   небесне тло, білі панелі, насичений синій ігровий килимок із зонами, жовта головна дія, голографічний блиск карток.
+   Лише вигляд і рух: розмітка, правила, тексти й самі картки не змінюються. Підключено останнім.
+   Відкат: прибрати <link href="table.css"> і <script src="fx.js"> з index.html. */
+
+/* ---------- токени ---------- */
+:root{
+  --ink:#1c2b4a;
+  --graphite:#c6cddb;--graphite-2:#d9dde6;--graphite-3:#bcc5d6;
+  --rule:#9aa9c6;--rule-soft:#b4bfd3;
+  --ivory:#1c2b4a;--ivory-dim:#43527a;
+  --saffron:#ffc93c;--rose:#ee4b3a;
+  --field:#2c356b;
+  --ink2:#ffffff;
+  --blue:#2f6fe0;--blue-deep:#1c3f9c;--yellow-hi:#ffe27a;--yellow-lo:#f5a800;
+  --pop:0 8px 22px #2a4f9a33;
+  --soft:0 1px 0 #ffffff40 inset,0 10px 26px #2a4f9a2e,0 2px 6px #2a4f9a1f;
+  /* рух: одна система для всієї гри */
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+  --t-press:120ms;--t-fast:180ms;--t-slow:520ms;
+}
+
+/* ---------- тло й шапка ---------- */
+
+html body header{--ivory:#fff;--ivory-dim:#dbe7ff;color:#fff}
+h1,h2,h3,h4,dialog h2,.release-notes h2,.divider,.rules-doc h3,.side-label,.hand-heading,#turnOwner,.action-journal h2,#scorePanel>strong{font-family:var(--display)!important;letter-spacing:0;font-weight:900}
+
+/* ---------- стіл: біла рамка + синій ігровий килимок ---------- */
+html body .table-layout{border-radius:28px!important;padding:10px!important}
+html body .table-layout>.arena{--ivory:#fff;--ivory-dim:#e3eeff;background-color:var(--field)!important;
+  background-image:
+    radial-gradient(circle at 50% 50%,#fff0 0 92px,#ffffff38 92px 96px,#fff0 96px 132px,#ffffff1f 132px 134px,#fff0 134px),
+    linear-gradient(115deg,#fff0 0 38%,#ffffff17 38% 46%,#fff0 46% 58%,#ffffff0f 58% 62%,#fff0 62%),
+    radial-gradient(90% 70% at 50% 0,#5a64a8 0,#fff0 70%),
+    linear-gradient(170deg,#424c8a,#2c356b 55%,#222852)!important;
+  background-size:auto!important;background-blend-mode:normal!important;
+  border-radius:20px!important;box-shadow:inset 0 0 0 2px #ffffff40,inset 0 14px 40px #1c3f9c80,inset 0 -10px 30px #12307a66!important}
+
+/* підписи на килимку */
+html body .arena .divider,html body .arena .side-label,html body .arena .side-label span,html body .arena small,html body .arena .rest-empty,html body .arena .opponent-rest>span,html body .arena .rest-section>*:not(.slot):not(.card){color:#fff!important;text-shadow:0 1px 2px #12307a99!important;font-weight:900!important}
+html body .arena .divider{letter-spacing:.3em;color:#ffffffd9!important}
+html body .arena .divider:before,html body .arena .divider:after{background:linear-gradient(90deg,#fff0,#ffffff8c 25%,#ffffff8c 75%,#fff0)!important;height:2px!important;border-radius:2px}
+
+/* зони для карток: світлі «віконця» в килимку */
+html:not(#_):not(#__) .slot,html:not(#_):not(#__) .side .pair .slot:nth-child(n),html:not(#_):not(#__) .rest-empty,html:not(#_):not(#__) .piles .pile:not([data-back]),html:not(#_):not(#__) .card-pile[data-count="0"]:not([data-back]){
+  background:#ffffff21!important;border:2px solid #ffffff73!important;border-radius:14px!important;box-shadow:inset 0 2px 10px #12307a59!important;outline:0;transition:border-color var(--t-fast) var(--ease-out),box-shadow var(--t-fast) var(--ease-out),background-color var(--t-fast) var(--ease-out)}
+html:not(#_):not(#__) .side .top .pair .slot:nth-child(n){background:#ffffff2e!important;border:2px solid #ffffffb3!important;box-shadow:inset 0 2px 10px #12307a59,0 0 0 4px #ffffff1f!important}
+html:not(#_):not(#__) .slot:hover{border-color:#fff!important}
+html:not(#_):not(#__) .slot.available,html:not(#_):not(#__) .slot.action-ready{border-color:var(--yellow-hi)!important;background:#ffe27a33!important;box-shadow:0 0 0 4px #ffe27a59,0 0 22px #ffe27aa6,inset 0 2px 10px #12307a40!important}
+html:not(#_):not(#__) .slot.target-ready,html:not(#_):not(#__) .opponent .slot.target-ready{border-color:#fff!important;background:#ff6b5a40!important;box-shadow:0 0 0 4px #ff6b5a73,0 0 26px #ff6b5ab3!important;outline:0!important}
+html body .slot .empty,html body .slot .empty span,html body .slot .empty small,html body .empty span,html body .empty small{color:#ffffffe6!important;text-shadow:0 1px 2px #12307a80!important;font-weight:800}
+html body .slot::after{color:#ffffffcc!important}
+
+/* ---------- картки: глянцеві предмети з голографічним блиском ---------- */
+html body .card{border-color:#16233f!important;box-shadow:0 2px 0 #12307a66,0 8px 16px #12307a59,inset 0 1px 0 #ffffff59!important}
+html body .slot .card{box-shadow:0 2px 0 #12307a66,0 6px 12px #12307a66,inset 0 1px 0 #ffffff59!important}
+html body .card .card-art{box-shadow:0 0 0 1px #16233f,inset 0 2px 6px #0002!important}
+html body .card.selected,html body .card.action-ready{box-shadow:0 0 0 3px var(--yellow-hi),0 0 22px #ffe27acc,0 8px 16px #12307a59!important}
+html body .card:not(.inspected)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffffb3 0,#ffffff40 18%,#fff0 45%),linear-gradient(calc(110deg + var(--ga,0deg)),#ff6ad533 0,#6ae3ff33 25%,#fff0 40%,#fff06a33 60%,#6aff9b2e 80%,#fff0 100%);
+  transition:opacity var(--t-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+ html body .card.fx-shine::before{opacity:1}
+ html body #hand .card:not(.ip-live):not(:disabled):hover{transform:translateY(-37px) scale(1.08)!important;transform-origin:50% 50%!important;filter:none!important;box-shadow:0 2px 0 #12307a66,0 20px 28px #12307a73,inset 0 1px 0 #ffffff59!important;transition:transform var(--t-fast) var(--ease-out)!important}
+}
+/* приземлення картки на стіл: «хлопок» із хвилею */
+html body .card.just-placed{animation:cardSlam var(--t-slow) var(--ease-out)!important}
+@keyframes cardSlam{0%{transform:translateY(-22px) scale(1.2);box-shadow:0 30px 30px #12307a40}45%{transform:translateY(0) scale(.96)}70%{transform:scale(1.03);box-shadow:0 0 0 10px #ffffff59,0 0 0 22px #ffffff00}100%{transform:none;box-shadow:0 0 0 26px #fff0}}
+/* колоди й рука суперника */
+html:not(#_):not(#__) .card-pile[data-back] .pile-top{border-color:#16233f!important;box-shadow:0 2px 0 #12307a66,0 8px 14px #12307a66!important}
+html:not(#_):not(#__) .card-pile:not([data-back]) .pile-top{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
+html body .opp-hand-card{border-color:#16233f!important;box-shadow:0 3px 6px #12307a80!important}
+
+/* ---------- бічна панель: білі картки-панелі ---------- */
+html body .turn-column{background:transparent!important}
+
+html body #phaseBar *,html body #scorePanel *{color:inherit}
+
+html body #actionLog li.log-opponent{border-left-color:var(--rose)!important;}
+
+/* ---------- кнопки: глянцеві «пігулки» ---------- */
+
+html body button:not(.card):not(.empty):not(.pile):not(.slot):not(:disabled):active{transform:scale(.96)!important;transition-duration:var(--t-press)}
+html body button:not(.card):not(.empty):not(.pile):not(.slot):disabled{opacity:.5;}
+/* головна дія — жовта */
+html body #endTurn,html body #endTurn.action-ready,html body #saveDeck{background:linear-gradient(var(--yellow-hi),var(--saffron) 55%,var(--yellow-lo))!important;color:#4a3300!important;border:2px solid #fff!important;border-radius:999px!important;
+  box-shadow:0 1px 0 #fff9 inset,0 6px 14px #f5a80080!important;text-shadow:0 1px 0 #fff7!important;font-size:15px!important;font-weight:900}
+
+/* ---------- текстові пункти (головне меню, шапка, мова) лишаються текстом ---------- */
+html body #mainMenu .menu-buttons button,html body #mainMenu .menu-buttons button:not(:disabled):hover,html body .language-switch button,html body .language-switch button:not(:disabled):hover{background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html body #mainMenu .menu-buttons button{font-family:var(--display)!important;font-weight:900!important;
+  transform:none}
+@media (hover:hover) and (pointer:fine){
+ html body .language-switch button:not(:disabled):hover{color:var(--blue)!important;transform:scale(1.1)!important}
+}
+html body .language-switch button{color:var(--ivory-dim)!important;text-shadow:none!important}
+html body .language-switch button[aria-pressed="true"]{color:var(--blue-deep)!important}
+
+/* ---------- головне меню: ігровий килимок під логотипом ---------- */
+html body #mainMenu{position:relative;isolation:isolate}
+html body #mainMenu::before{content:"";position:absolute;z-index:-1;
+
+  }
+html body #mainMenu::after{content:none}
+
+html body #mainMenu>p:last-of-type{color:#ffffffd9!important;font-weight:800;}
+html body .release-notes{background:#d9dde6!important;border:1px solid #bcc5d6!important;border-radius:20px!important;box-shadow:var(--soft)!important;color:var(--ink)!important}
+html body .release-notes-label,html body .release-notes h2{color:var(--blue-deep)!important}
+html body .release-new{background:var(--rose)!important;color:#fff!important;border:0!important;border-radius:999px!important}
+
+/* ---------- вікна ---------- */
+
+html body .class-info-note,html body .class-advantage,html body .rules-doc section,html body .deck-builder,html body .collection-tile,html body .storm-banner{border:1px solid #bcc5d6!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)!important}
+html body .deck-builder,html body .collection-tile{background:#d9dde6!important;box-shadow:var(--soft)!important}
+html body input,html body select,html body textarea{color:var(--ink)!important;border:1px solid var(--rule)!important;border-radius:12px!important}
+
+/* струс столу від сильного удару (вмикає fx.js) */
+@keyframes tableShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+html body .arena.fx-shake{animation:tableShake .32s var(--ease-out)}
+
+/* варіант поля «пісок» із налаштувань */
+html[data-field="sand"] body .table-layout>.arena{background-color:#e0a84a!important;background-image:radial-gradient(circle at 50% 50%,#fff0 0 92px,#ffffff38 92px 96px,#fff0 96px),linear-gradient(170deg,#f2c466,#e0a84a 55%,#c4862c)!important}
+
+@media (prefers-reduced-motion:reduce){html body button{transition:none!important}html body .card.just-placed,html body .arena.fx-shake{animation:none!important}html body .card::before{display:none}}
+body.no-anim .card::before{display:none}
+
+/* читабельність на білих панелях */
+html body #scorePanel .score-totals,html body #scorePanel .score-totals *{text-shadow:none!important}
+
+/* жовтий текст на білому → темно-бурштиновий / синій */
+html body .rules-doc details.rule-sec>summary,html body .rules-doc h3,html body .settings-extra h3,html body dialog summary{color:var(--blue-deep)!important}
+html body .release-notes b{color:#9a6400!important}
+
+/* колекція: підпис під карткою стоїть на білій плитці */
+html body #collectionView .card-rarity{color:var(--ivory-dim)!important;text-shadow:none!important}
+html body .storm-rules p,html body .storm-rules li{color:var(--ivory-dim)!important}
+
+/* нечитабельний текст */
+html body dialog p,html body dialog small,html body dialog label,html body #coinResult{color:var(--ink)!important}
+html body .card .item-symbol{color:#7a4310!important;opacity:.85}
+
+/* чіткість при наведенні: жодних filter на картці (він растеризує її в 1x і потім розтягує) */
+html body .card{-webkit-font-smoothing:antialiased;backface-visibility:hidden}
+html body .slot .card:hover,html body #hand .card:hover{filter:none!important}
+
+/* значок Item — унизу картки по центру, текст опису його не перекриває */
+html body .card.type-item .item-symbol{position:absolute!important;left:50%;bottom:0;top:auto;transform:translateX(-50%);font-size:clamp(20px,calc(var(--card-w,120px)*.29),58px)!important;line-height:1;display:block!important;pointer-events:none;z-index:1}
+
+html body .card.type-item{grid-template-rows:17% 7% minmax(0,1fr) 22%!important}
+html body .card.type-item .item-description{line-height:1.05!important;padding-bottom:0!important;padding-top:0!important}
+
+/* лічильники «6 / 8» і «Рука 7 / 8»: текст по центру плашки, однакові відступи */
+html body .opp-hand b{display:inline-flex!important;align-items:center;justify-content:center;min-width:46px;padding:4px 12px 2px!important;font-size:13px!important;line-height:1.2!important;text-align:center;letter-spacing:.02em;white-space:nowrap;-webkit-font-smoothing:antialiased}
+html body .hand-heading{align-items:center!important;justify-content:center!important;padding:4px 14px 2px!important;line-height:1.2!important;min-height:0!important;text-align:center!important}
+html body .hand-heading>b{display:inline-flex!important;align-items:center;gap:.3em;line-height:1.2!important;font-size:13px!important;white-space:nowrap}
+
+/* шестерня в шапці — лише значок, без рамки й круглого фону */
+html body .gear-button,html body .gear-button:hover,html body .gear-button:focus-visible,html body .gear-button:active{background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;border-radius:0!important;width:auto!important;height:auto!important;padding:4px!important;color:#fff!important;transform:none}
+html body .gear-button svg{width:24px;height:24px;transition:transform .5s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){html body .gear-button:hover svg{transform:rotate(90deg)}}
+
+/* молочні (не чисто білі) поверхні: поле вводу, списки, плитки колекції й вікна */
+:root{--milk:#d9dde6;--milk-2:#cbd1dd}
+html body input,html body select,html body textarea{background:var(--milk)!important}
+
+html body #actionLog li.log-opponent{background:#dcc6c6!important}
+html body .class-info-note,html body .class-advantage,html body .rules-doc section,html body .storm-banner{background:var(--milk-2)!important}
+
+/* ---------- картинка «Небесні руїни»: фон головного меню та тема поля ---------- */
+
+html body #mainMenu .language-switch{border-radius:999px!important;}
+html[data-field="sky"] body .table-layout>.arena{background-color:#1d2c5e!important;
+  background-image:linear-gradient(#10163f59,#10163f59),url(bg-sky.webp)!important;
+  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+
+/* ---------- колекція: під час прокрутки пошук, «До меню» й панель колоди лишаються на екрані (шапка 52px) ---------- */
+html body #collectionView .collection-tools{position:sticky;z-index:30;border-radius:16px;background:#d9dde6f7;box-shadow:var(--soft)}
+html body #collectionView .collection-tools button{white-space:nowrap}
+@media (min-width:621px){
+ html body #collectionView .deck-builder{position:sticky;display:flex;flex-direction:column;overflow-y:auto}
+ html body #collectionView .deck-builder>*{flex:0 0 auto}
+ html body #collectionView .deck-builder>#builderList{flex:1 1 auto;min-height:80px}
+}
+
+/* прозора шапка: логотип і кнопки прямо на фоні */
+html body header{background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
+
+html body header .gear-button{filter:drop-shadow(0 2px 5px #0b1240d9)}
+
+/* ---------- колекція: фон «Нічна буря» та інтерфейс під нього ---------- */
+
+html body.collection-open #collectionView .collection-tools label,
+html body.collection-open #collectionView .deck-builder,
+html body.collection-open #collectionView .deck-builder h2,
+html body.collection-open #collectionView .deck-builder h3,
+html body.collection-open #collectionView .deck-builder label,
+html body.collection-open #collectionView .deck-builder p,
+html body.collection-open #collectionView .deck-builder span{color:#e4e9ff!important}
+html body.collection-open #collectionView .card-rarity{color:#c4cdf5!important}
+html body.collection-open #collectionView .collection-tools input,
+html body.collection-open #collectionView .collection-tools select,
+html body.collection-open #collectionView .deck-builder input,
+html body.collection-open #collectionView .deck-builder select{background:#0a123ccc!important;color:#fff!important;border:1px solid #8a7cff66!important}
+
+/* ---------- головне меню: «чорнильний» стиль під арт (товсті контури, бірюза, фіолет, захід-помаранч) ---------- */
+html body #mainMenu::before{
+  left:50%;top:50%;width:min(760px,90vw);height:min(760px,100%);border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#0a1040b3 0,#0a104066 55%,#0a104000 100%)!important;
+  box-shadow:none!important;backdrop-filter:none!important;}
+html body #mainMenu .menu-logo{filter:drop-shadow(0 3px 0 #0a1040) drop-shadow(0 10px 18px #0a1040b3)}
+html body #mainMenu .menu-buttons{gap:clamp(2px,.8vh,8px)}
+html body #mainMenu .menu-buttons button{
+  position:relative;padding:clamp(4px,.9vh,10px) 22px!important;font-size:clamp(22px,3.6vh,34px)!important;letter-spacing:.01em;
+  text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important; /* без обводки: лише м'яка тінь */
+  background-position:50% 88%!important;background-repeat:no-repeat!important;
+  }
+@media (hover:hover) and (pointer:fine){
+ html body #mainMenu .menu-buttons button:not(:disabled):hover,html body #mainMenu .menu-buttons button:not(:disabled):focus-visible{
+  transform:rotate(-2deg) scale(1.07)!important;background-size:calc(100% - 28px) 5px!important}
+}
+html body #mainMenu .menu-buttons button:focus-visible{outline:none}
+html body #mainMenu .menu-buttons button:active{transform:rotate(-2deg) scale(1.02)!important}
+html body #mainMenu .language-switch{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:4px}
+html body #mainMenu .language-switch button{font-size:17px;font-weight:900;-webkit-text-stroke:5px #0a1040;paint-order:stroke fill;text-shadow:none!important;padding:4px 10px!important;}
+
+@media (hover:hover) and (pointer:fine){html body #mainMenu .language-switch button:not(:disabled):hover{transform:rotate(-3deg) scale(1.1)!important}}
+html body #mainMenu>p:last-of-type{-webkit-text-stroke:4px #0a1040;paint-order:stroke fill;text-shadow:none}
+
+/* новини: щільна «чорнильна» панель замість світлої картки */
+html body #mainMenu .release-notes{background:#0e1648!important;border:2px solid #0a1040!important;backdrop-filter:none!important;
+  box-shadow:0 0 0 1px #7f6cff80,0 14px 30px #050a2a99!important;color:#dfe6ff!important}
+html body #mainMenu .release-notes-label{letter-spacing:.06em}
+html body #mainMenu .release-notes h2{color:#fff!important}
+html body #mainMenu .release-notes h2 small{color:#aeb8ee!important}
+html body #mainMenu .release-notes ul,html body #mainMenu .release-notes li,html body #mainMenu .release-notes p{color:#dfe6ff!important}
+html body #mainMenu .release-notes b{color:#ffb56b!important}
+
+html body #mainMenu .release-notes a,html body #mainMenu .release-older summary{color:#9fd8ff!important}
+html body #mainMenu .release-notes{scrollbar-color:#7f6cff #0e1648}
+html body #mainMenu ::selection{background:#7f6cff;color:#fff}
+
+/* пошук і фільтр лежать прямо на фоні, без підкладки */
+html body.collection-open #collectionView .collection-tools{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;}
+html body.collection-open #collectionView .collection-tools label{color:#fff!important;font-weight:800;text-shadow:0 1px 3px #0a1040e6!important}
+html body.collection-open #collectionView .collection-tools input,html body.collection-open #collectionView .collection-tools select{color:#fff!important}
+html body.collection-open #collectionView .collection-tools input:focus-visible,html body.collection-open #collectionView .collection-tools select:focus-visible{outline:none;box-shadow:0 0 0 2px #7ff3e8!important}
+html body.collection-open #collectionView #closeCollection{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;font-weight:900;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;padding:4px 10px;
+  background-image:linear-gradient(100deg,#56f0e3,#9d7dff 60%,#ff9d5c)!important;background-repeat:no-repeat!important;background-position:50% 92%!important;background-size:0 4px!important;transition:background-size .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView #closeCollection:not(:disabled):hover,html body.collection-open #collectionView #closeCollection:focus-visible{color:#fff!important;transform:rotate(-2deg) scale(1.06);background-size:calc(100% - 20px) 4px!important}}
+/* картки без плиток-підкладок: стоять просто на арті */
+html body.collection-open #collectionView .collection-tile{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px}
+html body.collection-open #collectionView .collection-tile .card-rarity,html body.collection-open #collectionView .collection-tile>span{color:#fff!important;font-weight:800;text-shadow:0 1px 3px #0a1040e6!important;}
+html body.collection-open #collectionView .collection-set-heading{font-size:24px;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;color:#fff}
+/* панель колоди: одна щільна поверхня, один контур */
+
+html body.collection-open #collectionView .deck-builder h2{color:#fff!important}
+
+html body.collection-open #collectionView .collection-tile div>span{color:#fff!important;font-weight:900;font-size:15px;text-shadow:0 1px 3px #0a1040e6!important}
+
+/* ---------- панель колоди: кнопки, лічильники, роздільники, прокрутка в «чорнильному» стилі ---------- */
+
+html body.collection-open #collectionView .deck-builder p{font-weight:600;color:#dfe6ff!important}
+
+/* + і − : контурні кружечки замість сірих кнопок */
+html body.collection-open #collectionView .deck-builder .deck-controls button{color:#7ff3e8!important;padding:0!important;font-weight:900;line-height:1;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s}
+html body.collection-open #collectionView .deck-builder .deck-controls button:disabled{opacity:1}
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView .deck-builder .deck-controls button:not(:disabled):hover{transform:scale(1.12)}}
+html body.collection-open #collectionView .deck-builder .deck-controls button:focus-visible{outline-offset:2px}
+
+/* головна дія: плоска теплa «наліпка» з чорнильним контуром, без сяйва */
+html body.collection-open #collectionView #saveDeck{background:#ffb347!important;background-image:none!important;color:#0a1040!important;border:3px solid #0a1040!important;border-radius:12px!important;box-shadow:0 0 0 1px #7f6cff80!important;font-weight:900;padding:11px 16px!important;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView #saveDeck:not(:disabled):hover{background:#ffc46b!important;transform:rotate(-1deg) scale(1.02)}}
+html body.collection-open #collectionView #saveDeck:disabled{background:#3a3f78!important;color:#aeb8ee!important}
+/* другорядні дії: текст з підкресленням, як у меню */
+
+html body.collection-open #collectionView .deck-builder #randomDeck{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;font-size:15px;font-weight:900;padding:6px 4px!important;
+  background-image:linear-gradient(100deg,#56f0e3,#9d7dff 60%,#ff9d5c)!important;background-repeat:no-repeat!important;background-position:50% 100%!important;background-size:0 3px!important;transition:background-size .25s cubic-bezier(.22,1,.36,1),transform .25s}
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView .deck-builder #randomDeck:not(:disabled):hover{background-size:100% 3px!important;transform:translateY(-1px)}}
+html body.collection-open #collectionView .deck-builder small{font-weight:600}
+html body.collection-open #collectionView #builderValidation,html body.collection-open #collectionView #collectionStatus{color:#fff!important}
+
+html body.collection-open #collectionView .collection-tile .deck-controls button{color:#7ff3e8!important;padding:0!important;font-weight:900;line-height:1}
+html body.collection-open #collectionView .collection-tile .deck-controls button:disabled{opacity:1}
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView .collection-tile .deck-controls button:not(:disabled):hover{transform:scale(1.12)}}
+
+/* головне меню: без підкреслення кнопок */
+html body #mainMenu .menu-buttons button,html body #mainMenu .menu-buttons button:hover,html body #mainMenu .menu-buttons button:focus,html body #mainMenu .menu-buttons button:focus-visible,html body #mainMenu .menu-buttons button:active{background-image:none!important;background-size:0 0!important;text-decoration:none!important;transition:transform .28s cubic-bezier(.22,1,.36,1),color .2s}
+html body #mainMenu .menu-buttons button::before,html body #mainMenu .menu-buttons button::after{content:none!important}
+/* перебиває design.css (#mainMenu .menu-buttons button:nth-child(n)), звідки бралося підкреслення після відведення курсора */
+html body #mainMenu .menu-buttons button:nth-child(n),html body #mainMenu .menu-buttons button:nth-child(n):hover,html body #mainMenu .menu-buttons button:nth-child(n):focus{background-image:none!important;background-size:0 0!important}
+
+/* колекція: «+» і «−» замінено стрілками Tabler (arrow-left-square) без тла; під плитками стрілки стоять під числом */
+html body.collection-open #collectionView .deck-controls button{font-size:0!important;line-height:0;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;
+  width:34px!important;height:34px!important;color:#7ff3e8!important;position:relative;transition:transform .2s cubic-bezier(.22,1,.36,1),color .2s}
+html body.collection-open #collectionView .deck-controls button::before{content:"";position:absolute;background:currentColor;filter:drop-shadow(0 1px 2px #0a1040);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 12h-14'/%3E%3Cpath d='M6 9l-3 3l3 3'/%3E%3Cpath d='M21 14h-4v-4h4l0 4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 12h-14'/%3E%3Cpath d='M6 9l-3 3l3 3'/%3E%3Cpath d='M21 14h-4v-4h4l0 4'/%3E%3C/svg%3E") center/contain no-repeat}
+
+html body.collection-open #collectionView .deck-controls button:disabled{color:#7f6cff80!important;opacity:1}
+html body.collection-open #collectionView .deck-controls button:not(:disabled):hover{background:none!important;color:#fff!important;transform:scale(1.12)}
+
+html body.collection-open #collectionView .deck-controls button:focus-visible{outline-offset:2px;border-radius:6px!important}
+html body.collection-open #collectionView .collection-tile .deck-controls{grid-template-columns:auto auto;justify-items:center;}
+
+html body.collection-open #collectionView .collection-tile .deck-controls button,html body.collection-open #collectionView .deck-builder .deck-controls button,
+html body.collection-open #collectionView .collection-tile .deck-controls button:disabled,html body.collection-open #collectionView .deck-builder .deck-controls button:disabled{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:0!important}
+html body.collection-open #collectionView .collection-tile .deck-controls button:not(:disabled),html body.collection-open #collectionView .deck-builder .deck-controls button:not(:disabled){color:#7ff3e8!important}
+
+@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView .collection-tile .deck-controls button:not(:disabled):hover,html body.collection-open #collectionView .deck-builder .deck-controls button:not(:disabled):hover{background:none!important;color:#fff!important}}
+
+/* колекція: стрілки-«бейджі» Tabler (arrow-badge-left / arrow-badge-right) по боках числа, розмір під цифри */
+html body.collection-open #collectionView .deck-controls button[aria-label^="Прибрати"]::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 17h6l-4 -5l4 -5h-6l-4 5l4 5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 17h6l-4 -5l4 -5h-6l-4 5l4 5'/%3E%3C/svg%3E") center/contain no-repeat;transform:none}
+html body.collection-open #collectionView .deck-controls button[aria-label^="Додати"]::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h-6l4 5l-4 5h6l4 -5l-4 -5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h-6l4 5l-4 5h6l4 -5l-4 -5'/%3E%3C/svg%3E") center/contain no-repeat;transform:none}
+html body.collection-open #collectionView .collection-tile .deck-controls,html body.collection-open #collectionView .deck-builder .deck-controls{display:flex!important;gap:2px!important;justify-content:center;align-items:center}
+html body.collection-open #collectionView .collection-tile .deck-controls>span,html body.collection-open #collectionView .collection-tile .deck-controls>button{grid-column:auto;grid-row:auto}
+html body.collection-open #collectionView .collection-tile .deck-controls button,html body.collection-open #collectionView .deck-builder .deck-controls button,
+html body.collection-open #collectionView .collection-tile .deck-controls button:disabled,html body.collection-open #collectionView .deck-builder .deck-controls button:disabled{width:22px!important;height:22px!important;min-width:0!important}
+html body.collection-open #collectionView .deck-controls button::before{inset:0}
+html body.collection-open #collectionView .deck-controls>span{min-width:38px;text-align:center;font-size:15px}
+html body.collection-open #collectionView .deck-builder .deck-controls>span{font-size:13px;min-width:34px}
+html body.collection-open #collectionView .deck-controls button[aria-label^="Прибрати"]:not(:disabled):hover{transform:translateX(-2px)}
+html body.collection-open #collectionView .deck-controls button[aria-label^="Додати"]:not(:disabled):hover{transform:translateX(2px)}
+html body.collection-open #collectionView .collection-tile .deck-controls button:disabled,html body.collection-open #collectionView .deck-builder .deck-controls button:disabled{color:#c7cfff73!important}
+html body.collection-open #collectionView .collection-set-dot{width:14px;height:14px;flex-basis:14px}
+
+/* фон головного меню — відео «Sky Lite» (картинка bg-sky.webp лишається як постер) */
+#menuVideo{display:none;position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;pointer-events:none;background:#1d2c5e}
+html body:has(#mainMenu:not([hidden])) #menuVideo{display:block}
+
+@media (prefers-reduced-motion:reduce){#menuVideo{display:none!important}}
+html:has(#mainMenu:not([hidden])){background:#1d2c5e!important}
+html body:has(#mainMenu:not([hidden])){background:transparent!important}
+@media (prefers-reduced-motion:reduce){html body:has(#mainMenu:not([hidden])){background:url(bg-sky.webp) center/cover no-repeat fixed!important}}
+
+/* новини: згортаються донизу до однієї смужки */
+
+html body #mainMenu .release-notes .release-toggle{display:flex;align-items:center;cursor:pointer;margin:0;user-select:none}
+html body #mainMenu .release-notes .release-toggle:focus-visible{outline-offset:4px;border-radius:6px}
+html body #mainMenu .release-notes .release-chev{flex:0 0 auto;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+
+/* новини: у згорнутому стані — лише «v1.5.3» на фоні без плашки; клік відкриває прозору плашку з оновленнями */
+
+html body #mainMenu .release-notes.collapsed{background:transparent!important;box-shadow:none!important}
+html body #mainMenu .release-notes.collapsed .release-toggle{font-size:20px;font-weight:900;paint-order:stroke fill}
+
+html body #mainMenu .release-notes.collapsed .release-chev{filter:drop-shadow(0 1px 2px #0a1040)}
+
+/* головне меню: усі кнопки білі (активна мова відрізняється повною непрозорістю) */
+html body #mainMenu .menu-buttons button,html body #mainMenu .menu-buttons button:not(:disabled):hover,html body #mainMenu .menu-buttons button:not(:disabled):focus-visible,
+html body #mainMenu .language-switch button,html body #mainMenu .language-switch button[aria-pressed="true"],html body #mainMenu .language-switch button:not(:disabled):hover{color:#fff!important}
+html body #mainMenu .language-switch button{opacity:.6}
+html body #mainMenu .language-switch button[aria-pressed="true"],html body #mainMenu .language-switch button:not(:disabled):hover{opacity:1}
+html body #mainMenu .release-notes .release-chev,html body #mainMenu .release-notes .release-toggle:hover .release-chev,html body #mainMenu .release-notes-label{color:#fff!important}
+html body .gear-button,html body header .gear-button:hover{color:#fff!important}
+
+/* у головному меню логотип у шапці зайвий (там вже є великий) */
+html body:has(#mainMenu:not([hidden])) header .header-logo{display:none!important}
+
+/* кнопка версії: чисто білий напис з м'якою тінню, без темного контуру */
+html body #mainMenu .release-notes.collapsed .release-toggle,html body #mainMenu .release-notes.collapsed .release-toggle>span{color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important}
+
+html body #mainMenu .release-notes.collapsed .release-chev{color:#fff!important}
+html body #mainMenu .release-notes .release-toggle,html body #mainMenu .release-notes .release-toggle:focus,html body #mainMenu .release-notes .release-toggle:focus-visible{outline:none!important;box-shadow:none!important}
+
+/* згорнуті новини: клікабельний лише напис версії */
+html body #mainMenu .release-notes.collapsed{pointer-events:none}
+html body #mainMenu .release-notes.collapsed .release-toggle{pointer-events:auto;width:fit-content}
+
+/* згорнуті новини: без стрілки, версія чисто біла */
+
+html body #mainMenu .release-notes.collapsed .rn-ver,html body #mainMenu .release-notes.collapsed .release-toggle>span{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 1px 2px #0a104099,0 2px 8px #0a104080!important}
+
+/* ширина панелі не змінюється під час згортання (інакше текст перекомпоновується й вікно «роздувається») */
+html body #mainMenu .release-notes.collapsed{width:min(330px,28vw)!important}
+
+/* новини: версія стоїть на місці, оновлення з'являються фейдом над нею; відкрито — хрестик біля версії */
+html body #mainMenu .release-notes{top:auto!important;bottom:20px;display:flex;flex-direction:column-reverse;max-height:none!important;overflow:visible!important;transform:none!important;
+  }
+html body #mainMenu .release-notes.collapsed{max-height:none!important;overflow:visible!important;transform:none!important}
+html body #mainMenu .release-notes .release-body{max-height:calc(100dvh - 160px);overflow-y:auto;margin-bottom:10px;visibility:visible;}
+
+html body #mainMenu .release-notes .rn-title{display:none!important}
+html body #mainMenu .release-notes .rn-ver{display:inline!important}
+html body #mainMenu .release-notes .release-toggle{justify-content:flex-start;gap:12px;width:fit-content}
+html body #mainMenu .release-notes:not(.collapsed) .release-toggle{pointer-events:auto}
+html body #mainMenu .release-notes .release-chev{display:block;transform:none!important;color:#fff!important}
+html body #mainMenu .release-notes.collapsed .release-chev{display:none!important}
+html body #mainMenu .release-notes:not(.collapsed) .release-toggle{font-size:20px;font-weight:900;color:#fff}
+html body #mainMenu .release-notes:not(.collapsed) .rn-ver{color:#fff!important}
+html body #mainMenu .release-notes .release-chev path{stroke:#fff!important;fill:none!important}
+
+/* плашка оновлень: без кольору, лише легке розмиття фону; для читабельності тіні на тексті */
+html body #mainMenu .release-notes:not(.collapsed){border-color:#ffffff40!important;box-shadow:none!important;
+  }
+html body #mainMenu .release-notes:not(.collapsed) .release-body,html body #mainMenu .release-notes:not(.collapsed) .release-body *{color:#fff!important;text-shadow:0 1px 3px #0a1040e6,0 0 8px #0a104099}
+html body #mainMenu .release-notes:not(.collapsed) .release-body b{color:#ffcf8f!important}
+html body #mainMenu .release-notes:not(.collapsed) .release-body small{color:#e6ebff!important}
+
+/* мова тепер у налаштуваннях */
+html body .language-setting{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .language-setting .language-switch{position:static;display:flex;gap:6px;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html body .language-setting .language-switch button,html body .language-setting .language-switch button:not(:disabled):hover{min-width:52px;padding:6px 14px!important;border-radius:999px!important;font-weight:900;font-size:15px;transform:none!important;opacity:1;
+  -webkit-text-stroke:0;paint-order:normal;text-shadow:none!important;}
+
+html body .language-setting .language-switch button,html body .language-setting .language-switch button:not(:disabled):hover{background:transparent!important;color:#2f4fa8!important;border:2px solid #2f4fa866!important}
+html body .language-setting .language-switch button[aria-pressed="true"],html body .language-setting .language-switch button[aria-pressed="true"]:not(:disabled):hover{background:#2f4fa8!important;color:#fff!important;border-color:#2f4fa8!important}
+html body .language-setting .language-switch button:not([aria-pressed="true"]):not(:disabled):hover{border-color:#2f4fa8!important}
+
+/* кнопки в шапці (меню й шестерня): чисто білі */
+html body header .gear-button,html body header .gear-button:hover{color:#fff!important;opacity:1!important}
+
+html body header .gear-button svg,html body header .gear-button svg path{color:#fff!important;fill:#fff!important}
