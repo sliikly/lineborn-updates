@@ -35,10 +35,10 @@ html body.collection-open #collectionView #deckPanel{
 
 #deckPanel .db-valid .db-more-issues{color:#cfd6fb;font-weight:600}#deckPanel .db-valid .db-more-issues::before{display:none}
 
-#deckPanel .db-suggest p{margin:0 0 8px;line-height:1.4;color:#fff}
-#deckPanel .db-suggest-actions{display:flex;flex-wrap:wrap}
+:is(#deckPanel,#collectionCardDialog) .db-suggest p{margin:0 0 8px;line-height:1.4;color:#fff}
+:is(#deckPanel,#collectionCardDialog) .db-suggest-actions{display:flex;flex-wrap:wrap}
 
-#deckPanel .db-suggest-actions button:first-child{background:#ffb347!important;border:2px solid #0a1040!important}
+:is(#deckPanel,#collectionCardDialog) .db-suggest-actions button:first-child{background:#ffb347!important;border:2px solid #0a1040!important}
 
 /* ---------- панель інструментів: фільтр і вигляд ---------- */
 #deckPanel .db-toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;}

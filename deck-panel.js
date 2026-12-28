@@ -75,21 +75,30 @@ window.minusBlock=key=>countOf(key)?'':'У колоді немає цієї ка
 
 /* ---------- зміна кількості (з поясненням конфліктів) ---------- */
 window.changeDeck=function(key,delta){
- const focusLabel=document.activeElement?.getAttribute('aria-label');
+ const focusLabel=document.activeElement?.getAttribute('aria-label'); // кнопки малюються заново: повертаємо фокус на ту саму
+ const refocus=()=>{if(focusLabel){const root=collectionDialog.open?collectionDialog:collectionView;[...root.querySelectorAll('button[aria-label]')].find(b=>b.getAttribute('aria-label')===focusLabel&&!b.disabled)?.focus({preventScroll:true});}};
  const c=cards[key],next=countOf(key)+delta;
  if(delta>0){const why=plusBlock(key);if(why){collectionMessage(why);return;}}
  else if(next<0)return;
  pending=null;suggestion=null;
  if(c.type==='hero'&&delta<0){
   const wk=weaponOf(key);
-  if(wk&&countOf(wk)>next){pending={hero:key,weapon:wk,next};collectionMessage('');renderCollection();return;}
+  if(wk&&countOf(wk)>next){pending={hero:key,weapon:wk,next};collectionMessage('');refresh(key);refocus();collectionDialog.querySelector('.db-suggest')?.scrollIntoView({block:'nearest'});return;}
  }
  if(next)draftDeck[key]=next;else delete draftDeck[key];
  if(c.type==='hero'&&delta>0){const wk=weaponOf(key);if(wk&&!countOf(wk)&&!plusBlock(wk))suggestion={weapon:wk,hero:key};}
- collectionMessage('');persistDraft();renderCollection();
- if(collectionDialog.open)inspectCard(key,false);
- if(focusLabel){const root=collectionDialog.open?collectionDialog:collectionView;[...root.querySelectorAll('button[aria-label]')].find(b=>b.getAttribute('aria-label')===focusLabel&&!b.disabled)?.focus({preventScroll:true});}
+ collectionMessage('');persistDraft();refresh(key);refocus();
 };
+
+/* ---------- «Героя менше, ніж його Зброї»: питання в панелі, а якщо відкрито вікно картки — ще й у ньому, бо панель воно закриває ---------- */
+function refresh(key){renderCollection();if(collectionDialog.open)inspectCard(key,false);}
+function conflictBox(){
+ const {hero:h,weapon:w,next}=pending,hero=cards[h],weapon=cards[w],box=el('div','db-suggest is-conflict'),act=el('div','db-suggest-actions');
+ const ok=el('button',null,'Зменшити обидва');ok.type='button';ok.onclick=()=>{pending=null;if(next){draftDeck[h]=next;draftDeck[w]=next;}else{delete draftDeck[h];delete draftDeck[w];}persistDraft();refresh(h);};
+ const no=el('button',null,'Скасувати');no.type='button';no.onclick=()=>{pending=null;refresh(h);};
+ act.append(ok,no);box.append(el('p',null,'Зброї '+weapon.name+' не може бути більше, ніж Героя '+hero.name+'. Якщо зменшити Героя до '+next+', Зброю теж буде зменшено до '+next+'.'),act);return box;
+}
+window.deckConflict=key=>pending?.hero===key?conflictBox():null;
 
 /* ---------- кнопки кількості ---------- */
 window.deckControls=function(key){
@@ -181,12 +190,7 @@ function renderHead(a){
 function renderSuggest(){
  const box=$('builderSuggest');box.replaceChildren();box.hidden=true;
  if(pending){
-  const hero=cards[pending.hero],weapon=cards[pending.weapon];box.hidden=false;box.className='db-suggest is-conflict';
-  box.append(el('p',null,'Зброї '+weapon.name+' не може бути більше, ніж Героя '+hero.name+'. Якщо зменшити Героя до '+pending.next+', Зброю теж буде зменшено до '+pending.next+'.'));
-  const act=el('div','db-suggest-actions');
-  const ok=el('button',null,'Зменшити обидва');ok.type='button';ok.onclick=()=>{const p=pending;pending=null;if(p.next){draftDeck[p.hero]=p.next;draftDeck[p.weapon]=p.next;}else{delete draftDeck[p.hero];delete draftDeck[p.weapon];}persistDraft();renderCollection();};
-  const no=el('button',null,'Скасувати');no.type='button';no.onclick=()=>{pending=null;renderCollection();};
-  act.append(ok,no);box.append(act);return;
+  box.hidden=false;box.className='db-suggest is-conflict';box.append(...conflictBox().children);return;
  }
  if(suggestion&&countOf(suggestion.hero)&&!countOf(suggestion.weapon)){
   const weapon=cards[suggestion.weapon];box.hidden=false;box.className='db-suggest';

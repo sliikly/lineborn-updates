@@ -50,7 +50,20 @@ function leaveRoom(){
  closeOnlineCoin();
  if(!phaseState?.outcome)api('/api/rooms/'+roomId+'/leave',{}).catch(()=>{}); // суперник одразу побачить, що ми вийшли
  netGeneration++;clearTimeout(pollTimer);roomId=null;actionBusy=false;pollBusy=false;roomHasState=false;roomRevision=-1;selected=null;if(localState)state=localState;localState=null;document.querySelector('.opponent').innerHTML=opponentOriginal;$('onlineBar').hidden=true;claimButton.hidden=true;syncTest();localRender();menuOpen();}
-async function sendAction(action){if(actionBusy){say('Дію вже надсилаємо. Зачекай мить.');return;}if(!roomJoined){say('Зачекай на другого гравця.');return;}actionBusy=true;const gen=netGeneration;try{const data=await api('/api/rooms/'+roomId+'/action',{revision:roomRevision,action});if(gen===netGeneration){selected=null;applyRoom(data);say(action.type==='surrender'||action.type==='claim'?'':'Дію збережено в кімнаті.');}}catch(e){if(gen===netGeneration){say(e.message);try{const fresh=await api('/api/rooms/'+roomId);if(gen===netGeneration)applyRoom(fresh);}catch{}}}finally{if(gen===netGeneration)actionBusy=false;}}
+// Вікно обов'язкового вибору (кубик, Підглядач, Секрет, «Переворот») закривається, щойно гравець обрав. Якщо дія не дійшла до сервера, стан кімнати той самий
+// і стіл не перемальовується, тому повертаємо вікно самі: без нього партія не йде далі
+function askAgain(){if(state.itemChoice||window.itemPending)render();}
+async function sendAction(action){
+ if(actionBusy){say('Дію вже надсилаємо. Зачекай мить.');askAgain();return;}
+ if(!roomJoined){say('Зачекай на другого гравця.');return;}
+ actionBusy=true;const gen=netGeneration;let failed='';
+ try{const data=await api('/api/rooms/'+roomId+'/action',{revision:roomRevision,action});if(gen===netGeneration){selected=null;applyRoom(data);say(action.type==='surrender'||action.type==='claim'?'':'Дію збережено в кімнаті.');}}
+ catch(e){failed=e.message;}
+ finally{if(gen===netGeneration)actionBusy=false;}
+ if(!failed||gen!==netGeneration)return;
+ say(failed);askAgain();
+ try{const fresh=await api('/api/rooms/'+roomId);if(gen===netGeneration)applyRoom(fresh);}catch{}
+}
 render=function(){localRender();$('endTurn').disabled=false;if(roomId){$('reset').hidden=true;$('endTurn').disabled=!roomJoined||!phaseState.myTurn;$('endTurn').textContent=phaseState.myTurn||phaseState.waitStart?'Завершити хід':'Хід противника';}};
 // Створити кімнату або увійти в неї: кнопка чекає, стан і помилка — під формою
 async function lobby(button,text,request){button.disabled=true;$('lobbyStatus').textContent=text;try{await enterRoom(await request());$('lobbyStatus').textContent='';}catch(e){$('lobbyStatus').textContent=e.message;}finally{button.disabled=false;}}

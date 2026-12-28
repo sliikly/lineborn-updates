@@ -3,7 +3,7 @@ const collectionView=document.createElement('section');collectionView.id='collec
 collectionView.innerHTML=`<div class="collection-layout"><section class="collection-catalog" aria-label="Усі картки"><div class="collection-tools"><h1>Твоя колода</h1><input id="collectionSearch" type="search" aria-label="Пошук" placeholder="Назва, номер або тип Героя"><select id="collectionFilter" aria-label="Картки"><option value="all">Усі картки</option><option value="hero">Герої</option><option value="weapon">Зброя</option><option value="item">Item</option><option value="deck">У колоді</option></select><button id="closeCollection">До меню</button></div><h2 id="colabTitle" class="collection-set-heading"><span class="collection-set-dot" aria-hidden="true"></span>Colab</h2><div id="collectionGrid" aria-labelledby="colabTitle"></div><h2 id="itemTitle" class="collection-set-heading"><span class="collection-set-dot item-dot" aria-hidden="true"></span>Item</h2><div id="itemGrid" aria-labelledby="itemTitle"></div></section>
 <aside class="deck-builder" id="deckPanel"></aside></div>`;
 $('gameView').after(collectionView);
-const collectionDialog=document.createElement('dialog');collectionDialog.id='collectionCardDialog';collectionDialog.setAttribute('aria-label','Огляд картки');document.body.append(collectionDialog);
+const collectionDialog=document.createElement('dialog');collectionDialog.id='collectionCardDialog';collectionDialog.tabIndex=-1;collectionDialog.setAttribute('aria-label','Огляд картки');document.body.append(collectionDialog);
 let draftDeck=getDraftDeck();
 let inspectedCardKey=null;
 function collectionTemplate(template,values={}){let text=tr(template);for(const [key,value] of Object.entries(values))text=text.replaceAll('{'+key+'}',value);return text;}
@@ -29,7 +29,7 @@ function inspectCard(key,open=true){
  else if(c.type==='weapon')rule.textContent=collectionTemplate('БЗ активується лише з Героєм {hero} поруч. Одна активація цієї копії за гру, не більше одного БЗ за хід.',{hero:tr(c.bond)});
  else if(c.lives)rule.textContent=tr('Одна подія шкоди забирає максимум одне життя. Наступне починається з 35 ХП; надлишкова шкода не переноситься.');
  const ability=c.heroBonus?[make('p','',tr(bonusText(c))),make('p','',tr(LBRules.heroBonuses[c.heroBonus].rare?'Рідкісна здібність':'Проста здібність')+' · '+tr('1 раз за гру'))]:[];
- text.append(meta,stat,description,...ability,...(rule.textContent?[rule]:[]),deckControls(key));layout.append(preview,text);head.append(title,close);collectionDialog.append(head,layout);if(open)collectionDialog.showModal();
+ text.append(meta,stat,description,...ability,...(rule.textContent?[rule]:[]),deckControls(key),deckConflict(key)||'');layout.append(preview,text);head.append(title,close);collectionDialog.append(head,layout);if(open){collectionDialog.showModal();collectionDialog.focus();}
 }
 function renderCollection(){
  const query=$('collectionSearch').value.trim().toLocaleLowerCase('uk'),filter=$('collectionFilter').value;

@@ -15,7 +15,7 @@
     b.onclick=()=>{dlg.close();run();};row.append(b);return b;
   });
   (lang?lang.after(row):dlg.append(row));
-  const sync=()=>buttons.forEach(b=>{b.hidden=!!b.dataset.gameOnly&&!gameOpen();});
+  const sync=()=>buttons.forEach((b,i)=>{b.hidden=!!b.dataset.gameOnly&&!gameOpen()||!!roomId&&items[i][0]==='Нова гра';}); // онлайн-партію почати заново не можна: для нової потрібна нова кімната
   new MutationObserver(sync).observe(dlg,{attributes:true,attributeFilter:['open']});sync();
 })();
 /* Правила: верхня розгортка «Правила гри» прибрана — вміст завжди розкритий */

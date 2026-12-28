@@ -43,6 +43,7 @@ window.LBDice=(function(){
  // ---------- свій кидок ----------
  // Доки кубик летить, стіл чекає: інакше удар, лікування чи вибір картки видали б число раніше за нього
  let held=null,mute=false,waiting=null;
+ function hold(){held??={};}
  function release(){const h=held;held=null;mute=true;try{if(h?.room)applyRoom(h.room);else if(h?.render)render();}finally{mute=false;}}
  // Противник ще обирав реакцію («Переворот»), а тепер число відоме: стіл знову чекає, кубик летить у тому самому вікні
  function answered(pending){
@@ -54,6 +55,7 @@ window.LBDice=(function(){
  const lastRoll=before=>newLog(before).map(e=>read(e.text)).findLast(Boolean);
  const baseRender=render;render=function(){if(held||answered(pendingItemAttack())){held.render=true;return;}return baseRender.apply(this,arguments);};
  const baseRoom=applyRoom;applyRoom=function(data){
+  if(held?.room&&data.revision<held.room.revision)return; // запізніла відповідь на старе опитування
   if(held||waiting)window.roomLog=data.log||[];
   if(held||answered(data.pendingAttack)){held.room=data;return;}
   return baseRoom(data);
@@ -106,5 +108,5 @@ window.LBDice=(function(){
  }
  // Бот ходить далі, коли кубик уже впав
  const baseBot=botMove;botMove=function(){if(rolling){botTimer=setTimeout(()=>botMove(),150);return;}baseBot();};
- return {show};
+ return {show,hold,release};
 })();

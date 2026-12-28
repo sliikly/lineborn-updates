@@ -27,11 +27,7 @@
   if(x===null)src.connect(gain).connect(master);else{const pan=ctx.createStereoPanner();pan.pan.value=Math.max(-.6,Math.min(.6,(x/innerWidth*2-1)*.6));src.connect(gain).connect(pan).connect(master);}
   src.start(when);log.push({name,t:Math.round(performance.now()+Math.max(0,delay)),v});if(log.length>300)log.shift();
  }
- // Власна монета атаки ще крутиться, а удар уже пораховано: звуки партії чекають, доки вона впаде (attack-coin.js)
- let held=null,holdTimer=0;
- function hold(){held=held||[];clearTimeout(holdTimer);holdTimer=setTimeout(release,15000);}
- function release(){clearTimeout(holdTimer);const q=held;held=null;q?.forEach(([a,b])=>compare(a,b));}
- window.LBSound={play,level,hold,release,names:NAMES,log,get context(){start();return ctx;},get ready(){return buffers.size;}};
+ window.LBSound={play,level,names:NAMES,log,get context(){start();return ctx;},get ready(){return buffers.size;}};
  start();
  for(const type of ['pointerdown','pointerup','touchend','keydown'])document.addEventListener(type,()=>{start();if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});},{capture:true,passive:true}); // у браузері звук дозволено лише після дії гравця; iPhone рахує дією відпускання пальця, а після дзвінка стан — interrupted
 
@@ -89,7 +85,7 @@
  function watch(){
   if($('gameView').hidden){seen=null;return;}
   let now;try{now=look();}catch{return;}
-  if(seen&&now&&seen.key===now.key)try{if(held)held.push([seen,now]);else compare(seen,now);}catch(e){console.error('Звук:',e);}
+  if(seen&&now&&seen.key===now.key)try{compare(seen,now);}catch(e){console.error('Звук:',e);}
   seen=now;
  }
  const baseRender=render;render=function(){baseRender.apply(this,arguments);watch();};

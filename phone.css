@@ -180,14 +180,6 @@ header>*{pointer-events:auto!important}
 #ringTip,#pickPlate,#targetPrompt,#gameHints{background:#141a3ce6!important}
 #bonusTooltip{display:none!important}
 #ringTip{padding:8px 12px!important}
-/* огляд картки: малюнок не стискається, скільки б тексту не було; комбінації є у вікні «Класи» */
-.ip-face{display:flex!important;flex-direction:column!important}
-.ip-face>.ip-art{position:relative!important;inset:auto!important;flex:1 1 0!important;min-height:110px!important;height:auto!important;width:100%!important;object-fit:contain!important}
-.ip-face>.ip-info{position:relative!important;inset:auto!important;flex:none!important;max-height:none!important;padding:9px 14px 10px!important}
-.ip-face h3{font-size:16px!important}
-.ip-face p{margin:3px 0 0!important;font-size:12px!important;line-height:1.3!important}
-.ip-face .ip-stat{font-size:15px!important}
-.ip-face .ip-combos{display:none!important}
 #pickPlate{padding:8px 14px!important;white-space:normal!important}
 #pickPlate>button{min-height:32px!important;padding:4px 6px!important}
 #gameHints{width:300px!important;padding:10px 14px!important;max-height:calc(100dvh - 16px)!important}
@@ -268,10 +260,16 @@ body.collection-open #collectionView #deckPanel{position:relative!important;inse
 #deckPanel .db-foot-row>button{min-height:32px!important;padding:2px 0!important;font-size:11px!important;white-space:nowrap!important}
 #deckFab{display:none!important}
 /* картка в Колекції: сама картка ліворуч, опис праворуч */
-#collectionCardDialog .collection-detail{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
-#collectionCardDialog .collection-detail>.card{width:190px!important;height:258px!important;margin:0!important}
-#collectionCardDialog .collection-detail>.card>.card-rarity{display:none!important}
-#collectionCardDialog .collection-detail p{margin:0 0 8px!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card{width:190px!important;height:258px!important;margin:0!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card>.card-rarity{display:none!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail p{margin:0 0 8px!important}
+/* огляд у партії закривається будь-яким дотиком, тому гортати його не можна: усе має вміститися, і коли Safari показує свої панелі */
+#cardInspect{--ih:min(258px,calc(100dvh - 92px))!important;width:min(740px,calc(100vw - 24px))!important;max-width:none!important}
+#cardInspect .dialog-head{margin-bottom:8px!important;padding-top:6px!important;padding-bottom:6px!important}
+#cardInspect .collection-detail{grid-template-columns:auto minmax(0,1fr)!important}
+#cardInspect .collection-detail>.card{width:calc(var(--ih) * .736)!important;height:var(--ih)!important}
+@media (max-height:380px){#cardInspect .collection-detail p{margin-bottom:4px!important;line-height:1.24!important}}
 
 /* ==================== ВІКНА ==================== */
 /* майже на всю висоту; шапка з «Закрити» лишається на місці, коли вікно прокручують */

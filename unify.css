@@ -264,11 +264,11 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 .class-disc,.class-chip .class-glyph{box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:none!important;width:26px!important;height:26px!important;padding:5px!important;border-radius:50%!important;background:#101a44!important}
 .class-disc .class-glyph{width:100%!important;height:100%!important;color:inherit!important;stroke-width:2.2}
 .class-disc .class-glyph *{color:inherit!important}
-:is(.class-disc,.class-chip).class-tank{--cls:#58d895}
-:is(.class-disc,.class-chip).class-attack{--cls:#f4d34f}
-:is(.class-disc,.class-chip).class-support{--cls:#65b8f3}
-:is(.class-disc,.class-chip).class-control{--cls:#b391f0}
-:is(.class-disc,.class-chip).class-balance{--cls:#fa7886}
+:is(.class-disc,.class-chip,#cardInspect .class-name).class-tank{--cls:#58d895}
+:is(.class-disc,.class-chip,#cardInspect .class-name).class-attack{--cls:#f4d34f}
+:is(.class-disc,.class-chip,#cardInspect .class-name).class-support{--cls:#65b8f3}
+:is(.class-disc,.class-chip,#cardInspect .class-name).class-control{--cls:#b391f0}
+:is(.class-disc,.class-chip,#cardInspect .class-name).class-balance{--cls:#fa7886}
 .class-disc,.class-chip .class-glyph{color:var(--cls)!important}
 #classInfoDialog :is(.class-info-note,.class-advantage){margin:0!important;padding:0!important;border:0!important}
 #classInfoDialog .class-legend{gap:10px 24px!important;margin:16px 0!important}
@@ -279,18 +279,15 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #classInfoDialog .class-combo-row p{margin:4px 0 0!important;font-size:var(--u-plate)!important;color:var(--text-2)!important}
 
 /* Картка в колекції й огляд картки правою кнопкою: характеристики — написи, а не «пігулки» */
-#collectionCardDialog .collection-detail p{margin:0 0 12px!important}
-#collectionCardDialog .collection-detail>.card{margin-bottom:22px!important}
-#collectionCardDialog .collection-big-stat,.ip-face .ip-stat{font-size:var(--u-main)!important;font-weight:900!important;line-height:1.3!important;color:var(--amber)!important}
-.card.inspected{overflow:visible!important;border-radius:calc(var(--u-radius) / var(--ip-s,1))!important;filter:none!important} /* краї зрізає сам лицьовий бік (.ip-face) */ /* будь-який filter на картці вимикає розмиття всередині неї */
-.card.inspected{box-shadow:0 8px 20px #0009!important} /* картку збільшено вдвічі, тож тінь на екрані теж удвічі більша */
-.card.inspected .ip-face{border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;background:none!important}
-.card.inspected .ip-info{padding:14px 16px!important;border:0!important;border-radius:0 0 calc(var(--u-radius) - 1px) calc(var(--u-radius) - 1px)!important;background:#00000059!important;backdrop-filter:blur(14px)!important;text-shadow:var(--glass-shadow)!important}
-.ip-face .ip-noart{color:#e39a4c!important}
-.ip-face h3{font-size:var(--u-title)!important;line-height:1.2!important;color:#fff!important}
-.ip-face p{margin:6px 0 0!important;font-size:var(--u-plate)!important;line-height:1.4!important;color:#fff!important}
-.ip-face :is(.ip-sub,.ip-combos){color:var(--text-2)!important}
-.ip-face .class-glyph{width:16px!important;height:16px!important;margin-right:5px;stroke-width:2.2}
+:is(#collectionCardDialog,#cardInspect) .collection-detail p{margin:0 0 12px!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card{margin-bottom:22px!important}
+:is(#collectionCardDialog,#cardInspect) .collection-big-stat{font-size:var(--u-main)!important;font-weight:900!important;line-height:1.3!important;color:var(--amber)!important}
+/* вікно огляду: опис той самий, другорядне (здібність, комбінації) — тихіше */
+#cardInspect .inspect-sub{color:var(--text-2)!important}
+#cardInspect .class-name,#cardInspect .class-name *{color:var(--cls)!important}
+#cardInspect .inspect-info>p:last-child{margin-bottom:0!important}
+#cardInspect .inspect-info .class-glyph{width:18px!important;height:18px!important;margin-right:5px;vertical-align:-3px;stroke-width:2.2}
+:is(#collectionCardDialog,#cardInspect):is(:focus,:focus-visible){outline:none!important}
 
 /* ==================== ЕКРАН ПАРТІЇ ==================== */
 #gameView .turn-column{background:var(--glass-dim)!important;border-radius:var(--u-radius) 0 0 var(--u-radius)!important}
@@ -354,9 +351,9 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 /* опис Item: від ширини картки й довжини тексту (--df із game.js) */
 #collectionView .collection-tile{container-type:inline-size}
 #collectionView .collection-tile .item-description{font-size:clamp(10px,calc((100cqw - 26px) * var(--df,.09) * 1.06),14px)!important;line-height:1.12!important}
-#collectionCardDialog .collection-detail>.card .item-description{color:#2b1a08!important;text-shadow:none!important;font-size:min(17px,calc(194px * var(--df,.09) * 1.2))!important;line-height:1.15!important}
-#collectionCardDialog .collection-detail>.card .card-title-stack>strong{font-size:17px!important;line-height:1.03!important}
-#collectionCardDialog .collection-detail>.card .stat{font-size:17px!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card .item-description{color:#2b1a08!important;text-shadow:none!important;font-size:min(17px,calc(194px * var(--df,.09) * 1.2))!important;line-height:1.15!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card .card-title-stack>strong{font-size:17px!important;line-height:1.03!important}
+:is(#collectionCardDialog,#cardInspect) .collection-detail>.card .stat{font-size:17px!important}
 #collectionGrid>p{grid-column:1/-1!important;margin:12px 0!important;font-size:var(--u-text)!important}
 
 /* стрілки «прибрати / додати»: за місцем, а не за українським aria-label, інакше в англійській версії інша іконка */
@@ -376,11 +373,11 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #deckPanel :is(.db-stat[data-state=warn]>b,.db-valid.is-warn li){color:var(--amber)!important}
 #deckPanel .db-stat[data-state=warn] u{background:var(--orange)!important}
 #deckPanel :is(.db-stat[data-state=bad]>b,.db-valid.is-bad li){color:var(--coral-hi)!important}
-#deckPanel .db-valid li,#deckPanel .db-suggest p{font-size:var(--u-plate)!important}
-#deckPanel .db-suggest{margin-top:12px!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--u-rule)!important;border-radius:0!important;background:none!important;backdrop-filter:none!important}
-#deckPanel .db-suggest-actions{gap:4px 24px!important;align-items:baseline!important}
-#deckPanel .db-suggest-actions button{padding:6px 0!important;min-height:0!important;font-size:var(--u-text)!important}
-#deckPanel .db-suggest-actions button:first-child{font-size:var(--u-head)!important}
+#deckPanel .db-valid li,:is(#deckPanel,#collectionCardDialog) .db-suggest p{font-size:var(--u-plate)!important}
+:is(#deckPanel,#collectionCardDialog) .db-suggest{margin-top:12px!important;padding:12px 0 0!important;border:0!important;border-top:1px solid var(--u-rule)!important;border-radius:0!important;background:none!important;backdrop-filter:none!important}
+:is(#deckPanel,#collectionCardDialog) .db-suggest-actions{gap:4px 24px!important;align-items:baseline!important}
+:is(#deckPanel,#collectionCardDialog) .db-suggest-actions button{padding:6px 0!important;min-height:0!important;font-size:var(--u-text)!important}
+:is(#deckPanel,#collectionCardDialog) .db-suggest-actions button:first-child{font-size:var(--u-head)!important}
 #deckPanel .db-toolbar{gap:4px 22px!important}
 #deckPanel .db-seg{gap:14px!important}
 #deckPanel .db-seg button{padding:4px 0!important;font-size:13px!important}
