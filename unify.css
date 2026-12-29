@@ -8,9 +8,10 @@
    • Поверхня — прозоре скло: --glass-dim (нейтральне, без синього), розмиття, межа 1px, кут 18px.
    • Вікно: відступ 24px, заголовок 22px, під ним лінія, текст 15px. Ширина — S 440, M 680 або L 860.
    • Плашка (меню картки, підказка, сповіщення): відступ 14×16, заголовок 17px, текст 14px.
-   • Кнопка — лише напис. Головна дія помаранчева й більша, звичайна біла, небезпечна коралова, «Завершити хід» червона; під курсором колір міняється.
+   • Кнопка — лише напис, без жодних ліній: ні підкреслення, ні риски знизу. Вибрану вкладку й кнопку під фокусом клавіатури показує бурштиновий колір. Головна дія помаранчева й більша, звичайна біла, небезпечна коралова, «Завершити хід» червона; під курсором колір міняється.
    • Шрифт — один на всю гру: Lineborn Display (--ui у theme.css). Іншого не додавай; накреслення одне, тому важливе виділяй розміром і кольором, а не жирністю.
    • Бурштин — заголовки розділів і вибране, бірюза — добре/готово, корал — погано/небезпечно.
+   • «Обери режим» — на весь екран: скло там одна плашка, поділена лініями-блискавками. Золотих рамок, градієнтів і орнаментів у грі немає.
    • Усередині вікна немає рамок і карток: розділяє лише тонка лінія. */
 @layer unify{
 html{
@@ -34,7 +35,7 @@ html{
   padding:var(--u-pad)!important;border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;box-shadow:none!important;
   background:var(--glass-dim)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;
   color:#fff!important;font-size:var(--u-text)!important;line-height:1.45!important;text-align:left!important}
-:is(#exitConfirm,#deckClearDialog,#attackCoinDialog,#diceDialog,#resultDialog),#profileDialog:has(.profile-form){width:var(--u-s)!important}
+:is(#exitConfirm,#endConfirm,#deckRemoveDialog,#deckNewDialog,#attackCoinDialog,#diceDialog,#resultDialog),#profileDialog:has(.profile-form){width:var(--u-s)!important}
 :is(#rulesDialog,#classInfoDialog){width:var(--u-l)!important}
 dialog::backdrop{background:#00000052!important}
 
@@ -58,7 +59,7 @@ dialog .dialog-head button{flex:none!important}
 :is(#attackCoinDialog,#diceDialog,#resultDialog) .win-actions{justify-content:center!important}
 
 /* ==================== ПЛАШКИ ==================== */
-#weaponPopup,#ringTip,#pickPlate,#gameHints,#bonusTooltip,#targetPrompt,#itemWait,#fpsMeter,.combo-toast,.attack-coin-result,.turn-banner span{
+#weaponPopup,#ringTip,#pickPlate,#gameHints,#bonusTooltip,#targetPrompt,#itemWait,#fpsMeter,.combo-toast,.late-notice,.attack-coin-result,.turn-banner span{
   box-sizing:border-box!important;padding:14px 16px!important;border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;box-shadow:none!important;
   background:var(--glass-dim)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;
   color:#fff!important;font-size:var(--u-plate)!important;line-height:1.4!important;text-shadow:var(--glass-shadow)!important}
@@ -90,6 +91,19 @@ dialog .dialog-head button{flex:none!important}
 #ringTip>span{color:var(--coral)!important}
 #ringTip:has(>strong){width:min(300px,calc(100vw - 16px))!important;gap:6px!important;padding:14px 16px!important}
 #ringTip>strong{margin:0!important}
+/* у «i» та меню картки: негативні ефекти кольором своєї мітки й сигнатурна пара */
+.tip-effect>b{display:block!important;font-size:var(--u-text)!important;font-weight:900!important;line-height:1.3!important;color:var(--tip)!important}
+.tip-effect>p,p.tip-cure{margin:0!important;font-size:var(--u-plate)!important;line-height:1.4!important}
+.tip-effect.effect-frozen{--tip:#8fd8ff}.tip-effect.effect-sleep{--tip:#c9aeff}.tip-effect.effect-shock{--tip:#ffd24a}.tip-effect.effect-poison{--tip:#6fe3a3}
+p.tip-cure{font-size:13px!important;color:var(--text-2)!important}
+.tip-pair{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;padding:8px 0 2px!important;border-top:1px solid var(--u-rule)!important}
+#weaponPopup>.tip-pair,#weaponPopup>.tip-effect,#weaponPopup>.tip-cure{margin:0 0 10px!important}
+.tip-pair>img{width:52px!important;height:52px!important;border-radius:10px!important;background:#fff!important;object-fit:contain!important}
+.tip-pair>div{display:grid!important}
+.tip-pair small{font-size:12px!important;line-height:1.3!important;color:var(--amber)!important}
+.tip-pair b{font-size:var(--u-text)!important;font-weight:900!important;line-height:1.3!important;color:#fff!important}
+.tip-pair span{font-size:13px!important;line-height:1.35!important;color:var(--text-2)!important}
+.tip-pair.pair-ready span{color:var(--cyan)!important}
 
 /* ==================== ВИБІР (picker.js) ==================== */
 /* на столі: бурштинова рамка й кружечок на кожній картці, яку можна обрати; плашка з поясненням — між полями */
@@ -203,6 +217,11 @@ select::picker(select),#deckPanel .db-menu{
   box-sizing:border-box!important;padding:6px!important;border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;box-shadow:none!important;
   background:var(--u-menu)!important;color:#fff!important;backdrop-filter:blur(16px)!important}
 select::picker(select){width:anchor-size(width)!important;margin:6px 0!important}
+/* ПК: списки відкриваються вгору (місце задано нижче, поза шаром), тож і стрілка дивиться вгору */
+@media not all and (orientation:landscape) and (max-height:520px){
+ select::picker-icon{rotate:180deg!important}
+ select:open::picker-icon{rotate:0deg!important}
+}
 select option{display:flex!important;align-items:center!important;min-height:36px!important;padding:0 10px!important;border-radius:12px!important;background:none!important;color:#fff!important;font-size:var(--u-text)!important;font-weight:800!important;-webkit-text-stroke:0!important;outline:none!important;cursor:pointer!important}
 select option::checkmark{display:none!important}
 select option:checked{color:var(--amber)!important}
@@ -216,18 +235,49 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 
 /* ==================== ОКРЕМІ ВІКНА ==================== */
 /* Налаштування: усі рядки однакової висоти */
-#settingsDialog .settings-extra{display:block!important;margin:0!important;padding:0!important}
 #settingsDialog .setting{align-items:center!important;box-sizing:border-box!important;margin:0!important;padding:0!important;min-height:48px!important;font-size:var(--u-text)!important;font-weight:800!important}
 #settingsDialog .setting>span{font-size:inherit!important;font-weight:inherit!important}
 #settingsDialog .setting-range{display:flex!important;gap:14px!important}
 #settingsDialog .setting-range>span{flex:1!important}
 #settingsDialog .setting-range>output{order:1;min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
 #settingsDialog .setting-range>input{order:2}
-#settingsDialog .settings-links{margin:0 0 6px!important;padding:6px 0 14px!important;border-bottom:1px solid var(--u-rule)!important}
-#settingsDialog .settings-reset{margin:16px 0 8px!important}
-#settingsDialog>p:last-child{margin:0!important;color:var(--text-2)!important}
-#settingsDialog .storm-rules{margin:0!important;padding:4px 0 8px!important}
-#settingsDialog .storm-rules p{margin:8px 0 0!important}
+#settingsDialog .setting-note{margin:10px 0 0!important;font-size:13px!important;color:var(--text-2)!important}
+#settingsDialog .setting-link{display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;width:100%!important;min-height:48px!important;padding:0!important;text-align:left!important}
+#settingsDialog .setting-link::after{content:"›";font-size:22px;line-height:1;color:var(--amber)}
+#settingsDialog .setting-link:disabled{opacity:.5!important}
+#settingsDialog .setting-about{min-height:0!important;margin:-6px 0 12px 38px!important;width:auto!important;gap:10px!important;justify-content:flex-start!important;font-size:var(--u-plate)!important;color:var(--amber)!important}
+/* ---------- вікна з розділами: Налаштування й Правила (windows.js, split). Розмір сталий, гортається лише текст розділу ---------- */
+.split-window{width:min(820px,calc(100vw - 24px))!important;height:min(600px,calc(100dvh - 48px))!important;overflow:hidden!important}
+#rulesDialog.split-window{width:min(980px,calc(100vw - 24px))!important;height:min(720px,calc(100dvh - 48px))!important}
+.split-window[open]{display:flex!important;flex-direction:column!important}
+.split-window>.dialog-head{flex:none!important}
+.split{flex:1!important;min-height:0!important;display:grid!important;grid-template:"nav body" minmax(0,1fr) "foot body" auto/236px minmax(0,1fr)!important;gap:0 26px!important}
+.split-nav{grid-area:nav!important;display:grid!important;align-content:start!important;gap:2px!important;min-height:0!important;padding:0 14px 0 0!important;overflow:hidden auto!important;border-right:1px solid var(--u-rule)!important}
+.split-nav>h3{margin:12px 0 2px!important;font-size:12px!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--text-2)!important}
+.split-nav>h3:first-child{margin-top:0!important}
+.split-nav .split-tab{display:block!important;width:100%!important;padding:7px 0!important;text-align:left!important;line-height:1.25!important;color:#fff!important}
+.split-nav .split-tab[aria-current=true]{color:var(--amber)!important}
+.split-body{grid-area:body!important;min-width:0!important;min-height:0!important;padding:0 10px 0 0!important;overflow:hidden auto!important;overscroll-behavior:contain!important}
+.split-foot{grid-area:foot!important;display:grid!important;justify-items:start!important;gap:2px!important;padding:10px 14px 0 0!important;border-top:1px solid var(--u-rule)!important;border-right:1px solid var(--u-rule)!important}
+.split-page:not(.current){display:none!important}
+@media (hover:hover) and (pointer:fine){.split-nav .split-tab:not([aria-current=true]):hover,#settingsDialog .setting-link:not(:disabled):hover{color:var(--amber)!important}}
+/* опис «Шторму» */
+.storm-cols{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 32px!important}
+.storm-cols h3{margin:6px 0 10px!important}
+.storm-buff h3{color:var(--cyan)!important}.storm-debuff h3{color:var(--coral-hi)!important}
+.storm-cols b{display:block!important;font-size:var(--u-text)!important;line-height:1.35!important}
+.storm-cols p{margin:0 0 12px!important;font-size:var(--u-plate)!important;line-height:1.4!important;color:var(--text-2)!important}
+#stormDialog>p.storm-note{margin:4px 0 0!important;padding-top:12px!important;border-top:1px solid var(--u-rule)!important;color:var(--text-2)!important}
+@media (max-width:620px){.storm-cols{grid-template-columns:1fr!important}}
+/* з вікна відкрили інше: чекає, доки до нього повернуться */
+dialog:is(:focus,:focus-visible){outline:none!important}
+dialog.window-under,dialog.window-under *{visibility:hidden!important;transition:none!important}
+/* вікно, відкрите з іншого, стає на його місце одразу: якби воно й затемнення проявлялися з нуля, екран блимав би */
+dialog.window-nested,dialog.window-nested::backdrop{transition:none!important}
+dialog.window-under::backdrop{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ---------- назви ефектів у текстах (fx-words.js): рамка кольору ефекту ---------- */
+.fx-word{display:inline!important;margin:0 .08em!important;padding:.02em .34em .06em!important;border:1px solid var(--fx)!important;border-radius:6px!important;background:color-mix(in srgb,var(--fx) 18%,transparent)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap!important}
+.fx-frozen{--fx:#6cc7ff}.fx-poison{--fx:#5fdc97}.fx-sleep{--fx:#bd9bff}.fx-shock{--fx:#ffd24a}.fx-heal{--fx:#7ff3e8}
 #settingsDialog .language-switch button{font-size:var(--u-text)!important}
 
 /* Онлайн: «створити» й «приєднатися» — два рівні шляхи, між ними лінія */
@@ -249,7 +299,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #profileBody>.danger:is(button){align-self:flex-start!important}
 
 /* Правила: текст починається на одній лінії із заголовком */
-#rulesDialog details{padding-left:0!important;padding-right:0!important}
+#rulesDialog details{padding-left:0!important}
 #rulesDialog .rules-doc{margin:0!important;padding:0!important;max-width:none!important}
 /* «Розгорнути все» і «Згорнути все» — у шапці, перед «Закрити» */
 #rulesDialog .dialog-head{flex-wrap:wrap!important;gap:4px 24px!important}
@@ -258,6 +308,16 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #rulesDialog .rule-sec>summary{padding:12px 0!important;font-size:var(--u-head)!important;color:var(--amber)!important}
 #rulesDialog .rule-sec>:last-child:not(summary){margin-bottom:16px!important}
 #rulesDialog .rule-example{color:var(--text-2)!important}
+#rulesDialog .split-body>summary{display:none!important}
+/* ПК: видно лише обраний розділ, його назва — заголовок. Телефон: розгортки, розділів ліворуч немає */
+html:not(.phone) #rulesDialog .rules-tools{display:none!important}
+html:not(.phone) #rulesDialog .rule-sec{border:0!important}
+html:not(.phone) #rulesDialog .rule-sec:not(.current){display:none!important}
+html:not(.phone) #rulesDialog .rule-sec>summary{padding:0 0 10px!important;font-size:20px!important;pointer-events:none!important}
+html:not(.phone) #rulesDialog .rule-sec>summary::before{content:none!important}
+html.phone #rulesDialog.split-window{height:auto!important;overflow:hidden auto!important}
+html.phone #rulesDialog.split-window[open],html.phone #rulesDialog .split{display:block!important}
+html.phone #rulesDialog .split-nav{display:none!important}
 
 /* Класи: ті самі значки, що й на картках, без кольорових кнопок і «пігулок» */
 .class-pair{display:inline-flex!important;flex:none!important;gap:4px!important}
@@ -323,24 +383,114 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #gameView #endTurn:not(:disabled){color:var(--u-red)!important}
 #gameView #endTurn:disabled{color:#ffffff80!important}
 @media (hover:hover) and (pointer:fine){#gameView #endTurn:not(:disabled):hover{color:#fff!important}}
+/* Журнал під цією плашкою не має зсуватися: напис ходу, дрібні рядки й кнопка завжди в один рядок, лічильник викладеного — завжди два. Новий напис тут перевір на ширину */
+@media not all and (orientation:landscape) and (max-height:520px){
+ #gameView #phaseBar :is(#turnOwner,#cycleCount,#specialInfo,#endTurn){white-space:nowrap!important}
+ #gameView #phaseBar #endTurn{box-sizing:border-box!important;height:44px!important;min-height:0!important;padding:0!important}
+ #gameView #phaseBar #placementCounts{box-sizing:border-box!important;height:36px!important}
+}
+/* «Пропустити хід» у партії без бота: допоміжна дія, а не заклик */
+#gameView #endTurn.skip-turn:not(:disabled){font-size:16px!important;color:#ffffffb3!important}
 #gameView :is(.action-journal>h2,#scorePanel>strong,.arena .side-label,.arena .opponent-rest>span){font-size:12px!important;letter-spacing:.08em!important;text-transform:uppercase!important}
 #gameView .arena .side-label>span{font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
-#gameView #actionLog{margin:0!important;padding:0!important}
+#gameView #actionLog{margin:0!important;padding:0!important;overscroll-behavior:contain!important}
+/* куди стане картка: під курсором, вибрана або та, яку несуть. Бурштинове скло, по якому раз у раз біжить відблиск; решта місць спокійна */
+#gameView .player .slot:is(.place-ready,.available,.action-ready,.drag-valid):not(.target-ready){background:#ffb34726!important;border:0!important;outline:2px solid #ffb347d9!important;outline-offset:-2px!important;border-radius:14px!important;box-shadow:inset 0 0 24px #ffb34747!important}
+#gameView .player .slot:is(.place-ready,.available,.action-ready,.drag-valid):not(.target-ready,:has(>.card))::before{content:""!important;display:block!important;position:absolute!important;inset:2px!important;z-index:2!important;border:0!important;border-radius:12px!important;pointer-events:none!important;background-image:linear-gradient(115deg,#fff0 38%,#fff1d1cc 50%,#fff0 62%)!important;background-size:260% 100%!important;background-repeat:repeat-x!important} /* background-position без !important: його рухає placeShine */
+/* зайняте місце: картку можна замінити — кільце навколо й слабший відблиск поверх картки */
+#gameView .player .slot:has(>.card):is(.place-ready,.available,.drag-valid):not(.target-ready){background:none!important;outline:0!important;box-shadow:none!important}
+#gameView .player .slot:has(>.card):is(.place-ready,.available,.drag-valid):not(.target-ready)::before{content:""!important;display:block!important;position:absolute!important;inset:-5px!important;z-index:6!important;border:2px solid var(--orange)!important;border-radius:18px!important;pointer-events:none!important;background-image:linear-gradient(115deg,#fff0 42%,#fff1d173 50%,#fff0 58%)!important;background-size:260% 100%!important;background-repeat:repeat-x!important}
+#gameView .player .slot:has(>.card).action-ready:not(.place-ready,.available,.drag-valid,.target-ready){background:var(--glass-fill)!important;outline:1px solid #ffffff73!important;outline-offset:-1px!important;box-shadow:none!important}
+#gameView .player .slot.drag-over.drag-valid:not(.target-ready){background:#ffb3475c!important;outline:3px solid #fff!important;box-shadow:0 0 26px #ffb34799!important}
 #gameView #comboStatus .class-disc{width:20px!important;height:20px!important;padding:3px!important}
 /* готова до гри картка в руці світиться тим самим помаранчевим, що й місця на полі */
 :is(#hand .card,.fly-card,.motion-ghost,.drag-ghost .card):is(.selected,.action-ready):not(:hover,.ip-live){box-shadow:0 0 0 2px var(--orange),0 0 14px #ffb34773!important}
+/* картку тягнуть із руки: її місце змикається одразу; .drag-gap — вона летить назад, і місце знову відкрите */
+#hand .card.drag-away{position:absolute!important;left:0!important;top:0!important;margin:0!important}
+#hand .card:is(.drag-away,.drag-gap){visibility:hidden!important;pointer-events:none!important}
+#hand .card.fan-first{margin-left:0!important}
 .hint-focus{--saffron:#ffb347}
 
 /* ==================== КОЛЕКЦІЯ Й ПАНЕЛЬ КОЛОДИ ==================== */
-/* шапка — один рядок на рівні панелі колоди: назва, пошук, фільтр, «До меню». Так на екран вміщається більше карток */
+/* шапка — один рядок на рівні панелі колоди: розділи, пошук, фільтр, «До меню». Так на екран вміщається більше карток */
 #collectionView .collection-tools{align-items:center!important;gap:16px!important;margin:0!important;padding:0!important}
-#collectionView .collection-tools h1{flex:none!important;margin:0!important;font-size:30px!important;line-height:1.2!important;letter-spacing:0!important;color:#fff!important;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important}
+#collectionView .collection-tabs{display:flex!important;flex:none!important;gap:24px!important}
+#collectionView .collection-tabs button{margin:0!important;padding:2px 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font-size:28px!important;line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;opacity:.7!important}
+#collectionView .collection-tabs button[aria-pressed=true]{color:var(--amber)!important;opacity:1!important}
+@media (hover:hover) and (pointer:fine){#collectionView .collection-tabs button:hover{color:var(--amber)!important;opacity:1!important}}
+/* data-page: cards — усі картки, decks — полиця колод, edit — каталог і редактор */
+#collectionView:not([data-page=edit]) .collection-layout{grid-template-columns:minmax(0,1fr)!important}
+#collectionView:not([data-page=edit]) :is(#deckPanel,.db-fab),#collectionView:not([data-page=decks]) #deckShelf,#collectionView[data-page=decks] :is(#collectionSearch,#collectionFilter,#cardCatalog){display:none!important}
+#collectionView[data-page=decks] #closeCollection{margin-left:auto!important}
+/* перехід до «Колекції» (dealCollection у collection.js): панель ще видно, доки вона від’їжджає, а картки в польоті не реагують на курсор */
+#collectionView.panel-leaving:not([data-page=edit]) #deckPanel{display:flex!important;pointer-events:none!important}
+.collection-catalog.dealing :is(#collectionGrid,#itemGrid){pointer-events:none!important}
 #collectionView #collectionSearch{flex:1 1 0!important;min-width:120px!important}
 #collectionView #collectionFilter{flex:none!important}
 #collectionView #closeCollection{flex:none!important}
 #collectionView .collection-set-heading{margin:10px 0 2px!important}
 #collectionView #itemTitle{margin-top:18px!important}
-@media(max-width:1000px){#collectionView .collection-tools{flex-wrap:wrap!important}#collectionView .collection-tools h1{flex:1 0 100%!important}}
+@media(max-width:1250px){#collectionView .collection-tabs{gap:18px!important}#collectionView .collection-tabs button{font-size:24px!important}#collectionView #collectionFilter{width:160px!important}}
+@media(max-width:1099px){#collectionView[data-page=edit] .collection-tools{flex-wrap:wrap!important;gap:10px 16px!important}#collectionView[data-page=edit] .collection-tabs{flex:1 0 100%!important}}
+/* Картки в редакторі стоять точно там, де й у «Колекції», тож під час переходу нічого не зсувається. Сітка та сама (колонки від 155px, проміжок 16px),
+   а панель колоди займає рівно дві останні колонки: --cat-n — скільки їх уміщається, межі нижче з цього й пораховані. Кнопки кількості стоять у проміжку під підписом і рядок не розсувають */
+@media (min-width:863px) and (min-height:521px){
+ #collectionView{--cat-w:calc(min(1500px,100vw) - 24px);--cat-n:8;--deck-w:calc((var(--cat-w) - (var(--cat-n) - 1) * 16px) / var(--cat-n) * 2 + 16px)}
+ #collectionView[data-page=edit] .collection-layout{grid-template-columns:minmax(0,1fr) var(--deck-w)!important;gap:16px!important}
+ #collectionView #deckPanel{width:var(--deck-w)!important}
+ #collectionView .collection-tile{position:relative!important}
+ #collectionView .collection-tile>.deck-controls{position:absolute!important;z-index:1!important;left:0!important;right:0!important;top:calc(100% - 13px)!important;height:28px!important;margin:0!important}
+ #collectionView #itemTitle{margin-top:34px!important}
+ /* панель вужча за колишні 380px: фільтри й довгі назви лишаються в один рядок */
+ #collectionView #deckPanel .db-toolbar{gap:4px 8px!important;justify-content:space-between!important}
+ #collectionView #deckPanel .db-seg{gap:11px!important}
+ #collectionView #deckPanel .db-row{gap:6px!important}
+ #collectionView #deckPanel .db-weapon{margin-left:24px!important}
+ #collectionView #deckPanel .deck-controls>span{min-width:34px!important}
+}
+@media (min-width:863px) and (max-width:1480px) and (min-height:521px){#collectionView #deckPanel .db-seg{gap:8px!important}#collectionView #deckPanel .db-seg button{font-size:12px!important}#collectionView #deckPanel .db-name-t{font-size:13px!important}}
+@media (min-width:863px) and (max-width:1375px){#collectionView{--cat-n:7!important}}
+@media (min-width:863px) and (max-width:1204px){#collectionView{--cat-n:6!important}}
+@media (min-width:863px) and (max-width:1033px){#collectionView{--cat-n:5!important}}
+
+/* ---------- полиця колод (decks.js) ---------- */
+#deckShelf{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(248px,1fr))!important;gap:20px!important;margin:22px 0 0!important}
+.deck-tile{position:relative!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;min-width:0!important;min-height:292px!important;margin:0!important;padding:16px!important;border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;background:#0b124a66!important;box-shadow:none!important;color:#fff!important;text-shadow:var(--glass-shadow)!important}
+.deck-tile.is-playing{border-color:var(--cyan)!important;box-shadow:0 0 22px #7ff3e84d!important}
+.deck-tile h3{margin:0!important;font-size:var(--u-main)!important;line-height:1.25!important;color:#fff!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.deck-tile-state{margin:2px 0 0!important;font-size:var(--u-plate)!important;line-height:1.35!important;color:var(--cyan)!important}
+.deck-tile-state.is-warn{color:var(--amber)!important}
+.deck-tile-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:4px 18px!important;min-height:34px!important;margin:auto 0 0!important;padding:10px 0 0!important}
+.deck-tile-actions button{margin:0!important;padding:4px 0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:var(--u-text)!important;line-height:1.35!important}
+.deck-tile-actions button:not(.win-main){color:#fff!important}
+.deck-tile-actions .win-main{font-size:var(--u-head)!important}
+.deck-tile-mark{display:flex!important;align-items:center!important;gap:6px!important;font-size:var(--u-head)!important;color:var(--cyan)!important}
+.deck-tile-corner{position:absolute!important;top:8px!important;right:8px!important;display:flex!important;gap:2px!important}
+.deck-tile-icon{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:10px!important;background:none!important;box-shadow:none!important;color:#ffffffb3!important}
+@media (hover:hover) and (pointer:fine){
+ .deck-tile-actions button:not(.win-main):hover{color:var(--amber)!important}
+ .deck-tile-icon:hover{color:#fff!important}
+ .deck-tile-icon:last-child:hover{color:var(--coral)!important}
+}
+/* віяло з трьох карток: справжні картки, зменшені zoom, щоб написи лишалися пропорційними */
+.deck-open{display:block!important;width:100%!important;height:160px!important;min-height:0!important;margin:0 0 12px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.deck-fan{position:relative!important;display:block!important;height:100%!important}
+.deck-fan>.card{--card-w:155px;zoom:.645;position:absolute!important;left:50%!important;top:22px!important;box-sizing:border-box!important;margin:0 0 0 -77.5px!important;width:155px!important;height:210px!important;min-width:0!important;min-height:0!important;padding:7px!important;pointer-events:none!important;transform-origin:50% 130%!important}
+.deck-fan>.card>:is(.card-rarity,.weapon-bonus){display:none!important}
+.deck-fan-back{background:url(backs/colab.png) center/100% 100% no-repeat!important}
+.deck-fan-back.item-back{background-image:url(backs/item.png)!important}
+.deck-new small{font-size:var(--u-plate)!important;color:var(--text-2)!important}
+.deck-new{align-items:center!important;justify-content:center!important;gap:10px!important;border-style:dashed!important;background:none!important;font-size:var(--u-main)!important;cursor:pointer!important}
+@media (hover:hover) and (pointer:fine){.deck-new:hover{border-color:#fff!important;color:var(--amber)!important}}
+/* нова колода: три початки рядками, як меню картки */
+.deck-new-name{display:grid!important;gap:6px!important;font-size:var(--u-plate)!important}
+.deck-new-name input{width:100%!important}
+#deckNewDialog h3{margin:18px 0 4px!important;font-size:var(--u-head)!important}
+#deckNewDialog .deck-start{display:grid!important;gap:2px!important;width:100%!important;padding:10px 0!important;border-top:1px solid var(--u-rule)!important;text-align:left!important;white-space:normal!important}
+.deck-start strong{font-size:var(--u-head)!important;color:var(--orange)!important}
+.deck-start span{font-size:var(--u-plate)!important;color:var(--text-2)!important}
+@media (hover:hover) and (pointer:fine){.deck-start:hover strong{color:#fff!important}}
+#deckRemoveDialog p{margin:0 0 6px!important}
 /* кружечок розділу — того самого кольору, що й картки в ньому */
 #collectionView .collection-set-dot{border:0!important;background:var(--colab)!important;box-shadow:none!important}
 #collectionView .collection-set-dot.item-dot{background:var(--item)!important}
@@ -363,7 +513,17 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #deckPanel{border:1px solid var(--u-line)!important;border-radius:var(--u-radius)!important;background:var(--glass-dim)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important}
 @media (max-width:620px){#deckPanel{border-radius:var(--u-radius) var(--u-radius) 0 0!important;background:#17171ce6!important}} /* на телефоні панель — шторка поверх карток */
 #deckPanel :is(.db-head,.db-foot){border-color:var(--u-rule)!important}
-#deckPanel .db-top h2{font-size:var(--u-title)!important}
+#deckPanel .db-top{justify-content:space-between!important}
+/* назва колоди — заголовок, який можна змінити: межа з’являється під курсором і під час правки */
+#deckPanel #deckName{width:calc(100% + 20px)!important;height:40px!important;margin:4px -10px 0!important;padding:0 10px!important;padding-right:36px!important;border-color:transparent!important;font-size:var(--u-title)!important;text-overflow:ellipsis!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L18.5 9.500a2.828 2.828 0 1 0-4-4L4 16zM13.500 6.500l4 4'/%3E%3C/svg%3E") right 10px center/18px no-repeat!important;text-shadow:0 1px 3px #0a1040e6!important}
+#deckPanel #deckName:hover{border-color:var(--u-field)!important}
+#deckPanel #deckName:focus{border-color:#fff!important;background-color:var(--glass-fill)!important}
+#deckPanel #saveDeck:disabled{color:#ffffff80!important;opacity:1!important}
+#deckPanel #saveDeck.is-chosen{color:var(--cyan)!important;opacity:1!important;cursor:default!important}
+#deckPanel .db-status{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important}
+#deckPanel #deckUndo:not([hidden]){flex:none!important;padding:0!important;font-size:var(--u-plate)!important;color:var(--orange)!important}
+#deckPanel .db-name-t{justify-self:start!important;max-width:100%!important}
 #deckPanel .db-link{padding:6px 0!important;color:#fff!important;font-size:var(--u-text)!important;font-weight:900!important;text-decoration:none!important}
 #deckPanel .db-link:hover{color:var(--amber)!important}
 #deckPanel .db-stats{grid-template-columns:repeat(4,1fr)!important}
@@ -392,7 +552,9 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #deckPanel .db-more>button{min-width:0!important;padding:6px 0 6px 6px!important}
 #deckPanel .db-menu{background:#17171cf5!important} /* лежить просто на кнопках, а розмиття всередині панелі не діє */
 #deckPanel .db-menu button{padding:8px 10px!important;font-size:var(--u-text)!important}
-@media (max-width:1100px){#deckPanel .db-foot-row>button{font-size:13px!important}#deckPanel .db-link{font-size:13px!important}#deckPanel .db-top h2{font-size:18px!important}#deckPanel #saveDeck{font-size:17px!important}}
+/* низьке вікно: висоту віддаємо списку карток */
+@media (max-height:760px){#deckPanel .db-head{padding:8px 16px!important}#deckPanel #deckName{height:36px!important;margin-top:0!important}#deckPanel :is(.db-stats,.db-valid){margin-top:6px!important}#deckPanel .db-toolbar{padding:6px 16px 2px!important}#deckPanel .db-foot{gap:2px!important;padding:6px 16px 8px!important}#deckPanel #saveDeck{padding:4px 0!important}#deckPanel .db-status.is-calm{display:none!important}}
+@media (max-width:1100px){#deckPanel .db-link{font-size:13px!important}#deckPanel #deckName{font-size:18px!important}#deckPanel #saveDeck{font-size:17px!important}}
 
 /* ==================== НОВИНИ, МОНЕТА ==================== */
 #mainMenu .release-notes{border-width:1px!important;border-radius:var(--u-radius)!important}
@@ -401,6 +563,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #menuCorner button{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:10px!important;background:none!important;box-shadow:none!important;color:#fff!important}
 #menuCorner svg{display:block!important;filter:drop-shadow(0 1px 2px #0a1040cc) drop-shadow(0 2px 6px #0a104099)!important}
 #menuCorner button:is(:focus,:focus-visible){outline:none!important}
+/* на ПК значки більші; телефону вистачає 40px */
+@media not all and (orientation:landscape) and (max-height:520px){#mainMenu>#menuCorner{gap:6px!important}#menuCorner button{width:50px!important;height:50px!important}#menuCorner svg{width:38px!important;height:38px!important}}
 #menuCorner button:focus-visible{color:var(--orange)!important} /* вибрано клавішею Tab: колір замість обводки */
 @media (hover:hover) and (pointer:fine){#menuCorner button:hover{color:var(--orange)!important}#menuCorner #quitGame:hover{color:var(--coral)!important}}
 /* позначка нової версії: темний напис на помаранчевому, щоб не губився на фоні */
@@ -412,39 +576,114 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(-
 #coinDialog::backdrop{background:radial-gradient(ellipse at center,#000000a6 0,#00000080 45%,#00000059 100%)!important}
 #coinDialog .win-actions{justify-content:center!important;margin-top:6px!important}
 #coinDialog .win-actions button{margin:0!important}
-#coinDialog #coinBegin{color:var(--orange)!important}
-@media (hover:hover) and (pointer:fine){#coinDialog #coinBegin:hover{color:#fff!important}}
+#coinCount{height:96px!important;display:grid!important;place-items:center!important;margin:2px 0 6px!important;font-size:84px!important;font-weight:900!important;line-height:1!important;color:var(--orange)!important;text-shadow:0 2px 10px #0a1040cc,0 0 26px #ffb34773!important}
+@media (max-height:640px){#coinCount{height:60px!important;font-size:52px!important}}
+/* сповіщення 3-го циклу: посеред поля, як банер ходу */
+.late-notice{position:fixed!important;top:44%!important;left:var(--arena-x,50vw)!important;z-index:660!important;display:flex!important;align-items:center!important;gap:18px!important;max-width:min(560px,calc(100vw - 24px))!important;padding:18px 28px!important;pointer-events:none!important;translate:-50% -50%}
+.late-notice strong{display:block!important;margin:0 0 4px!important;font-size:26px!important;font-weight:900!important;line-height:1.2!important;color:var(--amber)!important}
+.late-notice span{display:block!important;font-size:var(--u-text)!important;line-height:1.4!important;color:#fff!important}
+.late-mark{position:relative!important;flex:none!important;display:grid!important;place-items:center!important;width:64px!important;height:64px!important;border-radius:50%!important;background:var(--orange)!important;color:var(--ink-0)!important}
+.late-mark .bonus-glyph{width:40px!important;height:40px!important}
+.late-mark::after{content:""!important;position:absolute!important;inset:0!important;border:3px solid var(--orange)!important;border-radius:50%!important}
 #coinDialog.coin-online #botLevel{display:none!important} /* онлайн: грають двоє, складність бота ні до чого */
 
-/* складність бота (bot-levels.js): доріжка праворуч від монети, --t — місце кульки: 0 легка … 2 складна */
-#botLevel{--size:64px;--gap:clamp(64px,15.5vh,150px);--level:#ffd24a;position:absolute!important;left:calc(50% + 212px)!important;top:clamp(76px,13vh,124px)!important;display:grid!important;grid-template-columns:var(--size) max-content!important;column-gap:14px!important;row-gap:10px!important;color:#fff!important;text-align:left!important;outline:none!important;-webkit-user-select:none!important;user-select:none!important}
+/* «Обери режим» (modes.js): вікно на весь екран, а скло — одна плашка, поділена двома лініями-блискавками без проміжків; на ній лініями намальовані Герої з карток.
+   Усі розміри — від --k (1 = панелі 1560×905), тож вікно однакове на будь-якому екрані */
+#modeDialog{
+  --mh:min(100dvh - 170px,94vw / 1.7238);--mw:calc(var(--mh) * 1.7238);--k:tan(atan2(var(--mh),905px));
+  width:100vw!important;height:100dvh!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:hidden!important;animation:none!important}
+#modeDialog[open]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:calc(6px + 8px * var(--k))!important}
+body:has(#modeDialog[open]) #mainMenu>*{opacity:0!important}
+#modeDialog .dialog-head{width:var(--mw)!important;margin:0!important;padding:0 calc(14px * var(--k))!important;box-sizing:border-box!important;border:0!important;text-shadow:var(--glass-shadow)!important}
+#modeDialog h2{font-size:max(22px,34px * var(--k))!important}
+#modeDialog #modeClose{font-size:max(17px,22px * var(--k))!important}
+#modeDialog .mode-stage{position:relative!important;flex:none!important;width:var(--mw)!important;height:var(--mh)!important}
+#modeDialog .mode-card{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;white-space:normal!important;text-align:center!important;transform:none!important;outline:none!important;background:none!important;pointer-events:none!important}
+#modeDialog .mode-card.picked{z-index:1!important}
+/* скло й зона натискання — окремі шари: форму обом задає modes.js, а напис із малюнком їдуть за серединою режиму (--dx) */
+#modeDialog :is(.mode-glass,.mode-hit){position:absolute!important;inset:0!important;display:block!important}
+#modeDialog .mode-hit{pointer-events:auto!important}
+#modeDialog .mode-card:not(:disabled) .mode-hit{cursor:pointer!important}
+#modeDialog .mode-glass{background:var(--glass-dim)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;transition:background-color .2s ease-out!important}
+.mode-lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffffff66;stroke-width:1.5px}
+.mode-lines :is(polygon,polyline){vector-effect:non-scaling-stroke;stroke-linejoin:miter;stroke-miterlimit:12}
+.mode-lines .mode-pick{stroke:var(--amber);stroke-width:2.5px;opacity:0;transition:opacity .2s ease-out}
+/* малюнок — у ширшій верхній частині панелі, напис — під блискавкою, де панель знову широка */
+#botGame{--art:15%;--art-w:22%;--at:17.6%}
+#onlineButton{--art:47.4%;--art-w:25%;--at:47.6%}
+#storyGame{--art:79.5%;--art-w:22%;--at:79.8%}
+#modeDialog .mode-art{position:absolute!important;left:var(--art)!important;top:13%!important;width:var(--art-w)!important;height:41%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4%!important;filter:drop-shadow(0 2px 5px #0a1040b3)!important;transition:scale .25s cubic-bezier(.23,1,.32,1)!important}
+#modeDialog .mode-art>img{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;height:100%!important;object-fit:contain!important;filter:url(#modeInk)!important}
+#modeDialog #onlineButton img{width:48%!important}
+#modeDialog #onlineButton img:first-child{align-self:flex-start!important;height:78%!important}
+#modeDialog #onlineButton img:last-child{align-self:flex-end!important;height:62%!important;translate:-14% 0!important}
+#modeDialog .mode-text{position:absolute!important;left:var(--at)!important;top:64%!important;width:24%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:grid!important;gap:calc(4px + 8px * var(--k))!important;text-shadow:var(--glass-shadow)!important}
+#modeDialog .mode-text>strong{font-size:max(20px,50px * var(--k))!important;line-height:1.2!important;white-space:nowrap!important;color:var(--orange)!important;transition:color .15s!important}
+#modeDialog .mode-text>span{font-size:max(13px,21px * var(--k))!important;line-height:1.45!important;color:#fff!important;text-wrap:balance}
+#modeDialog #storyGame{opacity:1!important;cursor:default!important}
+#storyGame .mode-art{opacity:.42!important;transition:scale .25s cubic-bezier(.23,1,.32,1),opacity .25s!important}
+/* закритий режим теж розширюється, але без бурштину: видно, що обрати його ще не можна */
+#storyGame.picked .mode-art{opacity:.7!important}
+#storyGame.picked .mode-glass{background:#ffffff14!important}
+body:not(.no-anim) #storyGame.picked .mode-art{scale:1.1!important}
+#modeDialog #storyGame strong{color:#ffffffa6!important}
+#modeDialog #storyGame .mode-text>span{color:var(--amber)!important}
+/* під курсором і під фокусом клавіатури: межа бурштинова, назва біла, Герой більший, а сам режим ширший */
+#modeDialog .mode-card:focus-visible strong{color:#fff!important}
+.mode-stage:has(#botGame:focus-visible) [data-mode=botGame],.mode-stage:has(#onlineButton:focus-visible) [data-mode=onlineButton]{opacity:1}
+@media (hover:hover) and (pointer:fine){
+ #modeDialog .mode-card:not(:disabled):hover .mode-glass{background:#ffffff1f!important}
+ #modeDialog .mode-card:not(:disabled):hover strong,#modeDialog #tutorialGame:hover{color:#fff!important}
+ body:not(.no-anim) #modeDialog .mode-card:not(:disabled):hover .mode-art{scale:1.1!important}
+ #modeDialog #startGame:hover{color:var(--amber)!important}
+ .mode-stage:has(#botGame:hover) [data-mode=botGame],.mode-stage:has(#onlineButton:hover) [data-mode=onlineButton]{opacity:1}}
+#modeDialog .mode-more{display:flex!important;align-items:center!important;justify-content:center!important;gap:32px!important}
+#modeDialog .mode-more button{flex:none!important;font-size:max(17px,24px * var(--k))!important;white-space:nowrap!important;text-shadow:var(--glass-shadow)!important}
+#modeDialog #tutorialGame{color:var(--cyan)!important}
+#modeDialog :is(#tutorialGame,#startGame):focus-visible{color:var(--amber)!important}
+/* навчальна гра (tutorial.js): звідки й куди тягнути картку */
+#tutorPath{position:fixed!important;left:0!important;top:0!important;z-index:880!important;width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important;border-radius:50%!important;border:3px solid #fff!important;background:#ffb34780!important;box-shadow:0 0 0 5px #ffb34740,0 0 22px #ffb347!important;pointer-events:none!important}
+body.dragging #tutorPath{display:none!important}
+#gameHints.tutor-nudge{border-color:var(--orange)!important}
+html body #gameView .tutor-target.tutor-target:not(#_1){outline:3px solid var(--orange)!important;outline-offset:3px!important;border-radius:14px!important}
+html body #gameView .slot.tutor-target.tutor-target:not(#_1){background:#ffb34726!important}
+#tutorDone{width:var(--u-m)!important}
+#tutorDone ul{margin:0 0 14px!important;padding-left:20px!important}
+#tutorDone li{margin:0 0 6px!important}
+
+/* складність бота (bot-levels.js): доріжка праворуч від монети, --t — місце кульки: 0 легка … 3 експерт */
+#botLevel{--size:64px;--gap:clamp(62px,11vh,104px);--level:#ffd24a;position:absolute!important;left:calc(50% + 212px)!important;top:clamp(76px,13vh,124px)!important;display:grid!important;grid-template-columns:var(--size) max-content!important;column-gap:14px!important;row-gap:10px!important;color:#fff!important;text-align:left!important;outline:none!important;-webkit-user-select:none!important;user-select:none!important}
 #botLevel[data-level="easy"]{--level:#58d895}
 #botLevel[data-level="hard"]{--level:var(--u-red)}
+#botLevel[data-level="expert"]{--level:#c08bff}
 #botLevel [data-level="easy"]{--own:#58d895}
 #botLevel [data-level="normal"]{--own:#ffd24a}
 #botLevel [data-level="hard"]{--own:var(--u-red)}
-#botLevel .level-title{grid-column:1/-1!important;font-size:var(--u-head)!important;font-weight:900!important;line-height:1.2!important;color:var(--amber)!important;white-space:nowrap!important;text-shadow:0 2px 0 #0a1040,0 0 10px #0a1040!important}
-#botLevel .level-track{position:relative!important;box-sizing:border-box!important;width:var(--size)!important;height:calc(var(--size) + 2*var(--gap))!important;border-radius:calc(var(--size)/2)!important;background:var(--glass-dim)!important;box-shadow:inset 0 0 0 1px var(--u-line)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;cursor:pointer!important;touch-action:none!important}
+#botLevel [data-level="expert"]{--own:#c08bff}
+#botLevel .level-title{grid-column:1/-1!important;font-size:var(--u-head)!important;font-weight:900!important;line-height:1.2!important;color:var(--amber)!important;white-space:nowrap!important;text-shadow:var(--glass-shadow)!important}
+#botLevel .level-track{position:relative!important;box-sizing:border-box!important;width:var(--size)!important;height:calc(var(--size) + 3*var(--gap))!important;border-radius:calc(var(--size)/2)!important;background:var(--glass-dim)!important;box-shadow:inset 0 0 0 1px var(--u-line)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;cursor:pointer!important;touch-action:none!important}
 #botLevel .level-fill{position:absolute!important;inset:auto 0 0!important;height:calc(var(--size) + var(--t)*var(--gap))!important;border-radius:inherit!important;background:var(--level)!important;opacity:.32!important}
 #botLevel .level-stop{position:absolute!important;left:0!important;display:grid!important;place-items:center!important;width:var(--size)!important;height:var(--size)!important;color:var(--own)!important}
 #botLevel .level-stop:nth-of-type(1){top:0!important}
 #botLevel .level-stop:nth-of-type(2){top:var(--gap)!important}
 #botLevel .level-stop:nth-of-type(3){top:calc(2*var(--gap))!important}
+#botLevel .level-stop:nth-of-type(4){top:calc(3*var(--gap))!important}
 #botLevel .level-stop svg{width:30px!important;height:30px!important;filter:drop-shadow(0 1px 2px #0a1040)!important}
-#botLevel .level-thumb{position:absolute!important;left:4px!important;top:4px!important;width:calc(var(--size) - 8px)!important;height:calc(var(--size) - 8px)!important;border-radius:50%!important;background:var(--level)!important;box-shadow:0 0 0 3px #0a1040,0 6px 16px #0a104099!important;color:#0a1040!important;translate:0 calc((2 - var(--t))*var(--gap));cursor:grab!important}
+#botLevel .level-thumb{position:absolute!important;left:4px!important;top:4px!important;width:calc(var(--size) - 8px)!important;height:calc(var(--size) - 8px)!important;border-radius:50%!important;background:var(--level)!important;box-shadow:0 0 0 3px #0a1040,0 6px 16px #0a104099!important;color:#0a1040!important;translate:0 calc((3 - var(--t))*var(--gap));cursor:grab!important}
 #botLevel.dragging,#botLevel.dragging :is(.level-thumb,.level-track){cursor:grabbing!important}
 #botLevel .level-ring{position:absolute!important;inset:0!important;border-radius:50%!important;box-shadow:0 0 0 3px var(--level)!important;opacity:0;pointer-events:none!important}
 #botLevel .level-thumb svg{position:absolute!important;inset:0!important;margin:auto!important;width:36px!important;height:36px!important;overflow:visible!important;opacity:0;scale:.3}
-#botLevel[data-level="easy"] .level-thumb .icon-easy,#botLevel[data-level="normal"] .level-thumb .icon-normal,#botLevel[data-level="hard"] .level-thumb .icon-hard{opacity:1;scale:1}
-#botLevel .level-names{position:relative!important;height:100%!important;width:170px!important}
-#botLevel .level-name{position:absolute!important;left:0!important;display:grid!important;align-content:center!important;height:var(--size)!important;cursor:pointer!important;white-space:nowrap!important;text-shadow:0 2px 0 #0a1040,0 0 10px #0a1040!important}
+#botLevel[data-level="easy"] .level-thumb .icon-easy,#botLevel[data-level="normal"] .level-thumb .icon-normal,#botLevel[data-level="hard"] .level-thumb .icon-hard,#botLevel[data-level="expert"] .level-thumb .icon-expert{opacity:1;scale:1}
+#botLevel .level-names{position:relative!important;height:100%!important;width:200px!important}
+#botLevel .level-name{position:absolute!important;left:0!important;display:grid!important;align-content:center!important;height:var(--size)!important;cursor:pointer!important;white-space:nowrap!important;text-shadow:var(--glass-shadow)!important}
 #botLevel .level-name:nth-child(1){top:0!important}
 #botLevel .level-name:nth-child(2){top:var(--gap)!important}
 #botLevel .level-name:nth-child(3){top:calc(2*var(--gap))!important}
+#botLevel .level-name:nth-child(4){top:calc(3*var(--gap))!important}
 #botLevel .level-name b{font-size:18px!important;font-weight:900!important;line-height:1.2!important;color:#ffffffb3!important}
 #botLevel .level-name small{font-size:13px!important;font-weight:700!important;line-height:1.3!important;color:var(--text-2)!important}
 @media (hover:hover) and (pointer:fine){#botLevel .level-name:hover b{color:#fff!important}}
-#botLevel[data-level="easy"] .level-name[data-level="easy"] b,#botLevel[data-level="normal"] .level-name[data-level="normal"] b,#botLevel[data-level="hard"] .level-name[data-level="hard"] b{color:var(--own)!important}
+#botLevel[data-level="easy"] .level-name[data-level="easy"] b,#botLevel[data-level="normal"] .level-name[data-level="normal"] b,#botLevel[data-level="hard"] .level-name[data-level="hard"] b,#botLevel[data-level="expert"] .level-name[data-level="expert"] b{color:var(--own)!important}
 /* вузьке вікно: лише доріжка біля краю */
 @media (max-width:860px){#botLevel{left:auto!important;right:6px!important;--size:52px;grid-template-columns:var(--size)!important}#botLevel :is(.level-title,.level-names){display:none!important}}
 
@@ -463,6 +702,39 @@ html body :is(#weaponPopup,#bonusTooltip,#targetPrompt,#itemWait)[hidden]{opacit
 html body #actionRing button{animation:ringOut .36s cubic-bezier(.3,1.35,.5,1) calc(var(--i)*60ms) backwards;transition:scale .14s ease-out,border-color .14s,color .14s}
 html body #actionRing button:not([aria-disabled="true"]):is(:hover,:focus-visible){scale:1.14}
 html body #actionRing .ring-still button{animation:none}
+/* відблиск на місцях, куди стане картка */
+html body .player .slot:is(.place-ready,.available,.action-ready,.drag-valid)::before{animation:placeShine 3.6s linear infinite}
+html body .player .slot:is(.place-ready,.available,.drag-valid):not(:has(>.card)){animation:placeBreathe 3.6s ease-in-out infinite}
+html body .player .slot:has(>.card):is(.place-ready,.available,.drag-valid)::before{animation:placeShine 4.4s linear infinite,placeBlink 1.6s ease-in-out infinite alternate}
+/* фон повторюється й за коло зсувається рівно на свою ширину (260% місця = 162.5%), тому переходу між колами не видно */
+@keyframes placeShine{from{background-position:162.5% 0}to{background-position:0% 0}}
+@keyframes placeBreathe{0%,100%{scale:1}50%{scale:1.035}}
+@keyframes placeBlink{from{opacity:.4}to{opacity:1}}
+html body.no-anim .player .slot{animation:none}
+@media (prefers-reduced-motion:reduce){html body .player .slot,html body .player .slot::before{animation:none}}
+/* сигнатурна пара картки під курсором: підстрибує й легко ширяє, без рамки й сяйва */
+html body .card.bond-glow{animation:bondHop .85s ease-in-out,bondFloat 1.2s .85s ease-in-out infinite alternate}
+@keyframes bondHop{0%{translate:0 0}58%{translate:0 -13px}100%{translate:0 -6px}} /* розгін і гальмування м'які; опускає картку назад glowBond (updates.js) */
+@keyframes bondFloat{from{translate:0 -6px}to{translate:0 -13px}}
+html body.no-anim .card.bond-glow{animation:none;translate:0 -8px}
+@media (prefers-reduced-motion:reduce){html body .card.bond-glow{animation:none;translate:0 -8px}}
+/* атака: Герой і Зброя летять напівпрозорим цілим, на стику — короткий спалах */
+html body .drag-ghost.drag-attack{opacity:.72;animation:ghostFade .18s ease-out}
+@keyframes ghostFade{from{opacity:1}}
+html body .dock-spark{position:absolute;width:14px;margin-left:-7px;border-radius:7px;background:#fff;filter:blur(4px);opacity:0;animation:dockSpark .3s .15s ease-out}
+@keyframes dockSpark{0%{opacity:0;scale:1 .3}35%{opacity:.95;scale:1 1}100%{opacity:0;scale:2 1.1}}
+/* 3-й цикл: напис виринає, кільце розходиться, позначки БГ на Героях підморгують */
+html body .late-notice{animation:lateIn .5s cubic-bezier(.3,1.45,.5,1)}
+html body .late-notice.leaving{animation:lateOut .35s ease-in forwards}
+html body .late-mark::after{animation:lateRing 1.1s ease-out 3}
+html body .late-mark .bonus-glyph{animation:lateGlyph 1.1s ease-in-out 3}
+html body .card.bonus-call .hero-bonus{animation:bonusCall .8s ease-in-out 4}
+@keyframes lateIn{from{opacity:0;scale:.6}}
+@keyframes lateOut{to{opacity:0;scale:.92}}
+@keyframes lateRing{from{scale:1;opacity:.9}to{scale:1.9;opacity:0}}
+@keyframes lateGlyph{0%,100%{rotate:0deg}30%{rotate:-14deg}60%{rotate:12deg}}
+@keyframes bonusCall{0%,100%{scale:1}45%{scale:1.45;box-shadow:0 0 0 3px #ffb347,0 0 16px #ffb347}}
+html body.no-anim :is(.late-notice,.late-notice *,.late-mark::after,.bonus-call .hero-bonus,.drag-attack){animation:none}
 /* кружечки вибору з'являються по черзі */
 html body .pick-spot{animation:pickIn .26s cubic-bezier(.3,1.35,.5,1) calc(var(--i)*50ms) backwards}
 html body .pick-still .pick-spot{animation:none}
@@ -487,6 +759,7 @@ html body .phase-station{transition:border-color .3s .25s,color .3s .25s}
 /* складність бота: доріжка виїжджає разом із вікном, рівні з'являються знизу вгору, кулька їде пружно, а іконка на ній оживає */
 html body #botLevel{animation:levelIn .5s .12s cubic-bezier(.22,1,.36,1) both}
 html body #botLevel .level-stop svg{animation:levelPop .42s cubic-bezier(.34,1.56,.64,1) both;transition:scale .18s ease-out}
+html body #botLevel .level-stop:nth-of-type(4) svg{animation-delay:.16s}
 html body #botLevel .level-stop:nth-of-type(3) svg{animation-delay:.24s}
 html body #botLevel .level-stop:nth-of-type(2) svg{animation-delay:.32s}
 html body #botLevel .level-stop:nth-of-type(1) svg{animation-delay:.4s}
@@ -500,17 +773,19 @@ html body #botLevel:focus-visible .level-thumb{scale:1.12}
 html body #botLevel .level-thumb svg{transition:opacity .18s ease-out,scale .36s cubic-bezier(.34,1.56,.64,1)}
 html body #botLevel .level-name b{transition:color .25s,scale .3s cubic-bezier(.34,1.4,.64,1);transform-origin:0 50%}
 html body #botLevel .level-name small{opacity:0;translate:-8px 0;transition:opacity .25s,translate .3s cubic-bezier(.22,1,.36,1)}
-html body :is(#botLevel[data-level="easy"] .level-name[data-level="easy"],#botLevel[data-level="normal"] .level-name[data-level="normal"],#botLevel[data-level="hard"] .level-name[data-level="hard"]) b{scale:1.15}
-html body :is(#botLevel[data-level="easy"] .level-name[data-level="easy"],#botLevel[data-level="normal"] .level-name[data-level="normal"],#botLevel[data-level="hard"] .level-name[data-level="hard"]) small{opacity:1;translate:0 0}
+html body :is(#botLevel[data-level="easy"] .level-name[data-level="easy"],#botLevel[data-level="normal"] .level-name[data-level="normal"],#botLevel[data-level="hard"] .level-name[data-level="hard"],#botLevel[data-level="expert"] .level-name[data-level="expert"]) b{scale:1.15}
+html body :is(#botLevel[data-level="easy"] .level-name[data-level="easy"],#botLevel[data-level="normal"] .level-name[data-level="normal"],#botLevel[data-level="hard"] .level-name[data-level="hard"],#botLevel[data-level="expert"] .level-name[data-level="expert"]) small{opacity:1;translate:0 0}
 html body #botLevel :is(.leaf-a,.leaf-b){transform-origin:12px 13px;animation:leafSway 2.4s ease-in-out infinite alternate}
 html body #botLevel .leaf-b{animation-name:leafSwayB;animation-delay:-.7s}
 html body #botLevel :is(.blade-a,.blade-b){transform-origin:12px 12px;animation:bladeA 2.6s .3s ease-in-out infinite}
 html body #botLevel .blade-b{animation-name:bladeB}
 html body #botLevel .level-thumb .icon-hard{animation:skullShake 2.6s .3s ease-in-out infinite}
 html body #botLevel .eyes{transform-origin:12px 11px;animation:skullEyes 2.6s .3s ease-in-out infinite}
-html body #botLevel .level-stop :is(.leaf-a,.leaf-b,.blade-a,.blade-b,.eyes){animation:none} /* рухається лише обрана іконка */
+html body #botLevel .crown{transform-origin:12px 18px;animation:crownTilt 2.6s .3s ease-in-out infinite}
+html body #botLevel .level-stop :is(.leaf-a,.leaf-b,.blade-a,.blade-b,.eyes,.crown){animation:none} /* рухається лише обрана іконка */
 @keyframes levelIn{from{opacity:0;transform:translateX(28px)}}
 @keyframes levelPop{from{opacity:0;transform:scale(.2)}}
+@keyframes crownTilt{0%,54%,100%{transform:none}66%{transform:translateY(-3px) rotate(-7deg)}78%{transform:translateY(-3px) rotate(7deg)}90%{transform:scale(1.06)}}
 @keyframes leafSway{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 @keyframes leafSwayB{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}
 @keyframes bladeA{0%,60%,100%{transform:none}72%{transform:rotate(-16deg)}80%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}}
@@ -521,21 +796,59 @@ html body #botLevel .level-stop :is(.leaf-a,.leaf-b,.blade-a,.blade-b,.eyes){ani
 /* випадні списки відкриваються однаково в Налаштуваннях і Колекції */
 html body select{transition:border-color .15s}
 html body select::picker-icon{transition:rotate .18s ease-out}
-html body select::picker(select){opacity:0;translate:0 -6px;transition:opacity .15s ease-out,translate .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
+/* смужка прокрутки журналу й складу колоди видна, лише доки курсор над ними (або її тягнуть) */
+@property --log-thumb{syntax:"<color>";inherits:true;initial-value:#fff0}
+html body :is(#gameView #actionLog,#deckPanel #builderList){--log-thumb:#fff0;transition:--log-thumb .25s ease-out}
+html body :is(#gameView .action-journal:is(:hover,:active) #actionLog,#deckPanel #builderList:is(:hover,:active)){--log-thumb:#ffffff59}
+html body :is(#gameView #actionLog,#deckPanel #builderList)::-webkit-scrollbar-thumb{background-color:var(--log-thumb)}
+html body :is(#gameView .action-journal:hover #actionLog,#deckPanel #builderList:hover)::-webkit-scrollbar-thumb:is(:hover,:active){background-color:#ffffff99}
+/* список угору; коли над кнопкою немає місця (фільтр Колекції під шапкою) — вниз. Без !important: інакше запасне місце не спрацює */
+@media not all and (orientation:landscape) and (max-height:520px){html body select::picker(select){position-area:block-start span-inline-end;position-try-order:normal;position-try-fallbacks:block-end span-inline-end;max-block-size:none}}
+html body select::picker(select){opacity:0;translate:0 6px;transition:opacity .15s ease-out,translate .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
 html body select:open::picker(select){opacity:1;translate:0 0}
-@starting-style{html body select:open::picker(select){opacity:0;translate:0 -6px}}
+@starting-style{html body select:open::picker(select){opacity:0;translate:0 6px}}
 
-/* картка під курсором трохи збільшується й піднімається, без нахилу: поле, Зона Відпочинку, противник, Колекція (рука — table.css, там підйом більший).
+/* Картка — постійний окремий шар: браузер малює її один раз і рухає вже готову. Без цього на початку й у кінці підйому він перемальовує її в новому масштабі,
+   і написи та значки зсуваються на пів пікселя відносно картки. Збільшену картку огляду (.ip-live, .inspected) треба малювати наново, інакше вона розмита */
+@media (hover:hover) and (pointer:fine){
+ html body :is(.collection-tile,#hand,.slot,#rest,.opponent-rest) .card:not(.ip-live,.inspected),.deck-fan>.card{will-change:transform}
+}
+/* картка під курсором трохи збільшується й піднімається, а в бою ще й нахиляється за курсором (--rx, --ry — fx.js): поле, Зона Відпочинку, противник, Колекція (рука — table.css, там підйом більший).
    Підйом (2.5%) менший, ніж приріст знизу (3%): нижній край не вислизає з-під курсора, і картка не тремтить */
 @media (hover:hover) and (pointer:fine){
  html body .card:not(.ip-live,.inspected,.drag-source){transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s ease-out}
- html body:not(.no-anim) .card:not(:disabled,.ip-live,.inspected,.drag-source):hover{transform:translateY(-2.5%) scale(1.06)}
- html body:not(.no-anim) .card:not(:disabled,.ip-live,.inspected,.drag-source,.selected,.action-ready):hover{box-shadow:0 2px 0 #12307a66,0 7px 14px #0a104066,inset 0 1px 0 #ffffff59!important}
+ html body:not(.no-anim,.scrolling) .card:not(:disabled,.ip-live,.inspected,.drag-source):hover{transform:translateY(-2.5%) scale(1.06)} /* .scrolling — fx.js */
+ html body:not(.no-anim) :is(.slot,#rest,.opponent-rest) .card.fx-shine:not(:disabled,.ip-live,.inspected,.drag-source):hover{transform:perspective(700px) translateY(-1%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.06)} /* підйом менший: нахилений край не вислизає з-під курсора */
+ html body:not(.no-anim,.scrolling) .card:not(:disabled,.ip-live,.inspected,.drag-source,.selected,.action-ready):hover{box-shadow:0 2px 0 #12307a66,0 7px 14px #0a104066,inset 0 1px 0 #ffffff59!important}
 }
 @media (prefers-reduced-motion:reduce){html body:not(.no-anim) .card:not(:disabled,.ip-live,.inspected,.drag-source):hover{transform:none}}
 
+/* пара під курсором у складі колоди світиться в каталозі: м’яке світіння пульсує, рамки немає */
+#collectionView .collection-tile>.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 12px 2px #7ff3e8cc,0 0 30px 6px #7ff3e880;opacity:0;pointer-events:none;transition:opacity .25s ease-out}
+#collectionView .collection-tile.linked-hl>.card::after{opacity:.75;animation:linkedGlow 1.8s ease-in-out infinite alternate}
+@keyframes linkedGlow{from{opacity:.35}to{opacity:1}}
+body.no-anim #collectionView .linked-hl>.card::after{animation:none}
+@media (prefers-reduced-motion:reduce){#collectionView .linked-hl>.card::after{animation:none}}
+/* навчальна гра: місце, про яке йдеться, пульсує */
+html body #gameView .tutor-target{animation:tutorPulse 1.5s ease-in-out infinite}
+@keyframes tutorPulse{0%,100%{box-shadow:0 0 6px #ffb34766}50%{box-shadow:0 0 26px #ffb347d9}}
+body.no-anim #gameView .tutor-target{animation:none}
+/* картки віяла на полиці колод і у вікні режимів */
+.deck-fan>*{transform:translateX(calc(var(--i)*14px)) rotate(calc(var(--i)*11deg));transition:transform .25s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){html body:not(.no-anim) .deck-open:hover .deck-fan>*{transform:translate(calc(var(--i)*20px),-6px) rotate(calc(var(--i)*14deg))}}
+
+/* перехід між меню, Колекцією та її розділами (swapScreen у collection.js): екрани розчиняються один в одному, а новий виростає, як вікна гри (@starting-style у anim.css) */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease-out)}
+#collectionView :is(.collection-tools,#cardCatalog,#deckShelf){transform-origin:50% 300px;transition:translate .28s var(--ease-out),scale .28s var(--ease-out)}
+#collectionView #deckPanel{transition:translate .28s var(--ease-out),scale .28s var(--ease-out)}
+@starting-style{#collectionView :is(.collection-tools,#cardCatalog,#deckShelf,#deckPanel){translate:0 10px;scale:.97}}
+body.no-anim #collectionView :is(.collection-tools,#cardCatalog,#deckShelf,#deckPanel){transition:none}
+
 /* роздача: руки не видно, доки картки не полетіли з колоди */
 body.lb-dealing #hand .card{visibility:hidden}
+/* доки відкрито кружечки картки з руки, вона лишається піднятою */
+html body #hand .card.ring-source:not(.ip-live,:hover){transform:translateY(-37px) scale(1.08);z-index:200;transition:transform .2s cubic-bezier(.23,1,.32,1)}
 /* підйом картки в руці: одна точка опори в спокої й під курсором, інакше при відведенні миші картка підскакує */
 html body #hand .card:not(.ip-live){transform-origin:50% 50%}
 /* картку поклали мишею: вона вже на місці, тож «приземлення» починається з її розміру під курсором, а не зі стрибка вгору */
@@ -543,7 +856,7 @@ html body .card.just-placed.from-drag{animation-name:cardDrop!important}
 @keyframes cardDrop{0%{transform:scale(1.0625)}45%{transform:scale(.97)}70%{transform:scale(1.02);box-shadow:0 0 0 10px #ffffff59,0 0 0 22px #ffffff00}100%{transform:none;box-shadow:0 0 0 26px #fff0}}
 
 /* удар: цифра — великий напис з обвідкою, як у меню; корал — шкода, бірюза — лікування */
-html body .hit-number{min-width:0;padding:0;border:0;border-radius:0;background:none;color:var(--coral);font-family:var(--display);font-size:34px;font-weight:900;line-height:1;white-space:nowrap;text-shadow:none;-webkit-text-stroke:7px var(--ink-0);paint-order:stroke fill}
+html body .hit-number{min-width:0;padding:0;border:0;border-radius:0;background:none;color:var(--coral);font-family:var(--display);font-size:34px;font-weight:900;line-height:1;white-space:nowrap;text-shadow:0 2px 6px #0a1040,0 0 16px #0a1040cc;}
 html body .hit-number.heal{color:var(--cyan)}
 html body .hit-flash{border-color:var(--orange);background:none;box-shadow:0 0 18px #ffb34780}
 html body .hit-flash.heal{border-color:var(--cyan);box-shadow:0 0 18px #7ff3e880}

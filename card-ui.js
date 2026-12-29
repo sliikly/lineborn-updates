@@ -34,7 +34,29 @@ const abilityCircles={
  burst:['target'],coinStrike:['coin'],coinBoost:['coin'],multiCoinStrike:['coin'],clawStrike:['paw'],windStrike:['wind'],fireStrike:['flame'],diceStrike:['dice'],fearEye:['eye']
 };
 const selfAbilities=['upgrade','heal','extraLife','drawTwo','pickaxeSweep'];
-function aboutWeapon(id){const c=info(id);return ['БЗ: '+c.bonus,'Герой: '+c.bond+(/[?.]$/.test(c.bond)?'':'.')+(c.bonusUses?' Залишилось використань: '+Math.max(0,c.bonusUses-(state.usedBonuses||[]).filter(x=>x===id).length)+'.':'')];}
+const usesLeft=(id,c=info(id))=>c.bonusUses?'Залишилось використань: '+Math.max(0,c.bonusUses-(state.usedBonuses||[]).filter(x=>x===id).length)+'.':'';
+function aboutWeapon(id){const c=info(id);return ['БЗ: '+c.bonus,('Герой: '+c.bond+(/[?.]$/.test(c.bond)?'':'.')+' '+usesLeft(id)).trim()];}
+// Негативні ефекти, що зараз на Герої: назва кольором мітки, скільки лишилось і що ефект робить
+const effectAbout={
+ frozen:['Заморожений','Не може атакувати й застосовувати БГ.'],sleep:['Сон','Не може атакувати. Будь-який удар його розбудить.'],shock:['Шок','Не може атакувати. Інші дії дозволені.'],
+ phaseShock:['Шок · фаза 2','Не може атакувати у свій найближчий хід фази 2. Інші дії дозволені.'],poison:['Отрута','Втрачає 5 ХП на початку кожного твого ходу, доки ефект не знято.']
+};
+function effectRows(id){
+ const e=state.effects?.[id]||{},rows=Object.keys(effectAbout).filter(k=>e[k]).map(k=>{
+  const [name,text]=effectAbout[k],row=make('div','tip-effect effect-'+(k==='phaseShock'?'shock':k)),left=typeof e[k]==='number'?' · '+tr('ще '+e[k]+' '+turnsWord(e[k])):'';
+  row.append(make('b','',tr(name)+left),make('p','',tr(text)));return row;
+ });
+ if(rows.length)rows.push(make('p','tip-cure',tr('Знімають: Античар, лікування, комбінація «Очищення».')));
+ return rows;
+}
+// Сигнатурна пара картки (Герой ↔ його Зброя): малюнок, сила і де вона зараз
+function pairRow(id,place){
+ const kind=id.split(':')[0],own=info(id),key=own.type==='weapon'?own.bondKey:Object.keys(cards).find(k=>cards[k].bondKey===kind),c=cards[key];if(!c)return '';
+ const has=list=>Object.values(list||{}).some(x=>x?.split(':')[0]===key),beside=zones.includes(place)&&state.field[(own.type==='weapon'?'hero':'weapon')+place.slice(-1)]?.split(':')[0]===key;
+ const where=beside?'вже поруч':has(state.field)?'на полі':has(state.hand)?'у руці':has(state.rest)||has(state.restWeapons)?'у Зоні Відпочинку':has(state.deck)?'ще в колоді':has(state.trash)?'у смітнику':'немає у твоїй колоді';
+ const row=make('div','tip-pair'+(beside?' pair-ready':'')),img=make('img'),box=make('div');img.src=''+c.art;img.alt='';
+ box.append(make('small','',tr(own.type==='weapon'?'Свій Герой':'Своя Зброя')),make('b','',tr(c.name)),make('span','',(c.type==='weapon'?c.hit+tr(' ХіТ'):c.hp+' '+tr('ХП'))+' · '+tr(where)));row.append(img,box);return row;
+}
 // Чому БЗ зараз не застосувати. Порожньо — можна
 function weaponBan(id,place){
  const c=info(id),n=place.slice(-1),ts=targetsNow(),fire=c.ability==='fireStrike';
@@ -54,17 +76,36 @@ function weaponCircles(id,place){
   run:()=>{if(ability==='fireStrike')beginFireTargetSelection(place,id);else if(prepare)armBurst(place,id);else if(selfAbilities.includes(ability))doAction({type:'bonus',zone:place});else chooseMode('bonus',place,id);}
  }];
 }
-// Усі кружечки картки на полі: спершу «i» з описом. У чужий хід діяти не можна, тож лишається тільки він
+// Картка в руці чи Зоні Відпочинку: поставити на поле, використати Item, скинути
+const itemIcons={soul:'heartShare',redirect:'redirect',feather:'cards',seek:'eye',secret:'eye',mirror:'swap'};
+function handCircles(id,place){
+ const c=info(id),list=[],drop={type:'discard',id};
+ if(c.type==='item'){
+  const wait=c.itemEffect==='redirect';
+  list.push({icon:ringIcon(heroItems[c.itemEffect]?.[0]||itemIcons[c.itemEffect]||'sparkles'),label:'Використати Item',text:c.description,why:wait?'Чекає на атаку противника':itemUsable(id)?'':'Зараз ця дія недоступна.',run:()=>startItem(id)});
+ }else{
+  const own=zones.filter(z=>z.startsWith(c.type)),free=own.filter(z=>!state.field[z]),fits=zone=>canDo({type:'play',id,zone});
+  const main=c.type==='hero'?(c.hp>=110?free.filter(z=>z==='hero0'):free.filter(z=>z!=='hero0')):free; // причину кажемо про місце, яке картці підходить
+  list.push({icon:ringIcon('place'),label:'Обрати місце на полі',why:own.some(fits)?'':whyNot({type:'play',id,zone:main[0]||own.at(-1)}),run:()=>select(id)});
+ }
+ if(place==='hand')list.push({icon:ringIcon('trash'),label:'Скинути в смітник',why:whyNot(drop),run:()=>doAction(drop)});
+ return list;
+}
+// Усі кружечки картки: спершу «i» з описом. У чужий хід діяти не можна, тож лишається тільки він
 function cardCircles(id,place){
- const hero=place.startsWith('hero'),acts=phaseState.myTurn&&!phaseState.outcome;
- return [{icon:ringIcon('info'),card:info(id),lines:hero?[aboutHero(id),bonusText(info(id))].filter(Boolean):aboutWeapon(id)},...(acts?hero?heroCircles(id,place):weaponCircles(id,place):[])];
+ const c=info(id),acts=phaseState.myTurn&&!phaseState.outcome,circlesOf=!zones.includes(place)?handCircles:c.type==='hero'?heroCircles:weaponCircles;
+ const lines=(c.type==='hero'?[aboutHero(id),bonusText(c)]:c.type==='weapon'?['БЗ: '+c.bonus,usesLeft(id)]:[c.description]).filter(Boolean);
+ return [{icon:ringIcon('info'),card:c,lines,body:()=>[...effectRows(id),...lines.map(t=>make('p','',tr(t))),pairRow(id,place)]},...(acts?circlesOf(id,place):[])];
 }
 // Після перемалювання столу відкриті кружечки оновлюються, а якщо картки на місці вже немає — ховаються
 function refreshRing(){
  const at=actionRing.at();if(!at)return;
- if(state.field[at.place]!==at.id||$('gameView').hidden)actionRing.close();else actionRing.open($(at.place),at.id,cardCircles(at.id,at.place),true);
+ const inHand=!zones.includes(at.place),el=inHand?ownCard(at.id,at.place):$(at.place),there=inHand?state[at.place].includes(at.id)&&phaseState.myTurn&&!selected:state.field[at.place]===at.id;
+ if(!there||!el||$('gameView').hidden)actionRing.close();else actionRing.open(el,at.id,cardCircles(at.id,at.place),true,at.place);
 }
-// Меню картки: на полі — кружечки, у руці та ЗВ — плашка з кнопками. Item має своє меню (items.js)
+// Картка в руці чи ЗВ. Шукаємо лише серед своїх: у противника буває картка з таким самим id
+const ownCard=(id,place)=>document.querySelector((place==='rest'?'#rest':'#hand')+' [data-card-id="'+id+'"]');
+// Меню картки — кружечки. На телефоні в руці та ЗВ — плашка з великою карткою (phone.js), Item там має своє меню (items.js)
 // Скільки ХіТ завдасть удар: із підготовленими бонусами Героя та захистом БГ на цілі. Монети, комбінації та Камінь тут не враховано
 function shownHit(heroId,weaponId,targetId,extra=0){
  const e=state.effects?.[heroId]||{},t=enemyNow()?.effects?.[targetId]||{},five=n=>Math.ceil(n/5)*5;
@@ -72,10 +113,13 @@ function shownHit(heroId,weaponId,targetId,extra=0){
  if(t.rod)hit=Math.max(0,hit-20);return t.shield?five(hit/2):hit;
 }
 function openActions(id,place){
- const anchor=zones.includes(place)?$(place):document.querySelector('[data-card-id="'+id+'"]')||$('trash');
+ const anchor=zones.includes(place)?$(place):ownCard(id,place)||$('trash');
  if(zones.includes(place)){
   if(actionRing.isOpen(place,id))return; // курсор повернувся з кружечка на картку: нічого не починаємо спочатку
   clearTargeting();actionRing.open(anchor,id,cardCircles(id,place));return;
+ }
+ if(!phoneScreen.matches){
+  const again=actionRing.isOpen(place,id);clearTargeting();if(!again)actionRing.open(anchor,id,cardCircles(id,place),false,place);return; // друге натискання ховає кружечки
  }
  const actions=[];
  if(place==='hand'||place==='rest'){
@@ -85,7 +129,7 @@ function openActions(id,place){
  smallMenu(anchor,info(id).name,aboutHero(id),actions,'auto',info(id));
 }
 let hoverTimer=0;
-function closeHover(){clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!targetChoice&&!fireTargetSelection&&!weaponPopup.matches(':hover')&&!actionRing.box.matches(':hover')&&!document.querySelector('.player .formation .slot:hover .card'))clearTargeting();},220);}
+function closeHover(){clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(actionRing.at()&&!zones.includes(actionRing.at().place))return;/* кружечки руки відкрито натисканням: курсор їх не ховає */if(!targetChoice&&!fireTargetSelection&&!weaponPopup.matches(':hover')&&!actionRing.box.matches(':hover')&&!document.querySelector('.player .formation .slot:hover .card'))clearTargeting();},220);}
 // Esc сховав кружечки: доки курсор не зійде з цієї картки, знову вони не вилітають
 let quietSlot='';
 window.addEventListener('keydown',e=>{if(e.key==='Escape')quietSlot=actionRing.at()?.place||'';},true);

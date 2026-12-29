@@ -1,7 +1,8 @@
-// Кружечки дій картки на полі (Герой або Зброя): вилітають по черзі з її центру й стають над нею, а коли меню закривається — по черзі ховаються назад.
+// Кружечки дій картки: на полі — під курсором, у руці й Зоні Відпочинку — за натисканням. Вилітають по черзі з її центру й стають над нею, а коли меню закривається — по черзі ховаються назад.
 // Наведеш на кружечок — підказка каже, що він зробить або чому зараз не можна; кружечок «i» показує опис картки. Самі кружечки — card-ui.js (cardCircles),
 // вигляд і виліт — unify.css. Підключено перед targeting.js: clearTargeting закриває й кружечки.
 const ringIcons={ // Tabler: назви ті самі, крім info (info-small), heal (heart-plus), upgrade (heart-up), dice (dice-5)
+ place:'<path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2zM12 16v-8M9 11l3 -3l3 3"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>',
  info:'<path d="M12 9h.01M11 12h1v4h1"/>',
  swords:'<path d="M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11l5 0M5 13l6 6M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365M10 5.5l-2 -2.5h-5v5l3 2.5"/>',
  bed:'<path d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M22 17v-3h-20M2 8v9M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5"/>',
@@ -35,7 +36,7 @@ const ringIcon=name=>lineIcon('class="ring-icon"',ringIcons[name],2.2);
 const ringTip=(function(){
  const tip=make('div'),line=t=>make('p','',tr(t));tip.id='ringTip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.append(tip);
  return {hide(){tip.hidden=true;},show(a,x,top){
-  tip.hidden=false;tip.replaceChildren(...(a.card?[popupHead(tr(a.card.name),a.card),...a.lines.map(line)]:[make('b','',tr(a.label)),...(a.text?[line(a.text)]:[]),...(a.why?[make('span','',tr(a.why))]:[])]));
+  tip.hidden=false;tip.replaceChildren(...(a.card?[popupHead(tr(a.card.name),a.card),...a.body()]:[make('b','',tr(a.label)),...(a.text?[line(a.text)]:[]),...(a.why?[make('span','',tr(a.why))]:[])]));
   tip.style.left=Math.max(8,Math.min(x-tip.offsetWidth/2,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,top-tip.offsetHeight-12)+'px';
  }};
 })();
@@ -49,16 +50,22 @@ const actionRing=(function(){
  const box=make('div');box.id='actionRing';document.body.append(box);
  let layer=null,anchor=null,at=null,shown=null; // layer — кружечки відкритого меню; ті, що ховаються, доживають у своєму шарі
  const buttons=()=>[...layer.querySelectorAll('button')];
+ // Картка в руці під курсором піднята: рахуємо від місця, де вона зупиниться, а не де застав її рух
+ function spotOf(card){
+  if(!card.closest('#hand'))return card.getBoundingClientRect();
+  const r=LBHand.rect(card),k=r.width/(card.offsetWidth||r.width),w=r.width*.04,h=r.height*.04,top=r.top-37*k-h;
+  return {left:r.left-w,top,width:r.width+2*w,height:r.height+2*h};
+ }
  function place(){
   if(!layer)return;if(!anchor?.isConnected)return close();
-  const r=anchor.getBoundingClientRect(),list=buttons(),{d,span,rise,first,base,at:spot}=ringArc(r,list.length),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const r=spotOf(anchor),list=buttons(),{d,span,rise,first,base,at:spot}=ringArc(r,list.length),cx=r.left+r.width/2,cy=r.top+r.height/2;
   list.forEach((b,i)=>{const {x,y}=spot(i);b.style.cssText='left:'+(x-d/2)+'px;top:'+(y-d/2)+'px;width:'+d+'px;height:'+d+'px;--i:'+i+';--dx:'+(cx-x)+'px;--dy:'+(cy-y)+'px';});
   // Невидимий місток між карткою й кружечками: дорогою до них меню не закривається
   layer.firstChild.style.cssText='left:'+(first-d/2)+'px;top:'+(base-rise)+'px;width:'+(span+d)+'px;height:'+Math.max(0,r.top+4-base+rise)+'px';
   if(shown)show(shown);
  }
  function show(b){shown=b;ringTip.show(b.ring,parseFloat(b.style.left)+parseFloat(b.style.width)/2,parseFloat(b.style.top));}
- function hide(){shown=null;ringTip.hide();}
+ function hide(){if(!shown)return;shown=null;ringTip.hide();} // підказка спільна з вибором на столі (picker.js): чужу не чіпаємо
  // Згортання: кружечки повертаються в центр картки, останній — першим. Рух починається з того місця, де кружечок зараз, навіть якщо він ще летів
  function fold(old){
   const list=[...old.querySelectorAll('button')],n=list.length;old.classList.add('ring-closing');old.setAttribute('aria-hidden','true');
@@ -70,11 +77,11 @@ const actionRing=(function(){
   });
   setTimeout(()=>old.remove(),260+(n-1)*45);
  }
- function close(){at=anchor=null;hide();if(layer){const old=layer;layer=null;fold(old);}}
+ function close(){anchor?.classList.remove('ring-source');at=anchor=null;hide();if(layer){const old=layer;layer=null;fold(old);}}
  // still — стіл перемалювали, а меню лишилося відкритим: кружечки оновлюються на місці, без нового вильоту
- function open(slot,id,actions,still=false){
+ function open(slot,id,actions,still=false,where=slot.id){
   const was=still&&layer&&shown?buttons().indexOf(shown):-1;if(still&&layer){layer.remove();layer=null;}
-  close();anchor=slot;at={place:slot.id,id};let touch=false;
+  close();anchor=slot;anchor.classList.add('ring-source');at={place:where,id};let touch=false;
   layer=make('div','ring-layer'+(still?' ring-still':''));layer.setAttribute('role','toolbar');layer.setAttribute('aria-label','Дії картки');box.append(layer);
   layer.append(make('i','ring-bridge'),...actions.map(a=>{
    const b=make('button',a.art?'ring-target':a.card?'ring-info':'');b.type='button';b.ring=a;b.innerHTML=(a.art?'<img src="'+a.art+'" alt="" draggable="false">':a.icon)+(a.badge?'<span class="ring-badge">'+a.badge+'</span>':'');

@@ -2,10 +2,10 @@
 (function(){
  const hand=document.getElementById('hand');let raf=0;
  function fan(){
-  raf=0;const cards=[...hand.querySelectorAll('.card')],n=cards.length;if(!n)return;
+  raf=0;const cards=[...hand.querySelectorAll('.card:not(.drag-away)')],n=cards.length;/* без картки, яку саме тягнуть (drag.js) */if(!n)return;
   const w=cards[0].offsetWidth||128,avail=Math.max(200,(hand.parentElement.clientWidth||hand.getBoundingClientRect().width)-(phoneScreen.matches?4:120));
   const step=n>1?Math.min(w*0.78*Math.min(1,7/(n-1)),(avail-w)/(n-1)):0; // понад 8 карток (їх дають ефекти): рука лишається завширшки як із 8, інакше накриє «Класи»
-  hand.style.setProperty('--ov',(w-step)+'px');cards.forEach((c,i)=>c.style.setProperty('--fan-z',String(i+1)));
+  hand.style.setProperty('--ov',(w-step)+'px');cards.forEach((c,i)=>{c.style.setProperty('--fan-z',String(i+1));c.classList.toggle('fan-first',i===0);});
  }
  // Місце картки в руці за розкладкою, без урахування анімацій і підйому під курсором (motion.js, anim.js, game-ui.js)
  function rect(c){

@@ -72,7 +72,7 @@ function cardElement(tag,id,effect,owner){
 }
 function cardNode(id,place){
  const c=info(id),el=cardElement('button',id,state.effects?.[id],state),inHand=place==='hand'||place==='rest';
- if(zones.includes(place))delete el.dataset.bonus; // БГ і БЗ описано в кружечку «i»: на полі він з’являється під курсором
+ if(zones.includes(place)||!phoneScreen.matches)delete el.dataset.bonus; // БГ і БЗ описано в кружечку «i»: на полі він з’являється під курсором, у руці й ЗВ — за натисканням
  // БГ противника «Блок» і «Магніт»: чому Зброю з руки зараз не поставити
  const lock=place==='hand'&&c.type==='weapon'&&(state.lockedWeapons?.includes(id)?'magnet':state.weaponBlock&&'block');
  if(lock)el.insertAdjacentHTML('beforeend','<span class="effect-tag effect-lock">'+LBRules.heroBonuses[lock].name+'</span>');

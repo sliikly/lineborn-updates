@@ -60,7 +60,7 @@ button.action-ready:not(.card):not(.empty):not(.pile),#endTurn.action-ready{back
 
 .card .card-art{border-radius:9px;}
 .card .card-heading strong{font-weight:900}
-.card.selected,.card.bond-glow,#hand .card.bond-glow{outline:4px solid var(--saffron);outline-offset:1px}
+.card.selected{outline:4px solid var(--saffron);outline-offset:1px}
 @media (hover:hover) and (pointer:fine){
 
 }
@@ -218,7 +218,7 @@ html:has(#mainMenu:not([hidden])),body:has(#mainMenu:not([hidden])){overflow:hid
 .card-id-stack .hero-class-line{display:flex;margin:0;padding:0}
 .card-id-stack .hero-class-line svg{width:16px;height:16px}
 .card>.hero-traits{display:none}
-.card-rarity,.card .card-rarity{color:#fff!important;text-shadow:0 1px 0 #0a0f2c}
+.card-rarity,.card .card-rarity{color:#fff!important;text-shadow:0 1px 3px #0a0f2ccc}
 .card .card-art{position:relative;z-index:0}
 
 /* never clip text */

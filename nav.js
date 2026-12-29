@@ -17,8 +17,8 @@
  }
  function ask(action){if(!gameOpen()||phaseState?.outcome){action();return;}confirmExit(!roomId?'match':roomJoined?'online':'waiting',action);} // партію завершено — питати нема про що
  $('exitStay').onclick=()=>{pending=null;dlg.close();};
- $('exitLeave').onclick=()=>{const a=pending;pending=null;dlg.close();if(a)a();};
- $('exitSurrender').onclick=()=>{pending=null;dlg.close();sendAction({type:'surrender'});};
+ $('exitLeave').onclick=()=>{const a=pending;pending=null;LBWindows.closeAll();if(a)a();};
+ $('exitSurrender').onclick=()=>{pending=null;LBWindows.closeAll();sendAction({type:'surrender'});};
  dlg.addEventListener('cancel',()=>{pending=null;});
  const menuAction=$('menuButton').onclick;
  $('menuButton').onclick=()=>ask(()=>menuAction());
@@ -37,7 +37,7 @@
   b.innerHTML=lineIcon('width="30" height="30"','<path d="M13 12v.01M3 21h18M5 21V5a2 2 0 0 1 2-2h7.5M17 13.5V21M14 7h7M18 4l3 3-3 3"/>');
   $('menuCorner').append(b);
  }
- /* Esc: з партії — у головне меню (з підтвердженням), з колекції — одразу в меню; закрити гру (з підтвердженням) можна лише з головного меню.
+ /* Esc: з партії — у головне меню (з підтвердженням), з редактора колоди — до всіх колод, з колекції — одразу в меню; закрити гру (з підтвердженням) можна лише з головного меню.
     Якщо щось відкрито (вікно, випадне меню, огляд картки, вибір цілі), Esc закриває лише це. Стан запам'ятовуємо
     на фазі capture, бо інші обробники Esc встигають усе закрити раніше. */
  const shown=id=>{const e=$(id);return !!e&&!e.hidden;};
@@ -46,7 +46,7 @@
  window.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.repeat||e.defaultPrevented||busy)return;
   if(gameOpen()){e.preventDefault();const online=shown('onlineBar')&&$('exitOnline');if(online)online.click();else ask(()=>menuAction());}
-  else if(shown('collectionView')){e.preventDefault();$('closeCollection').click();}
+  else if(shown('collectionView')){e.preventDefault();collectionBack();}
   else if(shown('mainMenu')&&window.LBShell?.quit){e.preventDefault();quit();}
  });
 })();

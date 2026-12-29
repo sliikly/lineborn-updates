@@ -40,14 +40,14 @@
  function set(v){on=!!v;try{localStorage.setItem(KEY,on?'1':'0');}catch{}apply();}
  document.addEventListener('keydown',e=>{if(e.key==='F3'){e.preventDefault();set(!on);}});
 
- /* прапорець у налаштуваннях (рядок додається в блок «Вигляд») */
+ /* прапорець у налаштуваннях (рядок додається в розділ «Вигляд») */
  const dlg=document.getElementById('settingsDialog');
  if(dlg){
   const add=()=>{
-   const extra=dlg.querySelector('.settings-extra');if(!extra||extra.querySelector('input[data-fps]'))return;
+   const look=dlg.querySelector('[data-page=look]');if(!look||look.querySelector('input[data-fps]'))return;
    const l=document.createElement('label');l.className='setting';const i=document.createElement('input');i.type='checkbox';i.dataset.fps='1';i.checked=on;
    i.onchange=()=>set(i.checked);l.append(i,' Лічильник FPS (F3)');
-   const reset=extra.querySelector('.settings-reset');extra.insertBefore(l,reset||null);
+   look.append(l);
   };
   add();setTimeout(add,0);
  }

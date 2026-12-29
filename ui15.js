@@ -1,16 +1,6 @@
-// v1.5: закриття вікон кліком поруч, розширені налаштування, переклад підказок, статичне тло.
+// v1.5: налаштування за розділами, переклад підказок, статичне тло.
 (function(){
  const $=id=>document.getElementById(id);
-
- /* ---------- клік поруч із вікном закриває його ---------- */
- document.addEventListener('click',e=>{
-  const d=e.target;if(!(d instanceof HTMLDialogElement)||!d.open||d.classList.contains('inspect'))return;
-  const r=d.getBoundingClientRect();
-  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;
-  if(d.id==='exitConfirm'){$('exitStay')?.click();return;}
-  const btn=[...d.querySelectorAll('button')].find(b=>/^(Закрити|Close)$/.test(b.textContent.trim()));
-  if(btn)btn.click();
- });
 
  /* ---------- підказки: заголовок і мова ---------- */
  document.addEventListener('lineborn-language-change',()=>showHint());
@@ -37,9 +27,8 @@
  }
  const dlg=$('settingsDialog');
  if(dlg){
-  const wrap=document.createElement('div');wrap.className='settings-extra';
+  const page=name=>dlg.querySelector('[data-page='+name+']');
   const syncs=[];
-  const h=t=>{const e=document.createElement('h3');e.textContent=t;return e;};
   const check=(key,label)=>{const l=document.createElement('label');l.className='setting';l.dataset.pref=key;const i=document.createElement('input');i.type='checkbox';
    i.onchange=()=>{prefs[key]=i.checked;savePrefs();apply();};syncs.push(()=>{i.checked=!!prefs[key];});l.append(i,' '+label);return l;};
   const select=(key,label,opts)=>{const l=document.createElement('label');l.className='setting setting-select';l.dataset.pref=key;const s=document.createElement('select');
@@ -49,8 +38,6 @@
   const range=(key,label)=>{const l=document.createElement('label');l.className='setting setting-range';const i=document.createElement('input');i.type='range';i.min=0;i.max=100;i.step=5;const sp=document.createElement('span'),out=document.createElement('output');sp.textContent=label;
    const show=()=>{i.value=prefs[key];i.style.setProperty('--v',prefs[key]+'%');out.textContent=prefs[key]+'%';};
    i.oninput=()=>{prefs[key]=Number(i.value);savePrefs();apply();show();};if(key==='volume')i.onchange=()=>window.LBSound?.play('turn');syncs.push(show);l.append(sp,i,out);return l;};
-  const reset=document.createElement('button');reset.type='button';reset.className='settings-reset';reset.textContent='Скинути налаштування';
-  reset.onclick=()=>{Object.assign(prefs,{hints:true,large:false,storm:false},DEF);savePrefs();apply();syncs.forEach(f=>f());settingsApply();};
   // повноекранний режим: лише в застосунку (є міст LBShell з preload.js); джерело істини — оболонка, F11 теж перемикає
   const fsRow=(()=>{if(!window.LBShell)return null;
    const l=document.createElement('label');l.className='setting';const i=document.createElement('input');i.type='checkbox';i.dataset.fs='1';
@@ -58,27 +45,19 @@
    window.LBShell.onFullscreenChange?.(v=>{i.checked=v;});
    syncs.push(()=>{window.LBShell.getFullscreen().then(v=>{i.checked=!!v;});});
    l.append(i,' Повноекранний режим (F11)');return l;})();
-  wrap.append(h('Звук'),
-   check('sound','Звуки в грі'),
-   range('volume','Гучність звуків'),
-   check('music','Музика'),
-   range('musicVolume','Гучність музики'),
-   h('Геймплей'),
-   check('combo','Сповіщення про комбо'),
-   check('banner','Банер зміни ходу'),
-   check('pos','Позначки місць (P1, P2…)'),
-   h('Вигляд'),
-   check('anim','Анімації в грі'),
-   ...(fsRow?[fsRow]:[]),
-   select('menuBg','Фон головного меню',[['sky','Небесні руїни'],['gate','Небесна брама']]),
+  // Розділи. «Правила та підказки» і кнопки партії заповнює settings-links.js, лічильник FPS — perf.js
+  page('general').append(...(fsRow?[fsRow]:[]),make('p','setting-note','Налаштування зберігаються на цьому пристрої.'));
+  page('sound').append(check('sound','Звуки в грі'),range('volume','Гучність звуків'),check('music','Музика'),range('musicVolume','Гучність музики'));
+  page('play').append(check('combo','Сповіщення про комбо'),check('banner','Банер зміни ходу'));
+  page('look').prepend(check('anim','Анімації в грі'));
+  page('look').append(check('pos','Позначки місць (P1, P2…)'),
    select('size','Розмір карток',[['s','Малі'],['m','Звичайні'],['l','Великі']]),
    select('field','Тема поля',[['meadow','Класична'],['grass','Луг'],['night','Ніч'],['sand','Пісок'],['ocean','Море'],['sky','Небесні руїни'],['gate','Небесна брама']]),
-   reset);
+   select('menuBg','Фон головного меню',[['sky','Небесні руїни'],['gate','Небесна брама']]));
+  LBWindows.split(dlg.querySelector('.split-nav'),[['general','Загальні'],['help','Правила та підказки'],['sound','Звук'],['play','Геймплей'],['look','Вигляд']].map(([name,title])=>({el:page(name),title})));
   syncs.forEach(f=>f());
-  const note=[...dlg.querySelectorAll(':scope > p')].pop();
-  dlg.insertBefore(wrap,note||null);
  }
- document.getElementById('headerSettings')?.addEventListener('click',()=>{if(dlg){dlg.showModal();if(window.LBShell)window.LBShell.getFullscreen().then(v=>{const c=dlg.querySelector('.settings-extra input[type=checkbox][data-fs]');if(c)c.checked=!!v;});}});
+ for(const id of ['headerSettings','settingsButton'])$(id).onclick=()=>{dlg.showModal();window.LBShell?.getFullscreen().then(v=>{const c=dlg.querySelector('input[data-fs]');if(c)c.checked=!!v;});};
  /* колекція не лишається відкритою, коли показано меню або гру (вихід через логотип / «Меню») */
  (function(){const cv=document.getElementById('collectionView');if(!cv)return;
   const close=()=>{if(!cv.hidden){cv.hidden=true;document.body.classList.remove('collection-open');}};

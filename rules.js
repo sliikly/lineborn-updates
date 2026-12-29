@@ -88,7 +88,7 @@ const types={
     ]
   },
   "creamsword": {
-    "name": "Кремеч",
+    "name": "Крімер",
     "type": "weapon",
     "hit": 25,
     "art": "creamsword.jpg",
@@ -756,7 +756,7 @@ function ownHero(p,id){return typeof id==='string'&&cardOf(id)?.type==='hero'&&[
 function itemHero(p,id){if(!ownHero(p,id))throw Error('Обери свого Героя на полі або у ЗВ.');return p.effects[id]??={hp:cardOf(id).hp};}
 function healHero(p,id,n){const e=itemHero(p,id);e.hp=healed(e.hp??cardOf(id).hp,e.maxHp??cardOf(id).hp,n);}
 function roll(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
-const dieResults=['візьми картку','Монстр із колоди','лікування 20 ХП','+10 ХіТ до наступної атаки','повне лікування','нічого, не пощастило'];
+const dieResults=['візьми картку','Монстр із колоди','лікування 20 ХП','+10 ХіТ до наступної атаки','лікування','нічого, не пощастило'];
 // Грані 2–5 вимагають вибору: він іде тим самим шляхом, що й вибір Item. Якщо обирати нічого, кидок згорає.
 function applyDie(m,seat,face){
  const p=m.players[seat],room=effectRoom(m,p)>0;let cards=[];

@@ -35,12 +35,12 @@ function startSoul(id){
   return {at:heroAnchor(h.id),icon:ringIcon('heartShare'),label:info(h.id).name,text:n>=5?'Віддасть до '+n+' ХП.':'',why:n<5?'Донору має залишитися щонайменше 5 ХП.':'',run:()=>receive(h.id)};})}:null);
 }
 const itemOpenActions=openActions;
-openActions=function(id,place){if(info(id).type!=='item')return itemOpenActions(id,place);smallMenu(document.querySelector('#hand [data-card-id="'+id+'"]')||$('trash'),info(id).name,info(id).description,place==='hand'?[{label:info(id).itemEffect==='redirect'?'Чекає на атаку противника':'Використати Item',disabled:!itemUsable(id),run:()=>startItem(id)},{label:'Скинути в смітник',disabled:!canDo({type:'discard',id}),run:()=>discard(id)}]:[],'auto',info(id));};
+openActions=function(id,place){if(info(id).type!=='item'||!phoneScreen.matches)return itemOpenActions(id,place);smallMenu(document.querySelector('#hand [data-card-id="'+id+'"]')||$('trash'),info(id).name,info(id).description,place==='hand'?[{label:info(id).itemEffect==='redirect'?'Чекає на атаку противника':'Використати Item',disabled:!itemUsable(id),run:()=>startItem(id)},{label:'Скинути в смітник',disabled:!canDo({type:'discard',id}),run:()=>discard(id)}]:[],'auto',info(id));};
 // Вибір, який гра просить після кубика, Підглядача чи Секрету: без нього партія не йде далі
 function renderItemChoice(choice){
  const key=JSON.stringify(choice);
  if(choice.mode==='die'&&choice.face!==2){
-  const [icon,text,effect]={3:['heal','+20 ХП одному Герою.',id=>healText(id,20)],4:['swords','+10 ХіТ до наступної атаки одного Героя.',()=>''],5:['heal','Повне лікування одного Героя.',id=>healText(id,999)]}[choice.face];
+  const [icon,text,effect]={3:['heal','+20 ХП одному Герою.',id=>healText(id,20)],4:['swords','+10 ХіТ до наступної атаки одного Героя.',()=>''],5:['heal','Лікування одного Героя.',id=>healText(id,999)]}[choice.face];
   pickHero({title:'Гральний Кубик · випало '+choice.face,text,icon:ringIcon(icon),effect,heroes:()=>itemHeroes().filter(h=>choice.cards.includes(h.id)),action:id=>({type:'itemChoice',order:[id]}),must:true,id:key});return;
  }
  if(itemDialogKey===key&&itemDialog.open)return;itemDialogKey=key;

@@ -1,7 +1,8 @@
 // Як бот обирає хід залежно від складності. Лише думає: дію виконує bot-levels.js.
 // • легка — новачок: забуває про Item і БЗ, б'є навмання, іноді лише раз за хід;
 // • звичайна — добре грає свій хід, але не думає про відповідь противника й часом помиляється;
-// • складна — перебирає весь хід наперед і враховує, чим противник відповість.
+// • складна — перебирає весь хід наперед і враховує, чим противник відповість;
+// • експерт — кілька найкращих ходів складної дограє в уяві: відповідь противника й свій наступний хід, багато разів із різними картками, і бере той, що справді веде до кращого.
 // Після змін перевір силу рівнів: node tools/bot-levels-sim.mjs hard normal 200
 // Бот не підглядає: перед роздумами рука й колода противника та порядок власної колоди перемішуються.
 const LBBrain=(function(){
@@ -211,11 +212,13 @@ const LBBrain=(function(){
  }
  const mean=(worlds,seat,o)=>worlds.reduce((n,w)=>n+evaluate(w,seat,o.blind),0)/worlds.length+(o.noise?(Math.random()-.5)*2*o.noise:0);
  function print(m,seat){const s=m.players[seat],e=m.players[1-seat];return JSON.stringify([s.field,s.effects,s.rest,[...s.hand].sort(),s.attackers.length,s.bonusThisTurn,s.usedBonuses.length,s.heroBonusThisTurn,m.specialUsed,s.mirror,s.stone,e.field,e.effects,e.kills,e.weaponBlock]);}
- const LEVELS={normal:{width:1,depth:5,samples:1,blind:true,noise:40,forget:.3},hard:{width:7,depth:9,samples:4}};
- function plan(m,seat,o){
+ const LEVELS={normal:{width:1,depth:5,samples:1,blind:true,noise:40,forget:.3},hard:{width:7,depth:9,samples:4},expert:{width:10,depth:10,samples:4,lines:8,time:320},quick:{width:2,depth:6,samples:1}};
+ // lines — сюди складаємо кожен хід, яким можна закінчити чергу: {value, first, worlds}
+ function plan(m,seat,o,lines){
   const {width,depth,samples}=o;
   const root=[imagine(m,seat)],limit=R.attackLimit(m,seat);
   let best={value:mean(root,seat,o),first:{type:'end'}},beam=[{worlds:root,first:null,value:best.value}];
+  lines?.push({value:best.value,first:best.first,worlds:root});
   for(let d=0;d<depth&&beam.length;d++){
    const next=[],seen=new Set();
    for(const node of beam)for(const a of moves(node.worlds[0],seat)){
@@ -227,11 +230,44 @@ const LBBrain=(function(){
     const key=worlds.length===1?print(worlds[0],seat):null;if(key){if(seen.has(key))continue;seen.add(key);}
     const node2={worlds,first:node.first||a,value:mean(worlds,seat,o)};
     if(node2.value>best.value+.5)best={value:node2.value,first:node2.first};
+    lines?.push(node2);
     if(worlds[0].winner==null&&worlds[0].players[seat].attackers.length<limit)next.push(node2);
    }
    beam=next.sort((x,y)=>y.value-x.value).slice(0,width);
   }
   return best.first;
+ }
+ // ---------- експерт: дограти найкращі ходи в уяві ----------
+ // Один розіграш: свій хід скінчено, далі відповідь противника й свій наступний хід. Карти в руці противника й порядок колод задає order, однаковий для всіх порівнюваних ходів
+ function playOut(from,seat,order){
+  const w=copy(from),me=w.players[seat],foe=w.players[1-seat],n=foe.hand.length,rank=id=>order.get(id)??0;
+  const pool=[...foe.hand,...foe.deck].sort((a,b)=>rank(a)-rank(b));foe.hand=pool.slice(0,n);foe.deck=pool.slice(n);me.deck.sort((a,b)=>rank(a)-rank(b));
+  try{
+   if(w.winner==null&&w.turn===seat&&!w.pendingAttack)R.act(w,seat,{type:'end'});
+   let turns=0,who=w.turn;
+   for(let i=0;i<40&&w.winner==null&&turns<2;i++){
+    const chance=w.players.findIndex(p=>p.lastChanceCard),choice=w.players.findIndex(p=>p.itemChoice);
+    const actor=chance>=0?chance:w.pendingAttack?1-w.pendingAttack.seat:choice>=0?choice:w.turn,a=think(w,actor,'quick');
+    R.act(w,actor,a||{type:'end'});if(w.turn!==who){who=w.turn;turns++;}
+   }
+  }catch{}
+  return w.winner!=null?(w.winner===seat?2500:-2500):evaluate(w,seat);
+ }
+ function deep(m,seat,o){
+  const stop=performance.now()+o.time,all=[],first=plan(m,seat,o,all),same=a=>JSON.stringify(a);
+  if(m.winner!=null)return first;
+  const seen=new Set(),picks=[];
+  for(const line of all.sort((a,b)=>b.value-a.value)){const key=print(line.worlds[0],seat);if(seen.has(key))continue;seen.add(key);picks.push({...line,sum:0,n:0});if(picks.length>=o.lines)break;}
+  // Однаковий перший крок — думати нема над чим; виграш уже цим ходом — теж
+  if(picks[0]?.worlds.every(w=>w.winner===seat)||new Set(picks.map(p=>same(p.first))).size<2)return first;
+  for(let round=0;performance.now()<stop;round++){
+   const order=new Map();for(const p of m.players)for(const id of [...p.hand,...p.deck])order.set(id,Math.random());
+   const alive=round>=6?picks.filter(p=>p.sum/p.n>Math.max(...picks.map(x=>x.sum/x.n))-90):picks; // явно гірші ходи далі не перевіряємо
+   if(alive.length<2)break;
+   for(const p of alive){p.sum+=playOut(p.worlds[round%p.worlds.length],seat,order);p.n++;}
+  }
+  const rate=p=>p.n?p.sum/p.n+p.value*.25:-Infinity;
+  return picks.reduce((a,b)=>rate(b)>rate(a)?b:a).first;
  }
  // Відповідь на атаку: чи варто перевести її «Переворотом» на іншого Героя
  function react(m,seat){
@@ -270,7 +306,7 @@ const LBBrain=(function(){
   if(p.itemChoice)return level==='easy'&&p.itemChoice.mode!=='die'?{type:'itemChoice',order:p.itemChoice.cards}:choose(m,seat);
   if(m.turn!==seat)return null;
   if(p.attackers.length>=R.attackLimit(m,seat))return {type:'end'};
-  return level==='easy'?easy(m,seat):plan(m,seat,LEVELS[level]);
+  return level==='easy'?easy(m,seat):level==='expert'?deep(m,seat,LEVELS.expert):plan(m,seat,LEVELS[level]);
  }
  return {think};
 })();

@@ -60,24 +60,23 @@ img{-webkit-user-drag:none}
 .board-enter .slot{animation:slotIn .45s var(--ease-out) both;animation-delay:calc(var(--n,0)*28ms)}
 @keyframes boardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes slotIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-dialog[open]{animation:dialogIn .22s var(--ease-out)}
-dialog[open]::backdrop{animation:backdropIn .22s var(--ease-out)}
-@keyframes dialogIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+/* поява вікна — перехід від @starting-style, а не @keyframes: анімація починалась би знову щоразу, як вмикають «Анімації в грі», і вікно стрибало б */
+dialog[open]{transition:opacity .22s var(--ease-out),translate .22s var(--ease-out),scale .22s var(--ease-out)}
+dialog[open]::backdrop{transition:opacity .22s var(--ease-out)}
+@starting-style{dialog[open]{opacity:0;translate:0 8px;scale:.97}dialog[open]::backdrop{opacity:0}}
+body.no-anim dialog::backdrop{transition:none!important}
 .menu-buttons button{animation:menuRise .5s var(--ease-out) both}
 .menu-buttons button:nth-child(2){animation-delay:.06s}.menu-buttons button:nth-child(3){animation-delay:.12s}
 .menu-buttons button:nth-child(4){animation-delay:.18s}.menu-buttons button:nth-child(5){animation-delay:.24s}
 .menu-buttons button:nth-child(6){animation-delay:.3s}.menu-buttons button:nth-child(7){animation-delay:.36s}.menu-buttons button:nth-child(n+8){animation-delay:.42s}
 @keyframes menuRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.slot.available,.slot.action-ready{animation:slotCall 1.6s ease-in-out infinite}
-@keyframes slotCall{0%,100%{border-color:var(--saffron)}50%{border-color:#f2b13455}}
 
 /* картка в польоті двобічна: лице (точна копія картки) і сорочка; перевертає їх .fly-flip */
 .fly-card{will-change:transform;perspective:800px}
 .fly-flip,.fly-face,.fly-back{position:absolute;inset:0}
 .fly-flip{transform-style:preserve-3d;will-change:transform}
 .fly-face,.fly-back{backface-visibility:hidden}
-.fly-back{transform:rotateY(180deg);background:var(--fb) center/100% 100% no-repeat;box-shadow:0 6px 14px #0a104073}
+.fly-back{box-sizing:border-box;border:2px solid #16233f;transform:rotateY(180deg);background:var(--fb) center/100% 100% no-repeat;box-shadow:0 6px 14px #0a104073}
 
 /* ---------- card inspector (right click) ---------- */
 dialog.inspect{padding:0;overflow:visible;animation:none}
@@ -98,7 +97,7 @@ dialog.inspect{padding:0;overflow:visible;animation:none}
   }
 
 @media (prefers-reduced-motion:reduce){
-  .combo-toast,.turn-banner span,.hint-focus,.slot.available,.slot.action-ready,.combo-pulse,.card.just-placed,.card-pile.deck-bump .pile-top{animation:none!important}
+  .combo-toast,.turn-banner span,.hint-focus,.combo-pulse,.card.just-placed,.card-pile.deck-bump .pile-top{animation:none!important}
   #phaseNumber{transition:none!important}
 }
 

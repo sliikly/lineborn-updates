@@ -1,13 +1,14 @@
 // Складність бота: повзунок у вікні «Хто ходить першим?» і хід бота обраного рівня. Як бот думає — bot-brain.js, вигляд — unify.css.
 (function(){
- const LEVELS=['easy','normal','hard'],KEY='lineborn-bot-level';
- // Іконки — Tabler (seedling, swords, skull), як і решта в грі. Частини згруповано, щоб кожна рухалась окремо
+ const LEVELS=['easy','normal','hard','expert'],KEY='lineborn-bot-level';
+ // Іконки — Tabler (seedling, swords, skull, crown), як і решта в грі. Частини згруповано, щоб кожна рухалась окремо
  const icons={
   easy:'<path class="leaf-a" d="M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3"/><path class="leaf-b" d="M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3"/><path d="M12 20l0 -10"/>',
   normal:'<g class="blade-b"><path d="M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365"/><path d="M10 5.5l-2 -2.5h-5v5l3 2.5"/></g><g class="blade-a"><path d="M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11l5 0"/><path d="M5 13l6 6"/></g>',
-  hard:'<path d="M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5"/><path d="M10 17v3"/><path d="M14 17v3"/><g class="eyes"><path d="M8 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M14 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></g>'
+  hard:'<path d="M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5"/><path d="M10 17v3"/><path d="M14 17v3"/><g class="eyes"><path d="M8 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M14 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></g>',
+  expert:'<g class="crown"><path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z"/></g>'
  };
- const names={easy:['Легка','часто помиляється'],normal:['Звичайна','грає впевнено'],hard:['Складна','прораховує весь хід']};
+ const names={easy:['Легка','часто помиляється'],normal:['Звичайна','грає впевнено'],hard:['Складна','прораховує весь хід'],expert:['Експерт','передбачає твою відповідь']};
  const svg=l=>lineIcon('class="level-icon icon-'+l+'"',icons[l]);
  const topDown=[...LEVELS].reverse();
 
@@ -59,8 +60,8 @@
  document.addEventListener('lineborn-language-change',speak);
  show();
 
- const begin=$('coinBegin').onclick;
- $('coinBegin').onclick=()=>{playing=level;begin();};
+ const begin=startCoinMatch;
+ startCoinMatch=()=>{playing=level;begin();};
 
  // Якщо «мозок» помилився, партія не зависає: бот робить найпростішу дозволену дію
  function plainMove(m){
@@ -70,12 +71,26 @@
   if(p.itemChoice)return {type:'itemChoice',order:p.itemChoice.mode==='die'?p.itemChoice.cards.slice(0,1):p.itemChoice.cards};
   return {type:'end'};
  }
+ // «Експерт» думає довше, тож в окремому потоці (bot-worker.js). Доки він думає, у botTimer лежить від'ємне число: закрили партію чи почали нову — його там уже немає, і відповідь не потрібна
+ let worker=null,asked=0;
+ function askWorker(m,done){
+  const mine=botTimer=-(++asked),answer=a=>{if(botTimer!==mine)return;botTimer=null;if(testMatch===m&&botMode)done(a);};
+  try{
+   worker??=new Worker('bot-worker.js');
+   worker.onmessage=e=>{if(e.data.id!==mine)return;if(e.data.error)console.error('Бот:',e.data.error);answer(e.data.error?()=>LBBrain.think(m,1,'hard'):()=>e.data.action);};
+   worker.onerror=e=>{console.error('Бот:',e.message);worker=null;answer(()=>LBBrain.think(m,1,'expert'));}; // потік не запустився: думаємо тут
+   worker.postMessage({id:mine,match:JSON.parse(JSON.stringify(m)),seat:1,level:'expert'});
+  }catch(e){console.error('Бот:',e);answer(()=>LBBrain.think(m,1,'expert'));}
+ }
  botMove=function(){
   botTimer=null;const m=testMatch;if(!botMode||m.winner!==null)return;
+  if(playing==='expert')askWorker(m,run=>move(m,run));else move(m,()=>LBBrain.think(m,1,playing));
+ };
+ function move(m,choose){
   const own=m.turn===1&&!m.pendingAttack;
-  try{const a=LBBrain.think(m,1,playing);if(!a)return;LBRules.act(m,1,a);}
+  try{const a=choose();if(!a)return;LBRules.act(m,1,a);}
   catch(e){console.error('Бот:',e);LBRules.act(m,1,plainMove(m));}
   if(own)selected=null;syncTest();render();
   if(own)say(m.turn===0?'Бот завершив хід. Твоя черга.':'Бот виконує дію.');
- };
+ }
 })();

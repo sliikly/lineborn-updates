@@ -201,7 +201,6 @@ body:has(#mainMenu:not([hidden])) #headerSettings{display:none!important}
 #mainMenu .menu-logo{width:auto!important;height:min(34dvh,140px)!important;max-width:60vw!important}
 #mainMenu .menu-buttons{display:grid!important;grid-template-columns:repeat(2,max-content)!important;justify-content:center!important;gap:2px 44px!important;width:max-content!important;margin:0!important}
 #mainMenu .menu-buttons button{width:auto!important;min-height:46px!important;margin:0!important;padding:6px 10px!important;font-size:22px!important;line-height:1.2!important}
-#mainMenu .menu-buttons:has(#startGame[hidden])>button:last-child{grid-column:1/-1!important;justify-self:center!important}
 #mainMenu .release-notes{position:absolute!important;inset:auto auto max(calc(var(--sb) - 6px),6px) var(--sx)!important;order:0!important;box-sizing:border-box!important;width:min(420px,60vw)!important;margin:0!important;padding:10px 14px!important;z-index:4!important}
 #mainMenu .release-notes.collapsed{width:max-content!important;padding:6px 0!important;z-index:2!important}
 #mainMenu .release-notes.collapsed .release-toggle{font-size:16px!important}
@@ -220,9 +219,36 @@ body.collection-open #collectionView{position:fixed!important;inset:0!important;
 #collectionView .collection-catalog::before{content:none!important}
 #collectionView .collection-tools{position:sticky!important;top:0!important;z-index:30!important;display:flex!important;flex-wrap:nowrap!important;gap:10px!important;margin:0!important;padding:7px 0!important;background:#141b40f0!important}
 #collectionView .collection-tools::before,#collectionView .collection-tools::after{content:none!important}
-#collectionView .collection-tools h1{display:none!important}
+#collectionView .collection-tabs{gap:14px!important}
+#collectionView .collection-tabs button{min-height:36px!important;font-size:17px!important}
+#collectionView[data-page=edit] .collection-tabs{display:none!important} /* у редакторі місця мало, а назад веде «‹» у панелі */
+#collectionView:not([data-page=edit]) .collection-layout{grid-template-columns:minmax(0,1fr)!important}
+#collectionView:not([data-page=edit]) .collection-catalog{padding-right:0!important}
+/* полиця колод: по три-чотири в ряд, кнопки під палець */
+#deckShelf{grid-template-columns:repeat(auto-fill,minmax(186px,1fr))!important;gap:12px!important;margin:6px 0 0!important}
+.deck-tile{min-height:214px!important;padding:10px 12px 6px!important}
+.deck-open{height:104px!important;margin-bottom:6px!important}
+.deck-fan{zoom:.66!important;height:157px!important}
+.deck-tile h3{font-size:16px!important}
+/* режими: панелі розтягуються на всю ширину екрана */
+#modeDialog{--mh:calc(100dvh - 96px)!important;--mw:calc(100vw - 24px - 2 * max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))!important}
+#modeDialog[open]{gap:2px!important}
+#modeDialog .dialog-head{background:none!important}
+#modeDialog .mode-art{top:9%!important;height:47%!important}
+#modeDialog .mode-text{top:62%!important;gap:1px!important}
+#modeDialog .mode-text>span{font-size:12px!important;line-height:1.3!important}
+#tutorDone p,#tutorDone li{margin-bottom:4px!important;font-size:13px!important;line-height:1.35!important}
+#tutorDone ul{margin-bottom:6px!important}
+.deck-tile-state{font-size:12px!important}
+.deck-tile-actions{padding:2px 0 0!important}
+.deck-tile-actions button{min-height:38px!important;font-size:14px!important}
+.deck-tile-actions :is(.win-main,.deck-tile-mark){font-size:15px!important}
+.deck-tile-mark svg{display:none!important}
+.deck-tile-corner{top:2px!important;right:2px!important;left:2px!important;justify-content:space-between!important}
+.deck-tile-icon{width:40px!important;height:40px!important}
 #collectionView .collection-tools :is(input,select){height:36px!important}
 #collectionView #collectionFilter{width:158px!important;white-space:nowrap!important}
+@media (max-width:700px){#collectionView #collectionFilter{width:136px!important;padding:0 10px!important}#collectionView #collectionSearch{min-width:90px!important}}
 #collectionView #closeCollection{height:36px!important;padding:0 2px!important;font-size:16px!important;white-space:nowrap!important}
 #collectionView .collection-set-heading{margin:4px 0!important;font-size:15px!important}
 #collectionView .collection-set-heading h2{font-size:15px!important}
@@ -237,11 +263,23 @@ body.collection-open #collectionView{position:fixed!important;inset:0!important;
 #collectionView #deckPanel .deck-controls span{min-width:30px!important;width:auto!important;padding:0!important;font-size:12px!important}
 #deckPanel #dbMode{display:none!important}
 #deckPanel .db-row{gap:7px!important}
-#deckPanel .db-name{font-size:12px!important}
+#deckPanel :is(.db-name,.db-name-t){font-size:12px!important}
 .deck-controls button{width:40px!important;height:38px!important;min-width:0!important;min-height:0!important}
 body.collection-open #collectionView #deckPanel{position:relative!important;inset:auto!important;box-sizing:border-box!important;width:auto!important;height:calc(100dvh - max(var(--sb) - 6px,8px) - 8px)!important;max-height:none!important;margin:8px 0 0!important}
 #deckPanel .db-head{padding:8px 12px 6px!important}
-#deckPanel .db-top h2{font-size:15px!important}
+/* назад, назва колоди й правила — одним рядком: списку карток потрібна висота */
+#deckPanel .db-head{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:6px!important}
+#deckPanel .db-head>*{grid-column:1/-1!important;order:4!important}
+#deckPanel .db-top{display:contents!important}
+#deckPanel #deckBack{order:1!important;width:30px!important;height:34px!important;padding:0!important;font-size:0!important;text-align:left!important}
+#deckPanel #deckBack::before{content:"‹"!important;font-size:28px!important;line-height:1!important}
+#deckPanel #deckName{grid-column:2!important;order:2!important;width:100%!important;height:34px!important;margin:0!important;padding:0 22px 0 4px!important;background-position:right 2px center!important;background-size:15px!important;font-size:16px!important}
+#deckPanel #deckRulesBtn{order:3!important;display:grid!important;place-items:center!important;width:34px!important;height:34px!important;padding:0!important;font-size:0!important}
+#deckPanel #deckRulesBtn::before{content:"?"!important;box-sizing:border-box!important;width:22px!important;height:22px!important;border:1.5px solid currentColor!important;border-radius:50%!important;font-size:14px!important;line-height:19px!important;text-align:center!important}
+#deckPanel .db-status.is-calm{display:none!important}
+#deckPanel .db-status :is(p,button){font-size:12px!important}
+#deckNewDialog h3{margin:10px 0 2px!important}
+#deckNewDialog .deck-start{padding:6px 0!important}
 #deckPanel .db-link{min-height:28px!important;padding:2px 0!important;font-size:12px!important}
 #deckPanel .db-stats{margin:2px 0 0!important;gap:8px!important}
 #deckPanel .db-stat>span{font-size:10px!important}
@@ -257,7 +295,7 @@ body.collection-open #collectionView #deckPanel{position:relative!important;inse
 #deckPanel .db-foot{padding:2px 12px 3px!important}
 #deckPanel #saveDeck{min-height:36px!important;padding:2px 0!important;margin:0!important;width:100%!important;font-size:15px!important;white-space:nowrap!important}
 #deckPanel .db-foot-row{margin:0!important;gap:6px!important}
-#deckPanel .db-foot-row>button{min-height:32px!important;padding:2px 0!important;font-size:11px!important;white-space:nowrap!important}
+#deckPanel .db-foot-row>button{min-height:32px!important;padding:2px 0!important;font-size:13px!important;white-space:nowrap!important}
 #deckFab{display:none!important}
 /* картка в Колекції: сама картка ліворуч, опис праворуч */
 :is(#collectionCardDialog,#cardInspect) .collection-detail{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;gap:18px!important;align-items:start!important}

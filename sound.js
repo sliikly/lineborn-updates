@@ -37,7 +37,7 @@
   if(el.matches('.card,.pile,.empty'))play('card-tap',{at:el});else play('click');
  },true);
  document.addEventListener('pointerover',e=>{
-  if(e.pointerType!=='mouse')return;const b=e.target.closest?.('.menu-buttons button');if(b&&!b.disabled&&!b.contains(e.relatedTarget))play('hover');
+  if(e.pointerType!=='mouse')return;const b=e.target.closest?.('.menu-buttons button,.mode-card');if(b&&!b.disabled&&!b.contains(e.relatedTarget))play('hover');
  });
 
  /* ---------- події партії ---------- */

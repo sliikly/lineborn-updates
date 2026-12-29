@@ -24,7 +24,7 @@
  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(draw);};
  function draw(){
   raf=0;layer.replaceChildren();
-  const cards=[...hand.querySelectorAll('.card')].filter(c=>!c.classList.contains('ip-live')&&c.offsetParent);
+  const cards=[...hand.querySelectorAll('.card')].filter(c=>!c.classList.contains('ip-live')&&!c.classList.contains('drag-away')&&c.offsetParent);
   if(!cards.length)return;
   const sr=sec.getBoundingClientRect(),k=sr.width/(sec.offsetWidth||1)||1;
   const groups=[];
@@ -43,6 +43,7 @@
    const s=document.createElement('span');s.textContent=g.t;el.append(s);layer.append(el);
   });
  }
+ LBHand.brackets=req; // рука зімкнулася під час перетягування (drag.js)
  new MutationObserver(req).observe(hand,{childList:true,subtree:true,characterData:true});
  new MutationObserver(()=>requestAnimationFrame(req)).observe(hand,{attributes:true,attributeFilter:['style']}); // розмір карток змінили в налаштуваннях
  window.addEventListener('resize',req);

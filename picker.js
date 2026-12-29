@@ -14,7 +14,7 @@ const tablePicker=(function(){
   });
   // Плашка — між своїм полем і рукою: не закриває ні карток, ні кружечків та підказок над ними
   const f=document.querySelector('.side.player .formation').getBoundingClientRect(),o={left:f.left,right:f.right,bottom:$('hero1').getBoundingClientRect().bottom},first=document.querySelector('#hand .card'),hand=first?LBHand.rect(first):{top:innerHeight-60};
-  plate.style.left=Math.max(8,Math.min((o.left+o.right-plate.offsetWidth)/2,innerWidth-plate.offsetWidth-8))+'px';plate.style.top=Math.max(8,Math.min(phoneScreen.matches?hand.top+8:(o.bottom+hand.top-plate.offsetHeight)/2,innerHeight-plate.offsetHeight-8))+'px'; // на телефоні проміжку немає: плашка лягає на руку
+  plate.style.left=Math.max(8,Math.min((o.left+o.right-plate.offsetWidth)/2,innerWidth-plate.offsetWidth-8))+'px';plate.style.top=Math.max(8,Math.min(phoneScreen.matches?hand.top+8:Math.max(o.bottom+4,(o.bottom+hand.top-plate.offsetHeight)/2),innerHeight-plate.offsetHeight-8))+'px'; // на телефоні проміжку немає: плашка лягає на руку
   if(shown)tell(shown);
  }
  function tell(b){shown=b;const r=b.getBoundingClientRect();ringTip.show(b.pick,r.left+r.width/2,r.top);}

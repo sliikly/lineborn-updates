@@ -257,7 +257,6 @@ button.action-ready{box-shadow:0 0 10px #4ee9c54d;border-color:#83e4cd}
 #coinChoices button{display:flex;align-items:center;gap:10px;padding:10px;font-size:16px}
 .coin-thumb{position:relative;inset:auto;width:45px;height:45px;flex:none;border-width:1px;box-shadow:none}
 #coinResult{min-height:42px}
-#coinBegin{background:#285b82;border-color:#97d4ff;margin-right:10px;padding:10px 16px}
 #coinCancel{padding:10px 16px}
 @media(max-height:600px){#coinDialog{padding:12px}.coin-stage{height:165px;margin-top:0}#coinDialog p{margin:8px 0}}
 #scorePanel{position:absolute;z-index:2;right:calc(var(--card-w) + 28px);top:28px;width:176px;box-sizing:border-box;padding:10px 11px;font-size:12px;line-height:1.35;}
@@ -280,7 +279,6 @@ button.action-ready{box-shadow:0 0 10px #4ee9c54d;border-color:#83e4cd}
 .drag-ghost .card{position:absolute;margin:0!important;min-width:0;min-height:0;}
 
 .drag-ghost .drag-label{position:absolute;left:0;top:calc(100% + 7px);white-space:nowrap;border:1px solid #afd9eb;border-radius:5px;background:#142e40;padding:5px 8px;font-size:12px;color:#e8f6ff;box-shadow:0 3px 10px #0009}
-.drag-ghost .card-art{min-height:18px;height:38px;flex:1}
 .player .formation .card.type-hero:not(:disabled),#hand .card:not(:disabled),#rest .card:not(:disabled){cursor:grab}
 .drag-source{cursor:grabbing!important}
 
@@ -350,9 +348,6 @@ main{max-width:none;width:100%;padding-inline:clamp(8px,1vw,20px)}
 .hit-sparks{width:100px;height:100px;background:conic-gradient(from 15deg,transparent 0 8%,#fff4ba 8% 10%,transparent 10% 29%,#ffd17b 29% 32%,transparent 32% 49%,#fff4ba 49% 52%,transparent 52% 70%,#ffd17b 70% 73%,transparent 73%);clip-path:polygon(50% 0,65% 34%,100% 25%,71% 51%,100% 78%,62% 66%,50% 100%,36% 65%,0 79%,27% 49%,0 22%,38% 34%)}
 .hit-number{text-align:center;}
 .hit-number.heal{border-color:#90f3c0;background:#193d37e8;}
-.drag-ghost .card{padding:4px;gap:2px}
-.drag-ghost .card-rarity{font-size:10px;line-height:11px}
-.drag-ghost .card .stat{font-size:14px}
 
 /* Compact type labels keep the illustration flexible in the fitted board. */
 .hero-traits{display:block;flex:none;font-size:9px;line-height:1.15;color:#c5dcf8;text-align:left;overflow-wrap:anywhere}

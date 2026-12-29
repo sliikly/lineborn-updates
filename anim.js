@@ -125,7 +125,7 @@
  }
  function initRenderHook(){
   const base=render;
-  render=function(){base.apply(this,arguments);try{afterRender();comboWatch();}catch(e){}};
+  render=function(){base.apply(this,arguments);try{afterRender();comboWatch();lateWatch();}catch(e){}};
   snap=takeSnap();
   // нова роздача на початку гри
   const gv=$('gameView');
@@ -166,6 +166,24 @@
    const cls=info(el.dataset.cardId).heroClass;
    if(cls===pair.a||cls===pair.b){el.style.setProperty('--ca',classColors[cls]);el.style.setProperty('--cb',cls===pair.a?cb:ca);el.classList.add('combo-pulse');setTimeout(()=>el.classList.remove('combo-pulse'),2400);}
   });
+ }
+
+ /* ---------- 3-й цикл: відкрилися БГ (і місце P1, щойно в грі з'являться Герої зі 110+ ХП) ---------- */
+ let lateMatch=null,lateTold=false;
+ function lateWatch(){
+  const match=roomId||testMatch,open=LBRules.lateGame(phaseState)&&phaseState.storm?.id!=='noBonus'&&!phaseState.outcome&&!phaseState.waitStart;
+  if(match!==lateMatch){lateMatch=match;lateTold=open;return;} // нова партія або повернення туди, де БГ уже відкрито
+  if(!open||lateTold)return;
+  lateTold=true;setTimeout(()=>{if(gameOpen()&&(roomId||testMatch)===match&&!phaseState.outcome)lateNotify();},prefs.banner===false?300:1700); // після банера ходу
+ }
+ function lateNotify(){
+  document.querySelectorAll('.late-notice').forEach(n=>n.remove());
+  const t=make('div','late-notice'),mark=make('div','late-mark'),box=make('div');t.setAttribute('role','status');mark.innerHTML=bonusGlyph('power');
+  box.append(make('strong','',tr('БГ Героїв доступні!')),make('span','',tr('Один за хід, кожен Герой — раз за гру.')));
+  if(Object.values(cards).some(c=>c.type==='hero'&&c.hp>=110))box.append(make('span','',tr('Герої зі 110+ ХП тепер стають на місце P1.')));
+  t.append(mark,box);document.body.append(t);window.LBSound?.play('combo');
+  document.querySelectorAll('.player .slot .card.type-hero:not(.bonus-spent)').forEach(el=>{el.classList.add('bonus-call');setTimeout(()=>el.classList.remove('bonus-call'),3400);});
+  setTimeout(()=>t.classList.add('leaving'),3400);setTimeout(()=>t.remove(),3750);
  }
 
  initPhase();initBanner();initBoardEnter();wrapHints();initRenderHook();

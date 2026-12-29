@@ -67,7 +67,7 @@ function refreshTargets(){
  if(!phaseState.myTurn||state.field[c.zone]!==c.id||state.field['hero'+c.zone.slice(-1)]!==c.hero||(roomId&&c.revision!==roomRevision)||$('gameView').hidden){clearTargeting();return;}
  const targets=targetsNow().filter(t=>canDo(actionForTarget(c,t)));
  if(!targets.length){clearTargeting();say('Зараз немає доступних цілей для цієї дії.');return;}
- document.querySelectorAll('.action-ready,.available').forEach(el=>el.classList.remove('action-ready','available'));
+ document.querySelectorAll('.action-ready,.available,.place-ready').forEach(el=>el.classList.remove('action-ready','available','place-ready'));
  $(c.zone).classList.add('source-active');
  showTargetPrompt((c.type==='bonus'?'БЗ · ':c.type==='heroBonus'?'БГ · ':'')+info(c.id).name);
  placeTargetPrompt();

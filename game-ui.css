@@ -56,18 +56,15 @@ html:not(#_g) body #gameView :is(.slot .empty,.slot .empty span,.slot .empty sma
 html:not(#_g) body #gameView .slot .empty small{color:var(--text-2)!important}
 html:not(#_g) body #gameView .piles .pile:not([data-back]) :is(.pile-top,.pile-top b,.pile-top span,.pile-top strong,b,span){color:#fff!important;text-shadow:var(--glass-shadow)!important}
 
-/* ---------- стани зон: куди можна покласти — бурштин, ціль атаки — корал ----------
+/* ---------- стани зон: ціль атаки — корал; куди можна покласти картку — unify.css ----------
    Раніше підсвітку перебивало правило для пар слотів (table.css), і доступні місця не виділялись.
    Межа статична (правила з !important глушать анімацію межі), пульсує лише зовнішнє кільце ::before. */
-html:not(#_g) body #gameView :is(.slot,.side .pair .slot:nth-child(n),.side .top .pair .slot:nth-child(n)):is(.available,.action-ready){
-  background:#ffb34724!important;border:0!important;outline:2px solid var(--orange)!important;outline-offset:-2px!important;box-shadow:none!important}
 html:not(#_g) body #gameView :is(.slot,.side .pair .slot:nth-child(n),.side .top .pair .slot:nth-child(n)).target-ready{
   background:#ff7a6b2e!important;border:0!important;outline:2px solid var(--coral)!important;outline-offset:-2px!important;box-shadow:none!important}
-html:not(#_g) body #gameView .slot:is(.available,.action-ready,.target-ready)::before{
+html:not(#_g) body #gameView .slot.target-ready::before{
   content:"";position:absolute;inset:-6px;z-index:2;border:2px solid var(--orange);border-radius:19px;pointer-events:none;
   animation:guiSlotCall .8s ease-in-out infinite alternate}
 html:not(#_g) body #gameView .slot.target-ready::before{border-color:var(--coral)}
-html:not(#_g) body #gameView .slot:is(.available,.action-ready):hover{background:#ffb34747!important}
 html:not(#_g) body #gameView .slot.target-ready:hover{background:#ff7a6b52!important}
 /* кільце «дихає», але не зникає: над зайнятим місцем це єдина позначка цілі */
 @keyframes guiSlotCall{from{opacity:1;transform:scale(.985)}to{opacity:.35;transform:scale(1.025)}}
@@ -114,7 +111,7 @@ html body dialog#coinDialog{width:min(720px,calc(100vw - 24px))!important;max-he
   background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible}
 html body:has(dialog#coinDialog[open]) dialog#coinDialog::backdrop{backdrop-filter:blur(3px)!important}
 html body dialog#coinDialog #coinTitle{font-size:44px!important;font-weight:900;line-height:1.1;margin:0 0 6px!important;color:#fff!important;
-  text-shadow:0 3px 0 #0a1040,0 0 18px #0a1040cc,0 0 2px #0a1040!important;letter-spacing:-.01em}
+  text-shadow:0 2px 14px #0a1040cc!important;letter-spacing:-.01em}
 html body dialog#coinDialog>p:first-of-type{font-size:16px!important;margin:0 auto!important;color:var(--text-2)!important}
 /* монета більша, з бурштиновим обідком і м'яким світлом */
 html body dialog#coinDialog .coin-stage{margin-top:6px}
@@ -130,7 +127,6 @@ html body dialog#coinDialog #coinChoices button:not(:disabled):hover{color:var(-
 html body dialog#coinDialog #coinResult{font-size:16px!important;min-height:28px;margin:20px 0 6px!important}
 /* кнопки й логотип меню не просвічують крізь затемнення */
 html body:has(dialog#coinDialog[open]) #mainMenu>*{opacity:0!important;transition:opacity .2s}
-html body dialog#coinDialog #coinBegin{font-size:24px!important;margin:0 18px 0 0!important}
 html body dialog#coinDialog #coinCancel{font-size:15px!important;color:var(--text-2)!important}
 @media (max-height:640px){html body dialog#coinDialog #coinTitle{font-size:32px!important}html body dialog#coinDialog #coinChoices .coin-thumb{width:60px;height:60px}}
 

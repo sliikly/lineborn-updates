@@ -84,11 +84,11 @@ html body #endTurn.action-ready{box-shadow:0 0 0 1px #ffffff40,0 0 0 5px #ffb347
 html body #endTurn:disabled{background:#ffffff14!important;color:var(--text-2)!important;border-color:#ffffff40!important;opacity:1}
 
 /* руйнівні дії — кораловий напис без тла: «Вийти з гри», «Скинути налаштування», «Очистити» колоду */
-html body button.danger:not(.x):not(.y):not(.z),html body button.settings-reset:not(.x):not(.y):not(.z),html body.collection-open #collectionView #clearDeck:not(.x){
+html body button.danger:not(.x):not(.y):not(.z),html body button.settings-reset:not(.x):not(.y):not(.z),html body.collection-open #collectionView #removeDeck:not(.x){
   background:none!important;background-image:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
   padding:6px 4px!important;color:var(--coral)!important;font-weight:900;text-shadow:var(--glass-shadow)!important;transform:none!important}
 @media (hover:hover) and (pointer:fine){html body button.danger:not(.x):not(.y):not(.z):not(:disabled):hover,html body button.settings-reset:not(.x):not(.y):not(.z):not(:disabled):hover,html body.collection-open #collectionView #clearDeck:not(.x):not(:disabled):hover{color:var(--coral-hi)!important;background:none!important}}
-html body button.danger:focus-visible,html body button.settings-reset:focus-visible,html body #clearDeck:focus-visible{outline:none!important;text-decoration:underline;text-underline-offset:4px}
+html body button.danger:focus-visible,html body button.settings-reset:focus-visible,html body #removeDeck:focus-visible{outline:none!important;color:#fff!important}
 
 /* ---------- поля вводу ---------- */
 html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),html body select,html body textarea{
@@ -191,18 +191,6 @@ html body #collectionView .collection-tools{top:72px!important}
 /* у головному меню кнопки ☰ та шестерні зайві: «Налаштування» є в самому меню */
 html body:has(#mainMenu:not([hidden])) header .gear-button{display:none!important}
 
-/* Налаштування: ряд кнопок-посилань (Правила, Підказки, Класи, Нова гра, Вийти) */
-html body #settingsDialog .settings-links{display:flex;flex-wrap:wrap;gap:6px 18px;}
-html body #settingsDialog .settings-links button:not(.danger):not(.x){padding:6px 2px!important;font-weight:900;text-shadow:var(--glass-shadow)!important;transform:none!important}
-
-html body #settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog .settings-links button:not(.danger){background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--amber)!important}
-html body #settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog .settings-links button:not(.danger):not(:disabled):hover{color:#fff!important}
-/* «Правила» в Налаштуваннях — з тлом, як кнопка «Закрити» */
-html body #settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog .settings-links button:first-child:not(.danger),
-html body #settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog .settings-links button:first-child:not(.danger):hover{
-  background:#ffffff14!important;background-color:#ffffff14!important;border:1px solid #ffffff59!important;border-radius:12px!important;color:#fff!important;padding:6px 14px!important;text-shadow:none!important}
-html body #settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog#settingsDialog .settings-links button:first-child:not(.danger):not(:disabled):hover{background:#ffffff2b!important;border-color:#fff!important}
-
 /* кроки в правилах: цифри — іконки Tabler (number-1-small … number-9-small) замість жовтих кружечків */
 html body .rules-doc .rule-steps>li::before{border:0!important;border-radius:0!important;box-shadow:none!important;
 
@@ -252,7 +240,7 @@ html body.collection-open.col-scrolled::after{opacity:1}
 html body #collectionView .collection-tile .card{margin-bottom:0!important}
 html body #collectionView .collection-tile>.card-rarity{position:static!important;display:block;top:auto;left:auto;right:auto;margin:8px 0 4px;text-align:center!important;padding:0!important;line-height:14px}
 
-/* панель колоди: верхній край рівно на лінії заголовка «Твоя колода» (шапка 70px + відступ 24px) */
+/* панель колоди: верхній край рівно на лінії шапки каталогу (шапка 70px + відступ 24px) */
 @media (min-width:621px){
   html body.collection-open #collectionView .deck-builder{top:94px!important;max-height:calc(100dvh - 106px)!important}
 }
@@ -295,13 +283,13 @@ html:not(#a):not(#b):not(#c):not(#d) body button:not(.card):not(.empty):not(.pil
  html:not(#a):not(#b):not(#c):not(#d) body button:not(.card):not(.empty):not(.pile):not(.slot):not(.nav-toggle):not(.gear-button):not(.builder-card-name):not(.db-fab):not(.danger):not(.settings-reset):not(#endTurn):not(#saveDeck):not(#createRoom):not(#resultMenu):not(#nextHint):not(.db-suggest-actions button:first-child):not(.deck-controls button):not(.db-toggle):not(.db-name):not(.db-link):not(.db-seg button):not(.language-switch button):not(.release-toggle):not(.db-sheet-close):not(:disabled):hover{
   background:none!important;color:#ffcf8f!important;transform:none!important}
 }
-html:not(#a):not(#b):not(#c):not(#d) body button:not(.card):not(.deck-controls button):not(.language-switch button):not(.db-seg button):focus-visible{outline:none!important;text-decoration:underline;text-underline-offset:4px}
+html:not(#a):not(#b):not(#c):not(#d) body button:not(.card):not(.deck-controls button):not(.language-switch button):not(.db-seg button):focus-visible{outline:none!important;color:#ffcf8f!important}
 html:not(#a):not(#b):not(#c):not(#d) body button:disabled:not(.card):not(.deck-controls button){opacity:.5}
 
-/* перемикачі: фільтр і вигляд — без пігулок, активний виділений бурштином і підкресленням */
+/* перемикачі: фільтр і вигляд — без пігулок, активний виділений бурштином */
 html:not(#a):not(#b):not(#c):not(#d) body #deckPanel .db-seg{background:none!important;border:0!important;padding:0!important;}
 html:not(#a):not(#b):not(#c):not(#d) body #deckPanel .db-seg button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;opacity:.7}
-html:not(#a):not(#b):not(#c):not(#d) body #deckPanel .db-seg button[aria-pressed="true"]{background:none!important;box-shadow:none!important;color:#ffcf8f!important;opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+html:not(#a):not(#b):not(#c):not(#d) body #deckPanel .db-seg button[aria-pressed="true"]{background:none!important;box-shadow:none!important;color:#ffcf8f!important;opacity:1}
 
 /* мова в налаштуваннях: UA / EN без кругів */
 html:not(#a):not(#b):not(#c):not(#d) body #settingsDialog .language-setting .language-switch button,html:not(#a):not(#b):not(#c):not(#d) body #settingsDialog .language-setting .language-switch button:hover{
@@ -337,9 +325,9 @@ html body #settingsDialog .setting-select select::picker-icon{
 
 html body #settingsDialog .setting-select select::picker(select){
   -webkit-backdrop-filter:blur(var(--glass-blur));
-  opacity:0;translate:0 -6px;transition:opacity .15s ease-out,translate .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
+  opacity:0;translate:0 6px;transition:opacity .15s ease-out,translate .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
 html body #settingsDialog .setting-select select:open::picker(select){opacity:1;translate:0 0}
-@starting-style{html body #settingsDialog .setting-select select:open::picker(select){opacity:0;translate:0 -6px}}
+@starting-style{html body #settingsDialog .setting-select select:open::picker(select){opacity:0;translate:0 6px}}
 html body #settingsDialog .setting-select option{
   display:flex;align-items:center;min-height:36px;padding:0 8px;border-radius:7px;background:transparent;color:#fff;font-weight:700;cursor:pointer;outline:none}
 html body #settingsDialog .setting-select option::checkmark{display:none}
@@ -349,4 +337,4 @@ html body #settingsDialog .setting-select option:checked{color:var(--amber)}
 
 /* вікно виходу: без лінії під «Залишитись»; фокус із клавіатури видно за бурштиновим кольором */
 html body dialog button#exitStay:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t#u#v#w#x#y#z):focus-visible{text-decoration:none!important;color:var(--amber)!important}
-html body dialog#exitConfirm:focus,html body dialog#exitConfirm:focus-visible{outline:none!important}
+html body dialog:is(#exitConfirm,#endConfirm):focus,html body dialog:is(#exitConfirm,#endConfirm):focus-visible{outline:none!important}

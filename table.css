@@ -61,7 +61,7 @@ html body .card:not(.inspected)::before{content:"";position:absolute;inset:0;bor
   transition:opacity var(--t-fast) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
  html body .card.fx-shine::before{opacity:1}
- html body #hand .card:not(.ip-live):not(:disabled):hover{transform:translateY(-37px) scale(1.08)!important;transform-origin:50% 50%!important;filter:none!important;box-shadow:0 2px 0 #12307a66,0 20px 28px #12307a73,inset 0 1px 0 #ffffff59!important;transition:transform var(--t-fast) var(--ease-out)!important}
+ html body #hand .card:not(.ip-live):not(:disabled):hover{transform:perspective(700px) translateY(-37px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.08)!important;transform-origin:50% 50%!important;filter:none!important;box-shadow:0 2px 0 #12307a66,0 20px 28px #12307a73,inset 0 1px 0 #ffffff59!important;transition:transform var(--t-fast) var(--ease-out)!important}
 }
 /* приземлення картки на стіл: «хлопок» із хвилею */
 html body .card.just-placed{animation:cardSlam var(--t-slow) var(--ease-out)!important}
@@ -84,7 +84,7 @@ html body button:not(.card):not(.empty):not(.pile):not(.slot):not(:disabled):act
 html body button:not(.card):not(.empty):not(.pile):not(.slot):disabled{opacity:.5;}
 /* головна дія — жовта */
 html body #endTurn,html body #endTurn.action-ready,html body #saveDeck{background:linear-gradient(var(--yellow-hi),var(--saffron) 55%,var(--yellow-lo))!important;color:#4a3300!important;border:2px solid #fff!important;border-radius:999px!important;
-  box-shadow:0 1px 0 #fff9 inset,0 6px 14px #f5a80080!important;text-shadow:0 1px 0 #fff7!important;font-size:15px!important;font-weight:900}
+  box-shadow:0 1px 0 #fff9 inset,0 6px 14px #f5a80080!important;text-shadow:none!important;font-size:15px!important;font-weight:900}
 
 /* ---------- текстові пункти (головне меню, шапка, мова) лишаються текстом ---------- */
 html body #mainMenu .menu-buttons button,html body #mainMenu .menu-buttons button:not(:disabled):hover,html body .language-switch button,html body .language-switch button:not(:disabled):hover{background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
@@ -221,10 +221,10 @@ html body #mainMenu .menu-buttons button{
 html body #mainMenu .menu-buttons button:focus-visible{outline:none}
 html body #mainMenu .menu-buttons button:active{transform:rotate(-2deg) scale(1.02)!important}
 html body #mainMenu .language-switch{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:4px}
-html body #mainMenu .language-switch button{font-size:17px;font-weight:900;-webkit-text-stroke:5px #0a1040;paint-order:stroke fill;text-shadow:none!important;padding:4px 10px!important;}
+html body #mainMenu .language-switch button{font-size:17px;font-weight:900;text-shadow:var(--glass-shadow)!important;padding:4px 10px!important;}
 
 @media (hover:hover) and (pointer:fine){html body #mainMenu .language-switch button:not(:disabled):hover{transform:rotate(-3deg) scale(1.1)!important}}
-html body #mainMenu>p:last-of-type{-webkit-text-stroke:4px #0a1040;paint-order:stroke fill;text-shadow:none}
+html body #mainMenu>p:last-of-type{text-shadow:var(--glass-shadow)}
 
 /* новини: щільна «чорнильна» панель замість світлої картки */
 html body #mainMenu .release-notes{background:#0e1648!important;border:2px solid #0a1040!important;backdrop-filter:none!important;
@@ -244,9 +244,7 @@ html body.collection-open #collectionView .collection-tools{background:transpare
 html body.collection-open #collectionView .collection-tools label{color:#fff!important;font-weight:800;text-shadow:0 1px 3px #0a1040e6!important}
 html body.collection-open #collectionView .collection-tools input,html body.collection-open #collectionView .collection-tools select{color:#fff!important}
 html body.collection-open #collectionView .collection-tools input:focus-visible,html body.collection-open #collectionView .collection-tools select:focus-visible{outline:none;box-shadow:0 0 0 2px #7ff3e8!important}
-html body.collection-open #collectionView #closeCollection{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;font-weight:900;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;padding:4px 10px;
-  background-image:linear-gradient(100deg,#56f0e3,#9d7dff 60%,#ff9d5c)!important;background-repeat:no-repeat!important;background-position:50% 92%!important;background-size:0 4px!important;transition:background-size .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}
-@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView #closeCollection:not(:disabled):hover,html body.collection-open #collectionView #closeCollection:focus-visible{color:#fff!important;transform:rotate(-2deg) scale(1.06);background-size:calc(100% - 20px) 4px!important}}
+html body.collection-open #collectionView #closeCollection{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;font-weight:900;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;padding:4px 10px;}
 /* картки без плиток-підкладок: стоять просто на арті */
 html body.collection-open #collectionView .collection-tile{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px}
 html body.collection-open #collectionView .collection-tile .card-rarity,html body.collection-open #collectionView .collection-tile>span{color:#fff!important;font-weight:800;text-shadow:0 1px 3px #0a1040e6!important;}
@@ -271,11 +269,10 @@ html body.collection-open #collectionView .deck-builder .deck-controls button:fo
 html body.collection-open #collectionView #saveDeck{background:#ffb347!important;background-image:none!important;color:#0a1040!important;border:3px solid #0a1040!important;border-radius:12px!important;box-shadow:0 0 0 1px #7f6cff80!important;font-weight:900;padding:11px 16px!important;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
 @media (hover:hover) and (pointer:fine){html body.collection-open #collectionView #saveDeck:not(:disabled):hover{background:#ffc46b!important;transform:rotate(-1deg) scale(1.02)}}
 html body.collection-open #collectionView #saveDeck:disabled{background:#3a3f78!important;color:#aeb8ee!important}
-/* другорядні дії: текст з підкресленням, як у меню */
+/* другорядні дії */
 
 html body.collection-open #collectionView .deck-builder #randomDeck{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#fff!important;font-size:15px;font-weight:900;padding:6px 4px!important;
-  background-image:linear-gradient(100deg,#56f0e3,#9d7dff 60%,#ff9d5c)!important;background-repeat:no-repeat!important;background-position:50% 100%!important;background-size:0 3px!important;transition:background-size .25s cubic-bezier(.22,1,.36,1),transform .25s}
-@media (hover:hover) and (pointer:fine){html body.collection-open #collectionView .deck-builder #randomDeck:not(:disabled):hover{background-size:100% 3px!important;transform:translateY(-1px)}}
+  }
 html body.collection-open #collectionView .deck-builder small{font-weight:600}
 html body.collection-open #collectionView #builderValidation,html body.collection-open #collectionView #collectionStatus{color:#fff!important}
 

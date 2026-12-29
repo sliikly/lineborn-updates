@@ -33,7 +33,7 @@ window.LBDice=(function(){
  }
 
  // ---------- що випало ----------
- const FACES=['картка з колоди','Монстр із колоди','лікування 20 ХП','+10 ХіТ','повне лікування','нічого'];
+ const FACES=['картка з колоди','Монстр із колоди','лікування 20 ХП','+10 ХіТ','лікування','нічого'];
  $('diceFaces').append(...FACES.map(text=>make('li','',text)));
  const sacrifice=a=>a.type==='item'&&info(a.id).itemEffect==='sacrifice';
  const rolls=a=>sacrifice(a)||a.type==='attack'&&a.useBonus&&!!state.field['weapon'+a.zone.slice(-1)]&&info(state.field['weapon'+a.zone.slice(-1)]).ability==='diceStrike';
@@ -56,7 +56,7 @@ window.LBDice=(function(){
  const baseRender=render;render=function(){if(held||answered(pendingItemAttack())){held.render=true;return;}return baseRender.apply(this,arguments);};
  const baseRoom=applyRoom;applyRoom=function(data){
   if(held?.room&&data.revision<held.room.revision)return; // запізніла відповідь на старе опитування
-  if(held||waiting)window.roomLog=data.log||[];
+  if(held||waiting)window.roomLog=(data.log||[]).map(e=>({...e,text:String(e.text??'').replaceAll('Кремеч','Крімер').replaceAll('повне лікування','лікування')}));
   if(held||answered(data.pendingAttack)){held.room=data;return;}
   return baseRoom(data);
  };

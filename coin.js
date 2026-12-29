@@ -7,7 +7,8 @@ coinDialog.innerHTML=`<h2 id="coinTitle">Хто ходить першим?</h2>
  <div class="coin-stage" aria-hidden="true"><div id="coin3d" class="coin3d"></div></div>
  <div id="coinChoices"><button data-side="0"><span class="coin-thumb coin-head coin-thumb-new"><img src="coin/Joop.png" alt=""></span>Joop · head</button><button data-side="1"><span class="coin-thumb coin-tail coin-thumb-new"><img src="coin/X.png" alt=""></span>X · tails</button></div>
  <p id="coinResult" role="status" aria-live="polite">Обидві сторони мають шанс 50%.</p>
- <div class="win-actions"><button id="coinBegin" class="win-main" hidden>Почати гру</button><button id="coinCancel">До меню</button></div>`;
+ <div id="coinCount" role="status" hidden></div>
+ <div class="win-actions"><button id="coinCancel">До меню</button></div>`;
 document.body.append(coinDialog);
 // 3D-монета Lineborn: відео, відрендерене з моделі, і нерухомі боки PNG
 const coin3d=new LinebornCoin($('coin3d'),'coin/');
@@ -18,7 +19,7 @@ const coinSide=side=>side===0?'Joop (head)':'X (tails)';
 // Чистий вигляд вікна: mine — сторону обирає цей гравець
 function coinReady(mine,rule,status){
  coinRun++;coinWinner=null;if(motionReduced.matches)coin3d.reset('Joop');else coin3d.spin();coinDialog.classList.remove('coin-tossing');
- $('coinRule').textContent=rule;$('coinResult').textContent=status;$('coinChoices').hidden=!mine;$('coinBegin').hidden=true;
+ $('coinRule').textContent=rule;$('coinResult').textContent=status;$('coinChoices').hidden=!mine;$('coinCount').hidden=true;
  coinDialog.querySelectorAll('[data-side]').forEach(b=>b.disabled=false);
 }
 function openCoin(){
@@ -34,7 +35,7 @@ function tossCoin(choice){
  $('coinResult').textContent='Твій вибір: '+coinSide(choice)+'. Підкидаємо…';
  if(onlineToss)return tossOnline(choice);
  const roll=crypto.getRandomValues(new Uint32Array(1))[0]%2;
- return landCoin(roll,choice===roll?0:1);
+ return landCoin(roll,choice===roll?0:1).then(ok=>ok&&countdown()).then(go=>{if(go)startCoinMatch();});
 }
 // Монета падає стороною roll; winner: 0 — починає цей гравець, 1 — суперник. true — кидок показано до кінця
 async function landCoin(roll,winner){
@@ -45,7 +46,18 @@ async function landCoin(roll,winner){
  window.LBSound?.play('coin-land');
  coinDialog.classList.remove('coin-tossing');$('coinChoices').hidden=true;
  coinLog='Монета: '+coinSide(roll)+'. '+(coinWinner===0?'Ти ходиш першим.':onlineToss?'Суперник ходить першим.':'Бот ходить першим.');
- $('coinResult').textContent=coinLog;$('coinBegin').hidden=false;$('coinBegin').focus();return true;
+ $('coinResult').textContent=coinLog;return true;
+}
+// Після монети партія починається сама: 3, 2, 1. false — вікно тим часом закрили
+async function countdown(){
+ const run=coinRun,box=$('coinCount');box.hidden=false;
+ for(let n=3;n;n--){
+  box.textContent=n;window.LBSound?.play('card-tap',{rate:n===1?1.25:1});
+  if(!motionReduced.matches)box.animate([{opacity:0,scale:1.9},{opacity:1,scale:.94,offset:.3},{opacity:1,scale:1,offset:.75},{opacity:.25,scale:.8}],{duration:800,easing:'ease-out',fill:'both'});
+  await new Promise(done=>setTimeout(done,800));
+  if(run!==coinRun||!coinDialog.open)return false;
+ }
+ return true;
 }
 
 // ---------- онлайн ----------
@@ -72,7 +84,7 @@ async function showOnlineCoin(coin){
  const toss=onlineToss,n=side=>side==='Joop'?0:1;
  if(!coin.mine)$('coinResult').textContent='Вибір суперника: '+coinSide(n(coin.side))+'. Підкидаємо…';
  await landCoin(n(coin.result),coin.first?0:1);
- setTimeout(()=>{if(onlineToss===toss)startOnlineMatch();},2600); // гра починається сама: суперник теж чекає
+ await countdown();if(onlineToss===toss)startOnlineMatch();
 }
 async function tossOnline(choice){
  const toss=onlineToss;await sendAction({type:'toss',side:choice===0?'Joop':'X'});
@@ -82,12 +94,11 @@ async function tossOnline(choice){
 function closeOnlineCoin(){if(!onlineToss)return;onlineToss=null;coinRun++;coin3d.reset('Joop');coinDialog.close();}
 function startOnlineMatch(){const data=onlineToss?.data;closeOnlineCoin();if(data){applyRoom(data);say(coinLog);}}
 coinDialog.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>tossCoin(Number(b.dataset.side)));
-$('coinBegin').onclick=()=>{
- if(onlineToss)return startOnlineMatch();
- if(coinWinner===null||$('coinBegin').hidden)return;
- testMatch=LBRules.match(coinWinner,[getActiveDeck()],false,stormSettingEnabled());
+// Партія з ботом; рівень бота додає bot-levels.js
+let startCoinMatch=()=>{
+ testMatch=LBRules.match(coinWinner,[getActiveDeck(),botDeckCounts()],false,stormSettingEnabled());
  testMatch.log??=[];testMatch.log.unshift({seat:coinWinner,phase:1,cycle:1,text:coinLog});
- stopBot();selected=null;syncTest();coinDialog.close();botMode=true;startTest();render();say(coinLog);
+ stopBot();selected=null;syncTest();LBWindows.closeAll();botMode=true;startTest();render();say(coinLog);
 };
 function cancelCoin(){if(onlineToss){$('exitOnline').click();return;}coinRun++;coin3d.reset('Joop');coinDialog.close();if(coinFromGame)render();else menuOpen();}
 $('coinCancel').onclick=cancelCoin;
