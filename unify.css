@@ -609,12 +609,12 @@ body:has(#modeDialog[open]) #mainMenu>*{opacity:0!important}
 .mode-lines :is(polygon,polyline){vector-effect:non-scaling-stroke;stroke-linejoin:miter;stroke-miterlimit:12}
 .mode-lines .mode-pick{stroke:var(--amber);stroke-width:3px;opacity:0;transition:opacity .2s ease-out}
 /* краєвид: --x — де на плашці стоїть його головне (картка, зірка, брама), --fx і --fy — де воно на самій картинці, --w — ширина.
-   Ширини вистачає і тоді, коли режим розширено: зменшуючи, перевір краї в усіх трьох станах. Напис — над головним, у темному небі */
-#botGame{--x:17.4%;--w:47.6%;--fx:-51%;--fy:-51.5%}
-#onlineButton{--x:47.8%;--w:53%;--fx:-50%;--fy:-50.7%}
-#storyGame{--x:78.8%;--w:49.8%;--fx:-51.2%;--fy:-52%}
+   Ширини вистачає і тоді, коли режим розширено: зменшуючи, перевір краї в усіх трьох станах. --tx — середина напису: у темному небі, посередині режиму на висоті тексту, щоб до зубців блискавок лишалося місце */
+#botGame{--x:17.4%;--tx:16.7%;--w:47.6%;--fx:-51%;--fy:-51.5%}
+#onlineButton{--x:47.8%;--tx:49.5%;--w:53%;--fx:-50%;--fy:-50.7%}
+#storyGame{--x:78.8%;--tx:78.8%;--w:49.8%;--fx:-51.2%;--fy:-52%}
 #modeDialog .mode-view>img{position:absolute!important;left:var(--x)!important;top:57.5%!important;width:var(--w)!important;height:auto!important;max-width:none!important;translate:calc(var(--fx) + var(--dx,0px)) var(--fy)!important;filter:brightness(.86)!important;transition:scale .35s cubic-bezier(.23,1,.32,1),filter .25s ease-out!important}
-#modeDialog .mode-text{position:absolute!important;left:var(--x)!important;top:19%!important;width:24%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:grid!important;gap:calc(4px + 8px * var(--k))!important;text-shadow:var(--glass-shadow)!important}
+#modeDialog .mode-text{position:absolute!important;left:var(--tx)!important;top:19%!important;width:24%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:grid!important;gap:calc(4px + 8px * var(--k))!important;text-shadow:var(--glass-shadow)!important}
 #modeDialog .mode-text>strong{font-size:max(20px,54px * var(--k))!important;line-height:1.2!important;white-space:nowrap!important;color:var(--orange)!important;transition:color .15s!important}
 #modeDialog .mode-text>span{font-size:max(13px,21px * var(--k))!important;line-height:1.45!important;color:#fff!important;text-wrap:balance}
 #modeDialog #storyGame{opacity:1!important;cursor:default!important}

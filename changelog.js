@@ -1,6 +1,21 @@
 // Список оновлень гри. НОВІ ЗАПИСИ ДОДАВАТИ ЗВЕРХУ масиву.
 // kind: 'Додано' | 'Змінено' | 'Виправлено'
 window.LBChangelog=[
+  {version:'v1.5.8',date:'29.12.2026',items:[
+    {kind:'Додано',text:'Навчальна гра: 24 кроки у справжній партії, від першого Героя до комбінації класів. Шукай її в меню «Грати».',en:'Tutorial: 24 steps in a real match, from your first Hero to class combos. Find it under Play.'},
+    {kind:'Додано',text:'Lineborn на телефоні, iPhone й Android: відкрий sliikly.github.io/lineborn-updates у браузері й додай на початковий екран. Акаунт той самий, що й на комп’ютері.',en:'Lineborn on phones, iPhone and Android: open sliikly.github.io/lineborn-updates in your browser and add it to your home screen. You use the same account as on your computer.'},
+    {kind:'Додано',text:'Бот: новий рівень «Експерт», який передбачає твою відповідь. А колода в бота тепер щоразу інша.',en:'Bot: a new Expert level that predicts your reply. The bot now also plays a different deck every match.'},
+    {kind:'Додано',text:'Полиця колод у Колекції: до 20 своїх колод. Зміни зберігаються самі, а збережена раніше колода вже там.',en:'A deck shelf in the Collection: up to 20 decks of your own. Changes save themselves, and the deck you saved before is already there.'},
+    {kind:'Змінено',text:'Кнопка «Грати» відкриває вікно «Обери режим»: бот, онлайн або навчальна гра.',en:'The Play button opens “Choose a mode”: bot, online or tutorial.'},
+    {kind:'Змінено',text:'Партія починається сама після монети: 3, 2, 1. Хід завершується сам, коли дій не лишилося, а кнопка перепитує, якщо ще можна атакувати.',en:'The match starts by itself after the coin: 3, 2, 1. Your turn ends by itself when no actions are left, and the button asks first if you can still attack.'},
+    {kind:'Змінено',text:'У кружечку «i» видно, що робить негативний ефект, скільки він триватиме й чим його зняти, а ще де зараз пара картки: її Герой чи Зброя.',en:'The “i” circle shows what a negative effect does, how long it lasts and what removes it, and where the card’s own Hero or Weapon is.'},
+    {kind:'Змінено',text:'Зброя летить в атаку разом із Героєм: спершу під’їжджає до нього, а тоді вони б’ють разом.',en:'The Weapon flies into the attack with its Hero: it moves up to the Hero first, then they strike together.'},
+    {kind:'Змінено',text:'Налаштування й Правила поділено на розділи, а назви ефектів у текстах виділено їхнім кольором.',en:'Settings and Rules are split into sections, and effect names in texts are marked in their own colour.'},
+    {kind:'Змінено',text:'Нові назви: «Кремеч» тепер «Крімер», а «повне лікування» — просто «лікування».',en:'“Full heal” is now simply called “heal”.'},
+    {kind:'Виправлено',text:'Онлайн: якщо зв’язок зник саме тоді, коли треба щось обрати, вікно вибору повертається.',en:'Online: if the connection drops just when you have to choose something, the choice window comes back.'},
+    {kind:'Виправлено',text:'Повторний запуск гри на комп’ютері показує вже відкрите вікно. Раніше друга копія губила вхід і колоди.',en:'Starting the game twice on a computer now shows the window that is already open. A second copy used to lose your login and decks.'},
+    {kind:'Виправлено',text:'Меню свого Героя більше не відкривається біля такого самого Героя противника.',en:'The menu of your Hero no longer opens next to the same Hero on the opponent’s side.'}
+  ]},
   {version:'v1.5.7',date:'27.12.2026',items:[
     {kind:'Додано',text:'БГ — бонуси Героїв: 8 нових здібностей для всіх 19 Героїв. З 3-го циклу наведи курсор на свого Героя на полі й натисни його іконку.',en:'Hero Abilities: 8 new abilities across all 19 Heroes. From cycle 3, hover your Hero on the field and press its icon.'},
     {kind:'Додано',text:'3D-кубик: Гральний Кубик і Жертву тепер кидаєш сам, як монету. Кидок противника теж видно.',en:'3D die: you now roll the Die and Offering yourself, just like the coin. You also see your opponent’s rolls.'},
