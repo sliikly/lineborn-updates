@@ -11,7 +11,7 @@
    • Кнопка — лише напис, без жодних ліній: ні підкреслення, ні риски знизу. Вибрану вкладку й кнопку під фокусом клавіатури показує бурштиновий колір. Головна дія помаранчева й більша, звичайна біла, небезпечна коралова, «Завершити хід» червона; під курсором колір міняється.
    • Шрифт — один на всю гру: Lineborn Display (--ui у theme.css). Іншого не додавай; накреслення одне, тому важливе виділяй розміром і кольором, а не жирністю.
    • Бурштин — заголовки розділів і вибране, бірюза — добре/готово, корал — погано/небезпечно.
-   • «Обери режим» — на весь екран: скло там одна плашка, поділена лініями-блискавками. Золотих рамок, градієнтів і орнаментів у грі немає.
+   • «Обери режим» — на весь екран: там одна плашка з краєвидами режимів, поділена лініями-блискавками. Золотих рамок, градієнтів і орнаментів у грі немає.
    • Усередині вікна немає рамок і карток: розділяє лише тонка лінія. */
 @layer unify{
 html{
@@ -587,7 +587,7 @@ html.phone #rulesDialog .split-nav{display:none!important}
 .late-mark::after{content:""!important;position:absolute!important;inset:0!important;border:3px solid var(--orange)!important;border-radius:50%!important}
 #coinDialog.coin-online #botLevel{display:none!important} /* онлайн: грають двоє, складність бота ні до чого */
 
-/* «Обери режим» (modes.js): вікно на весь екран, а скло — одна плашка, поділена двома лініями-блискавками без проміжків; на ній лініями намальовані Герої з карток.
+/* «Обери режим» (modes.js): вікно на весь екран, у ньому одна плашка, поділена двома лініями-блискавками без проміжків; у кожного режиму свій краєвид.
    Усі розміри — від --k (1 = панелі 1560×905), тож вікно однакове на будь-якому екрані */
 #modeDialog{
   --mh:min(100dvh - 170px,94vw / 1.7238);--mw:calc(var(--mh) * 1.7238);--k:tan(atan2(var(--mh),905px));
@@ -600,41 +600,36 @@ body:has(#modeDialog[open]) #mainMenu>*{opacity:0!important}
 #modeDialog .mode-stage{position:relative!important;flex:none!important;width:var(--mw)!important;height:var(--mh)!important}
 #modeDialog .mode-card{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;white-space:normal!important;text-align:center!important;transform:none!important;outline:none!important;background:none!important;pointer-events:none!important}
 #modeDialog .mode-card.picked{z-index:1!important}
-/* скло й зона натискання — окремі шари: форму обом задає modes.js, а напис із малюнком їдуть за серединою режиму (--dx) */
-#modeDialog :is(.mode-glass,.mode-hit){position:absolute!important;inset:0!important;display:block!important}
+/* краєвид і зона натискання — окремі шари: форму обом задає modes.js, а напис і краєвид їдуть за серединою режиму (--dx) */
+#modeDialog :is(.mode-view,.mode-hit){position:absolute!important;inset:0!important;display:block!important}
 #modeDialog .mode-hit{pointer-events:auto!important}
 #modeDialog .mode-card:not(:disabled) .mode-hit{cursor:pointer!important}
-#modeDialog .mode-glass{background:var(--glass-dim)!important;-webkit-backdrop-filter:var(--u-blur)!important;backdrop-filter:var(--u-blur)!important;transition:background-color .2s ease-out!important}
-.mode-lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffffff66;stroke-width:1.5px}
+#modeDialog .mode-view{overflow:hidden!important;background:#141a40!important}
+.mode-lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffffffb3;stroke-width:2px}
 .mode-lines :is(polygon,polyline){vector-effect:non-scaling-stroke;stroke-linejoin:miter;stroke-miterlimit:12}
-.mode-lines .mode-pick{stroke:var(--amber);stroke-width:2.5px;opacity:0;transition:opacity .2s ease-out}
-/* малюнок — у ширшій верхній частині панелі, напис — під блискавкою, де панель знову широка */
-#botGame{--art:15%;--art-w:22%;--at:17.6%}
-#onlineButton{--art:47.4%;--art-w:25%;--at:47.6%}
-#storyGame{--art:79.5%;--art-w:22%;--at:79.8%}
-#modeDialog .mode-art{position:absolute!important;left:var(--art)!important;top:13%!important;width:var(--art-w)!important;height:41%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4%!important;filter:drop-shadow(0 2px 5px #0a1040b3)!important;transition:scale .25s cubic-bezier(.23,1,.32,1)!important}
-#modeDialog .mode-art>img{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;height:100%!important;object-fit:contain!important;filter:url(#modeInk)!important}
-#modeDialog #onlineButton img{width:48%!important}
-#modeDialog #onlineButton img:first-child{align-self:flex-start!important;height:78%!important}
-#modeDialog #onlineButton img:last-child{align-self:flex-end!important;height:62%!important;translate:-14% 0!important}
-#modeDialog .mode-text{position:absolute!important;left:var(--at)!important;top:64%!important;width:24%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:grid!important;gap:calc(4px + 8px * var(--k))!important;text-shadow:var(--glass-shadow)!important}
-#modeDialog .mode-text>strong{font-size:max(20px,50px * var(--k))!important;line-height:1.2!important;white-space:nowrap!important;color:var(--orange)!important;transition:color .15s!important}
+.mode-lines .mode-pick{stroke:var(--amber);stroke-width:3px;opacity:0;transition:opacity .2s ease-out}
+/* краєвид: --x — де на плашці стоїть його головне (картка, зірка, брама), --fx і --fy — де воно на самій картинці, --w — ширина.
+   Ширини вистачає і тоді, коли режим розширено: зменшуючи, перевір краї в усіх трьох станах. Напис — над головним, у темному небі */
+#botGame{--x:17.4%;--w:47.6%;--fx:-51%;--fy:-51.5%}
+#onlineButton{--x:47.8%;--w:53%;--fx:-50%;--fy:-50.7%}
+#storyGame{--x:78.8%;--w:49.8%;--fx:-51.2%;--fy:-52%}
+#modeDialog .mode-view>img{position:absolute!important;left:var(--x)!important;top:57.5%!important;width:var(--w)!important;height:auto!important;max-width:none!important;translate:calc(var(--fx) + var(--dx,0px)) var(--fy)!important;filter:brightness(.86)!important;transition:scale .35s cubic-bezier(.23,1,.32,1),filter .25s ease-out!important}
+#modeDialog .mode-text{position:absolute!important;left:var(--x)!important;top:19%!important;width:24%!important;translate:calc(-50% + var(--dx,0px)) 0!important;display:grid!important;gap:calc(4px + 8px * var(--k))!important;text-shadow:var(--glass-shadow)!important}
+#modeDialog .mode-text>strong{font-size:max(20px,54px * var(--k))!important;line-height:1.2!important;white-space:nowrap!important;color:var(--orange)!important;transition:color .15s!important}
 #modeDialog .mode-text>span{font-size:max(13px,21px * var(--k))!important;line-height:1.45!important;color:#fff!important;text-wrap:balance}
 #modeDialog #storyGame{opacity:1!important;cursor:default!important}
-#storyGame .mode-art{opacity:.42!important;transition:scale .25s cubic-bezier(.23,1,.32,1),opacity .25s!important}
-/* закритий режим теж розширюється, але без бурштину: видно, що обрати його ще не можна */
-#storyGame.picked .mode-art{opacity:.7!important}
-#storyGame.picked .mode-glass{background:#ffffff14!important}
-body:not(.no-anim) #storyGame.picked .mode-art{scale:1.1!important}
+/* закритий режим приглушений; він теж розширюється, але без бурштину: видно, що обрати його ще не можна */
+#modeDialog #storyGame img{filter:brightness(.6) saturate(.6)!important}
+#modeDialog #storyGame.picked img{filter:brightness(.75) saturate(.8)!important}
 #modeDialog #storyGame strong{color:#ffffffa6!important}
 #modeDialog #storyGame .mode-text>span{color:var(--amber)!important}
-/* під курсором і під фокусом клавіатури: межа бурштинова, назва біла, Герой більший, а сам режим ширший */
+/* під курсором і під фокусом клавіатури: межа бурштинова, назва біла, краєвид світліший, а сам режим ширший */
+#modeDialog .mode-card:not(:disabled).picked img{filter:none!important}
+body:not(.no-anim) #modeDialog .picked img{scale:1.04!important}
 #modeDialog .mode-card:focus-visible strong{color:#fff!important}
 .mode-stage:has(#botGame:focus-visible) [data-mode=botGame],.mode-stage:has(#onlineButton:focus-visible) [data-mode=onlineButton]{opacity:1}
 @media (hover:hover) and (pointer:fine){
- #modeDialog .mode-card:not(:disabled):hover .mode-glass{background:#ffffff1f!important}
  #modeDialog .mode-card:not(:disabled):hover strong,#modeDialog #tutorialGame:hover{color:#fff!important}
- body:not(.no-anim) #modeDialog .mode-card:not(:disabled):hover .mode-art{scale:1.1!important}
  #modeDialog #startGame:hover{color:var(--amber)!important}
  .mode-stage:has(#botGame:hover) [data-mode=botGame],.mode-stage:has(#onlineButton:hover) [data-mode=onlineButton]{opacity:1}}
 #modeDialog .mode-more{display:flex!important;align-items:center!important;justify-content:center!important;gap:32px!important}

@@ -1,4 +1,4 @@
-// «Обери режим» за кнопкою «Грати»: одна скляна плашка, поділена блискавками на три режими, — бот, онлайн, сюжет (скоро); під ними навчальна гра.
+// «Обери режим» за кнопкою «Грати»: одна плашка, поділена блискавками на три режими зі своїми краєвидами, — бот, онлайн, сюжет (скоро); під ними навчальна гра.
 // Режим під курсором розширюється й розсуває сусідів. Самі режими запускають coin.js, online.js і tutorial.js. Вигляд — unify.css, телефон — phone.css.
 (function(){
  const dlg=$('modeDialog'),stage=dlg.querySelector('.mode-stage');
@@ -8,9 +8,9 @@
  const BOLTS=[[[562,43.9],[431,519],[553,396],[482,879.5]],[[1070,22.5],[890,487],[1019,359],[937,863.9]]];
  const LEAN=[1.3,.95,1.05,.7]; // верх блискавки зсувається більше за низ, тож вона ще й нахиляється
  const back=list=>[...list].reverse(),MODES={
-  botGame:{points:(a,b)=>[TL,...a,BL],shift:(a,b)=>a/2,push:[88,44],art:['badcat.png']},
-  onlineButton:{points:(a,b)=>[...b,...back(a)],shift:(a,b)=>(a+b)/2,push:[-62,62],art:['owl.jpg','slime.png']},
-  storyGame:{points:(a,b)=>[TR,BR,...back(b)],shift:(a,b)=>b/2,push:[-44,-88],art:['keykeeper.jpg']}};
+  botGame:{points:(a,b)=>[TL,...a,BL],shift:(a,b)=>a/2,push:[88,44],art:'mode-bot.webp'},
+  onlineButton:{points:(a,b)=>[...b,...back(a)],shift:(a,b)=>(a+b)/2,push:[-62,62],art:'mode-online.webp'},
+  storyGame:{points:(a,b)=>[TR,BR,...back(b)],shift:(a,b)=>b/2,push:[-44,-88],art:'mode-story.webp'}};
  function round(points){
   const n=points.length,unit=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);return [x/l,y/l,l];};
   return points.flatMap((p,i)=>{
@@ -28,14 +28,13 @@
 
  const svg=(tag,cls)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);if(cls)e.setAttribute('class',cls);return e;};
  const lines=svg('svg','mode-lines');lines.setAttribute('viewBox',`0 0 ${W} ${H}`);lines.setAttribute('preserveAspectRatio','none');lines.setAttribute('aria-hidden','true');
- // Фільтр modeInk лишає від малюнка картки самі лінії й робить їх білими
- lines.innerHTML=`<filter id="modeInk" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.42 -.42 -.42 0 1.12"/><feComposite in2="SourceAlpha" operator="in"/></filter><polygon points="${dots(round([TL,TR,BR,BL]))}"/>`;
+ lines.innerHTML=`<polygon points="${dots(round([TL,TR,BR,BL]))}"/>`;
  const boltLines=BOLTS.map(()=>svg('polyline'));lines.append(...boltLines);
  for(const [id,m] of Object.entries(MODES)){
-  // glass — видиме скло, що змінює форму; hit — невидима зона натискання
-  m.button=$(id);m.glass=make('span','mode-glass');m.hit=make('span','mode-hit');m.button.prepend(m.glass,m.hit);
+  // view — видима частина з краєвидом, що змінює форму; hit — невидима зона натискання
+  m.button=$(id);m.view=make('span','mode-view');m.hit=make('span','mode-hit');m.button.prepend(m.view,m.hit);
   m.edge=svg('polygon','mode-pick');m.edge.dataset.mode=id;lines.append(m.edge);
-  m.button.querySelector('.mode-art').replaceChildren(...m.art.map(src=>{const i=make('img');i.src=''+src;i.alt='';i.draggable=false;return i;}));
+  const img=make('img');img.src=''+m.art;img.alt='';img.draggable=false;m.view.append(img);
  }
  stage.append(lines);
 
@@ -46,7 +45,7 @@
   boltLines.forEach((l,i)=>l.setAttribute('points',dots(now[i])));
   for(const m of Object.values(MODES)){
    const edge=round(m.points(...now));
-   m.glass.style.clipPath=clip(edge);m.edge.setAttribute('points',dots(edge));m.button.style.setProperty('--dx',(m.shift(...at)*px).toFixed(2)+'px');
+   m.view.style.clipPath=clip(edge);m.edge.setAttribute('points',dots(edge));m.button.style.setProperty('--dx',(m.shift(...at)*px).toFixed(2)+'px');
   }
  }
  function tick(time){
