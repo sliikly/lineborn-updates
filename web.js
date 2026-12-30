@@ -50,10 +50,11 @@
   if(!('serviceWorker' in navigator))return;
   const first=!navigator.serviceWorker.controller;let next=null,going=false;
   // Нова версія вмикається лише в головному меню, коли нічого не відкрито: партія ніколи не обривається
-  const apply=()=>{if(next&&!going&&!menu.hidden&&!document.querySelector('dialog[open]')){going=true;next.postMessage('update');}};
+  const apply=()=>{if(next&&!going&&!menu.hidden&&!document.querySelector('dialog[open]:not(#updateDialog)')){going=true;next.postMessage('update');}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!first||going)location.reload();});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
    const ready=()=>{if(reg.waiting&&reg.active){next=reg.waiting;apply();}};
+   window.LBWebUpdate=async()=>{await reg.update().catch(()=>{});if(!reg.installing&&!reg.waiting)location.reload();}; // кнопка «Оновити» обов'язкового оновлення (required-update.js); нову версію вмикає apply
    ready();reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',ready);});
    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
    new MutationObserver(apply).observe(menu,{attributes:true,attributeFilter:['hidden']});

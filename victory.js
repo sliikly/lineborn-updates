@@ -3,8 +3,8 @@ const resultDialog=document.createElement('dialog');resultDialog.id='resultDialo
 $('resultClose').onclick=()=>resultDialog.close();$('resultMenu').onclick=()=>{resultDialog.close();$('menuButton').click();};
 const chanceDialog=document.createElement('dialog');chanceDialog.id='chanceDialog';chanceDialog.innerHTML='<h2>Last Chance — Героя врятовано!</h2><p id="chanceText"></p><div id="chanceChoices" class="pick-cards"></div>';document.body.append(chanceDialog);chanceDialog.addEventListener('cancel',e=>e.preventDefault());
 let lastResultMatch=null,lastResultKey='';
-// Кінець партії з ботом для акаунта (account.js). Онлайн-партії записує сервер, режим «Тест» не рахується.
-function announceResult(won,kills,enemy){if(botMode&&!roomId)document.dispatchEvent(new CustomEvent('lineborn-match-end',{detail:{won:!!won,kills,enemy}}));}
+// Кінець партії для акаунта (points.js). online — код кімнати: таку партію записує сервер. Режим «Тест» не рахується.
+function announceResult(won,kills,enemy){if(botMode||roomId)document.dispatchEvent(new CustomEvent('lineborn-match-end',{detail:roomId?{online:roomId}:{won:!!won,kills,enemy,level:LBBotLevel.playing}}));}
 function showRestWeapon(card,hero,p){
  if(!card)return;const wid=p.restWeapons?.[hero];card.classList.add('resting-card');
  const visits=p.restVisits?.[hero]||0;card.title='ЗВ: ефекти на паузі. Наступний вхід: −'+(visits?15:5)+' ХП.';

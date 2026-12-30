@@ -13,15 +13,16 @@ window.LBAccount=(()=>{
  const fail=(message,code)=>Object.assign(Error(message),{code});
  function store(next){
   saved=next;write(SAVED,next?.once?null:next);write(SAVED,next?.once?next:null,sessionStorage);
-  if(next&&!next.once)remember({nick:next.profile.nick,avatar:next.profile.avatar,token:next.token});
+  if(next&&!next.once)remember(entry(next));
   changed();
  }
+ const entry=({profile:p,token})=>({nick:p.nick,avatar:p.avatar,look:p.look,token});
  // Акаунти, у які заходили на цьому комп'ютері: повернутися можна без пароля. token:'' — вхід застарів, потрібен пароль
  const known=()=>read(KNOWN,[]);
  const without=nick=>known().filter(x=>x.nick.toLowerCase()!==nick.toLowerCase());
  const remember=x=>write(KNOWN,[x,...without(x.nick)].slice(0,6));
  const expire=token=>write(KNOWN,known().map(x=>x.token===token?{...x,token:''}:x));
- if(saved&&!saved.once)remember({nick:saved.profile.nick,avatar:saved.profile.avatar,token:saved.token});
+ if(saved&&!saved.once)remember(entry(saved));
 
  async function call(fn,args={},token=''){
   if(!base)throw fail('Сервер ще не підключено.','setup');
@@ -36,7 +37,7 @@ window.LBAccount=(()=>{
  // виклик від імені гравця: оновлює профіль, а якщо сеанс закінчився — виходить з акаунта
  async function mine(fn,args={}){
   const token=saved?.token;if(!token)throw fail('Увійди в акаунт ще раз.','session');
-  try{const d=await call(fn,args,token);if(saved?.token===token&&d.profile)store({...saved,profile:d.profile});return d;}
+  try{const d=await call(fn,args,token);if(saved?.token===token&&d.profile)store({...saved,profile:look?{...d.profile,avatar:saved.profile.avatar,look:saved.profile.look}:d.profile});return d;}
   catch(e){if(e.code==='session'){expire(token);if(saved?.token===token)store(null);}throw e;}
  }
  // Пароль не залишає комп'ютер: надсилаємо лише ключ, повільно обчислений із пароля й ніка (PBKDF2)
@@ -55,6 +56,23 @@ window.LBAccount=(()=>{
  }
  async function forget(nick){const token=known().find(x=>x.nick===nick)?.token;write(KNOWN,without(nick));changed();if(token)try{await call('logout',{},token);}catch{}}
 
+ // Оформлення міняється на екрані одразу, а сервер дізнається одним запитом, коли гравець перестане обирати. look — ще не надіслане
+ let look=null,lookTimer=0;
+ function wear(change){
+  if(!saved)return;
+  const p=saved.profile,next=LBProgress.dress(p,change,Object.keys(LBRules.cards).filter(k=>LBRules.cards[k].type==='hero'));
+  look={token:saved.token,was:look?.was||{avatar:p.avatar,look:p.look},change:{...look?.change,...change}};
+  store({...saved,profile:{...p,...next}});clearTimeout(lookTimer);lookTimer=setTimeout(sendLook,900);
+ }
+ async function sendLook(){
+  const x=look;clearTimeout(lookTimer);if(!x)return;look=null;
+  try{await mine('look',x.change);}
+  catch(e){ // не вдалося: повертаємо, як було
+   if(saved?.token===x.token){if(look)look.was=x.was;else store({...saved,profile:{...saved.profile,...x.was}});}
+   document.dispatchEvent(new CustomEvent('lineborn-look-failed',{detail:e.message}));
+  }
+ }
+
  // Результати партій з ботом спершу кладемо в чергу на диску: партія не загубиться, якщо інтернету немає або гру закрили
  const mineQueued=()=>read(QUEUE,[]).filter(x=>x.nick===saved?.profile.nick);
  const drop=id=>write(QUEUE,read(QUEUE,[]).filter(x=>x.match.id!==id));
@@ -66,25 +84,28 @@ window.LBAccount=(()=>{
    }
   })().finally(()=>{flushing=null;changed();});
  }
- document.addEventListener('lineborn-match-end',e=>{
-  if(!saved)return;
-  write(QUEUE,[...read(QUEUE,[]),{nick:saved.profile.nick,match:{id:crypto.randomUUID(),at:new Date().toISOString(),...e.detail}}].slice(-100));
-  (flushing||Promise.resolve()).then(flush);
- });
+ // Партія скінчилася (points.js): {match, before, after} — скільки очок і профіль до й після. undefined — ще не зараховано, немає зв'язку
+ async function report(result){
+  if(!saved)return null;
+  const id=crypto.randomUUID(),before=saved.profile;
+  write(QUEUE,[...read(QUEUE,[]),{nick:before.nick,match:{id,at:new Date().toISOString(),...result}}].slice(-100));
+  await (flushing||Promise.resolve());await flush();return settled(m=>m.id===id,before);
+ }
+ // Онлайн-партію записав сервер. null — коротка, не зарахована
+ async function outcome(room){if(!saved)return null;const before=saved.profile;await mine('me');return settled(m=>m.id.startsWith(room+'-'),before)||null;}
+ function settled(is,before){const after=saved?.profile,match=after?.nick===before.nick&&after.matches.find(is);return match?{match,before,after}:undefined;}
  window.addEventListener('online',()=>{if(saved)flush();});
  if(saved&&base)mine('me').then(flush,()=>{}); // при запуску: оновити профіль і продовжити дію входу
 
- // рівень L починається з 50·L·(L−1) досвіду: 0, 100, 300, 600, 1000…
- function level(xp){const n=Math.floor((1+Math.sqrt(1+xp/12.5))/2),from=50*n*(n-1);return {n,into:xp-from,need:100*n};}
  return {
   get ready(){return !!base;},get token(){return saved?.token||'';},get profile(){return saved?.profile||null;},get waiting(){return saved?mineQueued().length:0;},
   register:enter('register'),login:enter('login'),
   refresh:async()=>{await mine('me');await flush();},
-  setAvatar:a=>mine('avatar',{avatar:a}),
+  wear,sendLook,report,outcome,
+  card:async nick=>(await call('card',{nick})).player,
   top:offset=>call('top',{offset},saved?.token||''),
   get known(){return known();},resume,forget,
   // запам'ятований акаунт лишається в списку для швидкого входу; тимчасовий вхід скасовуємо й на сервері
-  async logout(){await flush();const old=saved;store(null);if(old?.once)try{await call('logout',{},old.token);}catch{}},
-  level
+  async logout(){await sendLook();await flush();const old=saved;store(null);if(old?.once)try{await call('logout',{},old.token);}catch{}},
  };
 })();

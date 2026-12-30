@@ -1,6 +1,18 @@
 // Список оновлень гри. НОВІ ЗАПИСИ ДОДАВАТИ ЗВЕРХУ масиву.
 // kind: 'Додано' | 'Змінено' | 'Виправлено'
 window.LBChangelog=[
+  {version:'v1.5.9',date:'30.12.2026',items:[
+    {kind:'Додано',text:'Онлайн: «Знайти гру» сама шукає суперника. А можна зайти до кімнати зі списку або створити свою, відкриту чи під паролем.',en:'Online: “Find a game” looks for an opponent for you. You can also join a room from the list or create your own, open or with a password.'},
+    {kind:'Додано',text:'Онлайн: перервану партію можна продовжити просто з вікна «Онлайн», код пам’ятати не треба.',en:'Online: you can resume an interrupted match right from the Online window, no code to remember.'},
+    {kind:'Додано',text:'Профіль: рамки, фони, титули, значки й нові аватарки. Вони відкриваються за рівні та нагороди, і їх бачать інші гравці.',en:'Profile: frames, backgrounds, titles, badges and new avatars. You unlock them with levels and awards, and other players can see them.'},
+    {kind:'Додано',text:'Сім нагород, у кожної три ступені. Партії, які ти вже зіграв, теж рахуються.',en:'Seven awards with three tiers each. The matches you have already played count too.'},
+    {kind:'Додано',text:'Картка вилітає зі свого місця у вікно огляду, а потім повертається.',en:'A card flies from its place into the inspect window and then back.'},
+    {kind:'Додано',text:'Нові курсори: зірка з логотипа, а біля неї значок дії, наприклад атаки, лікування чи кидка кубика.',en:'New cursors: the star from the logo with an icon for the action, such as attack, heal or die roll.'},
+    {kind:'Додано',text:'Логотип у меню ожив, а у вікні «Обери режим» рухається краєвид під курсором.',en:'The menu logo is now alive, and the scene under the cursor moves in “Choose a mode”.'},
+    {kind:'Змінено',text:'Очки профілю: перемога дає від 20 до 100, поразка забирає від 10 до 50, залежно від рахунку. Нижче нуля очок не буває, а відкрите лишається твоїм.',en:'Profile points: a win gives 20 to 100, a loss takes away 10 to 50, depending on the score. Points never drop below zero, and everything you unlock stays yours.'},
+    {kind:'Змінено',text:'Вихід із партії з ботом після першого циклу рахується як поразка. Гра попередить про це.',en:'Leaving a match against the bot after the first cycle counts as a loss. The game warns you first.'},
+    {kind:'Змінено',text:'Якщо оновлення обов’язкове, гра скаже про це в меню й сама його завантажить. Розпочату партію можна дограти.',en:'If an update is required, the game tells you in the menu and downloads it by itself. You can finish the match you have started.'}
+  ]},
   {version:'v1.5.8',date:'29.12.2026',items:[
     {kind:'Додано',text:'Навчальна гра: 24 кроки у справжній партії, від першого Героя до комбінації класів. Шукай її в меню «Грати».',en:'Tutorial: 24 steps in a real match, from your first Hero to class combos. Find it under Play.'},
     {kind:'Додано',text:'Lineborn на телефоні, iPhone й Android: відкрий sliikly.github.io/lineborn-updates у браузері й додай на початковий екран. Акаунт той самий, що й на комп’ютері.',en:'Lineborn on phones, iPhone and Android: open sliikly.github.io/lineborn-updates in your browser and add it to your home screen. You use the same account as on your computer.'},

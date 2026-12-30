@@ -31,11 +31,11 @@ function actionContext(){
 function tryAction(a){const {log,...now}=actionContext(),preview=structuredClone(now);preview.preview=true;LBRules.act(preview,0,a);}
 function canDo(a){
  if(a.type==='itemStart')return itemUsable(a.id);
- if(phaseState?.outcome||(!phaseState?.myTurn&&a.type!=='resolveLastChance')||(roomId&&!roomJoined))return false;
+ if(phaseState?.outcome||(!phaseState?.myTurn&&a.type!=='resolveLastChance'))return false;
  try{tryAction(a);return true;}catch{return false;}
 }
 // Чому дію зараз не дозволено — словами правил. Порожньо — дозволено
-function whyNot(a){if(canDo(a))return '';if(roomId&&!roomJoined)return 'Зачекай на другого гравця.';try{tryAction(a);}catch(e){return e.message;}return 'Зараз ця дія недоступна.';}
+function whyNot(a){if(canDo(a))return '';try{tryAction(a);}catch(e){return e.message;}return 'Зараз ця дія недоступна.';}
 function enemyNow(){return roomId?onlineOpponent:testMatch.players[1];}
 function targetsNow(){const e=enemyNow();return heroZones.filter(z=>e?.field[z]).map(z=>({zone:z,id:e.field[z]}));}
 function weaponActions(zone){

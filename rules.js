@@ -1,3 +1,4 @@
+window.LBVersion="1.5.9";
 window.LBRules=(()=>{function roundFive(value){if(!Number.isFinite(value)||value<0)throw Error("Некоректне значення.");return Math.ceil(value/5)*5;}
 const types={
   "frost": {
@@ -367,7 +368,7 @@ function waitingFor(m){if(m.toss)return m.toss.seat??0;const chance=m.players.fi
 function forfeit(m,seat,reason){
  ensure(m);if(m.winner!==null)throw Error('Гру завершено.');
  delete m.toss;delete m.pendingAttack;for(const p of m.players)delete p.itemChoice;
- m.unrated=m.cycles<1;finish(m,1-seat,reason+(m.unrated?' Партія тривала менше одного циклу, тому в статистику не записана.':''));return m;
+ m.gaveUp=true;m.unrated=m.cycles<1;finish(m,1-seat,reason+(m.unrated?' Партія тривала менше одного циклу, тому в статистику не записана.':''));return m;
 }
 function activeHeroes(p){return Object.values(p.field||{}).filter(Boolean).filter(id=>cardOf(id)?.type==='hero');}
 function heroClass(id){return cardOf(id)?.heroClass;}
@@ -843,3 +844,144 @@ function act(m,seat,a){
 }
 
 return {match,act,attackLimit,firstTurn,lateGame,attackBonus,coinCount,fresh,validateDeck,deckSize,deckCounts,stormRules,heroBonuses,cards:types};})();
+window.LBProgress=(()=>{// Прогрес гравця: очки за партії, рівні, нагороди й оформлення профілю. Один файл і для сервера (supabase/functions/game), і для гри:
+// сторінка отримує його як window.LBProgress разом із правилами (rulesScript у server.js). Змінив — виклади сервер знову (supabase/ЗАПУСК.md).
+// p — профіль, який віддає сервер (publicProfile у functions/game/server.js).
+
+// ---------- очки ----------
+// Перемога: основа за суперника + 5 за кожного Героя переваги (до 20). Поразка: −50, але кожен знищений тобою Герой зменшує втрату на 5 (найменше −10). Здався чи покинув партію — завжди −50.
+const WIN={online:80,easy:15,normal:30,hard:45,expert:60},LOSS=50;
+function points({mode,level,won,kills,enemy,gaveUp=false}){
+  if(won)return (mode==='online'?WIN.online:WIN[level]??WIN.normal)+5*Math.min(4,Math.max(0,kills-enemy));
+  return gaveUp?-LOSS:-Math.max(10,LOSS-5*kills);
+}
+// Рівень L починається з 50·L·(L−1) очок: 0, 100, 300, 600, 1000…
+function level(xp){const n=Math.floor((1+Math.sqrt(1+xp/12.5))/2),from=50*n*(n-1);return {n,into:xp-from,need:100*n};}
+
+// ---------- нагороди ----------
+// steps — скільки треба для кожного з трьох ступенів. value рахується з профілю (count)
+const awards=[
+  {id:'wins',steps:[10,50,200],uk:'Колекція перемог',en:'Win Collection',ukHow:'Вигравай партії',enHow:'Win games'},
+  {id:'kills',steps:[25,150,500],uk:'Полювання на Героїв',en:'Hero Hunt',ukHow:'Знищуй Героїв суперника',enHow:'Defeat enemy Heroes'},
+  {id:'online',steps:[5,25,100],uk:'Онлайн-арена',en:'Online Arena',ukHow:'Вигравай онлайн',enHow:'Win online games'},
+  {id:'streak',steps:[3,5,10],uk:'Переможна серія',en:'Win Streak',ukHow:'Вигравай партії поспіль',enHow:'Win games in a row'},
+  {id:'clean',steps:[1,10,50],uk:'Суха перемога',en:'Clean Win',ukHow:'Вигравай, не втративши жодного Героя',enHow:'Win without losing a Hero'},
+  {id:'expert',steps:[1,10,50],uk:'Розумніше за машину',en:'Smarter Than the Machine',ukHow:'Перемагай бота рівня «Експерт»',enHow:'Beat the Expert bot'},
+  {id:'games',steps:[25,100,500],uk:'За столом',en:'At the Table',ukHow:'Грай партії з ботом і онлайн',enHow:'Play bot and online games'}
+];
+function count(p,id){
+  const wins=p.bot.wins+p.online.wins;
+  return {wins,kills:p.kills,online:p.online.wins,streak:p.streakBest??0,clean:p.clean??0,expert:p.expert??0,games:wins+p.bot.losses+p.online.losses}[id];
+}
+const tier=(p,id)=>awards.find(a=>a.id===id).steps.filter(n=>count(p,id)>=n).length;
+
+// ---------- оформлення ----------
+// need: число — рівень; [нагорода, ступінь]; немає — доступне всім. Відкрите не забирається: рівень беремо з найбільшої кількості очок (p.best), навіть якщо потім їх стало менше.
+const looks={
+  // кольорові портрети: public/looks/<id>.webp. Чорно-білі портрети Героїв (картки) доступні всім і сюди не входять
+  avatar:[
+    {id:'c-goblin',uk:'Гоблін',en:'Goblin',need:2},
+    {id:'c-cloud',uk:'Хмаринка',en:'Cloudy',need:3},
+    {id:'c-bat',uk:'Летюча Миша',en:'Bat',need:5},
+    {id:'c-farmer',uk:'Фермер',en:'Farmer',need:6},
+    {id:'c-sadboy',uk:'Сумний Хлоп',en:'Sad Boy',need:8},
+    {id:'c-azo',uk:'А.З.О.',en:'A.F.O.',need:9},
+    {id:'c-miner',uk:'Шахтар',en:'Miner',need:10},
+    {id:'c-frost',uk:'Іній',en:'Frost',need:11},
+    {id:'c-what',uk:'Що?',en:'What?',need:12},
+    {id:'c-keykeeper',uk:'Ключник',en:'KeyKeeper',need:13},
+    {id:'c-ball',uk:'Тенісний М’яч',en:'Tennis Ball',need:14},
+    {id:'c-golem',uk:'Голем',en:'Golem',need:15},
+    {id:'c-tornadori',uk:'Торнадорі',en:'Tornadori',need:16},
+    {id:'c-flame',uk:'Синє Полум’я',en:'Blue Flame',need:17},
+    {id:'c-master',uk:'Мандрівник',en:'Wanderer',need:18},
+    {id:'c-slime',uk:'Слайм',en:'Slime',need:['kills',1]},
+    {id:'c-mrwhy',uk:'Містер Чому',en:'Mr. Why',need:['games',1]},
+    {id:'c-storm',uk:'Грозова Хмара',en:'Thundercloud',need:['clean',3]}
+  ],
+  // малюнки рамок — public/looks.js
+  frame:[
+    {id:'',uk:'Без рамки',en:'No frame'},
+    {id:'leaves',uk:'Пагони',en:'Leaves',need:2},
+    {id:'cat',uk:'Котячі вуха',en:'Cat Ears',need:4},
+    {id:'cloud',uk:'Хмаринка',en:'Cloud',need:7},
+    {id:'ice',uk:'Крига',en:'Ice',need:11},
+    {id:'swirl',uk:'Вихор',en:'Whirlwind',need:16},
+    {id:'wings',uk:'Крила',en:'Wings',need:['streak',1]},
+    {id:'horns',uk:'Роги',en:'Horns',need:['clean',2]},
+    {id:'fire',uk:'Полум’я',en:'Fire',need:['kills',2]},
+    {id:'bolts',uk:'Блискавки',en:'Lightning',need:['online',2]},
+    {id:'owl',uk:'Пір’я Сови',en:'Owl Feathers',need:['games',2]},
+    {id:'crown',uk:'Корона',en:'Crown',need:['expert',2]}
+  ],
+  // public/looks/bg-<id>.webp
+  banner:[
+    {id:'',uk:'Без фону',en:'No background'},
+    {id:'sunset',uk:'Захід сонця',en:'Sunset'},
+    {id:'aqueduct',uk:'Акведук',en:'Aqueduct',need:3},
+    {id:'vortex',uk:'Фіолетовий вир',en:'Violet Vortex',need:6},
+    {id:'maple',uk:'Червоний клен',en:'Red Maple',need:9},
+    {id:'gate',uk:'Брама',en:'The Gate',need:13},
+    {id:'rift',uk:'Розлом',en:'The Rift',need:['online',1]},
+    {id:'storm',uk:'Гроза',en:'Thunderstorm',need:['streak',2]},
+    {id:'frost',uk:'Удар Інію',en:'Frost Strike',need:['wins',2]},
+    {id:'tornado',uk:'Погляд бурі',en:'Eye of the Storm',need:['expert',1]}
+  ],
+  title:[
+    {id:'',uk:'Без титулу',en:'No title'},
+    {id:'new',uk:'Перша лінія',en:'First Line'},
+    {id:'pencil',uk:'Гострий олівець',en:'Sharp Pencil',need:4},
+    {id:'line',uk:'Тверда лінія',en:'Steady Line',need:8},
+    {id:'cool',uk:'Холодна голова',en:'Cool Head',need:12},
+    {id:'legend',uk:'Легенда Lineborn',en:'Lineborn Legend',need:20},
+    {id:'taste',uk:'Смак перемоги',en:'Taste of Victory',need:['wins',1]},
+    {id:'terror',uk:'Гроза столу',en:'Terror of the Table',need:['wins',3]},
+    {id:'finale',uk:'Фінал для Героїв',en:'Heroes’ Finale',need:['kills',3]},
+    {id:'arena',uk:'Душа арени',en:'Soul of the Arena',need:['online',3]},
+    {id:'scratch',uk:'Без подряпини',en:'Not a Scratch',need:['clean',1]},
+    {id:'disaster',uk:'Стихійне лихо',en:'Natural Disaster',need:['streak',3]},
+    {id:'grand',uk:'Рука гросмейстера',en:'Grandmaster’s Hand',need:['expert',3]},
+    {id:'seasoned',uk:'Стріляна картка',en:'Seasoned Card',need:['games',3]}
+  ],
+  // тло під чорно-білим портретом або літерою; '' — звичайне
+  color:[
+    {id:'',uk:'Звичайне',en:'Default',hex:''},
+    {id:'cream',uk:'Вершкове',en:'Cream',hex:'#f6e3bd'},
+    {id:'amber',uk:'Бурштинове',en:'Amber',hex:'#ffb347'},
+    {id:'coral',uk:'Коралове',en:'Coral',hex:'#ff8f8a'},
+    {id:'pink',uk:'Рожеве',en:'Pink',hex:'#f5a8dc'},
+    {id:'violet',uk:'Фіолетове',en:'Violet',hex:'#b49cff'},
+    {id:'sky',uk:'Блакитне',en:'Sky',hex:'#8fd0ff'},
+    {id:'mint',uk:'М’ятне',en:'Mint',hex:'#7ff0dc'},
+    {id:'grass',uk:'Зелене',en:'Green',hex:'#a9dd72'}
+  ]
+};
+const find=(kind,id)=>looks[kind].find(x=>x.id===(id||''))||null;
+const best=p=>Math.max(p.best??0,p.xp);
+const open=(p,item)=>!item.need||(Array.isArray(item.need)?tier(p,item.need[0])>=item.need[1]:level(best(p)).n>=item.need);
+// Усе, що гравець уже отримав (без того, що є в усіх): порівнявши списки до й після партії, гра показує нове
+const earned=p=>Object.entries(looks).flatMap(([kind,list])=>list.filter(x=>x.need&&open(p,x)).map(x=>({kind,...x})));
+// До трьох значків на профілі: обрані гравцем, а якщо не обирав — найвищі зі здобутих
+function badges(p){
+  const have=awards.filter(a=>tier(p,a.id)),mine=(p.look?.badges||[]).map(id=>have.find(a=>a.id===id)).filter(Boolean);
+  return (p.look?.badges?mine:[...have].sort((a,b)=>tier(p,b.id)-tier(p,a.id))).slice(0,3).map(a=>a.id);
+}
+// Перевіряє зміни оформлення й повертає нове {avatar, look}. heroes — ключі Героїв-карток
+function dress(p,change,heroes){
+  const look={...p.look};let avatar=p.avatar;
+  for(const [kind,id] of Object.entries(change)){
+    if(kind==='badges'){
+      if(id!==null&&(!Array.isArray(id)||id.length>3||new Set(id).size!==id.length||id.some(b=>!awards.some(a=>a.id===b)||!tier(p,b))))throw Error('Цей значок ще не здобуто.');
+      if(id===null)delete look.badges;else look.badges=id;
+      continue;
+    }
+    if(!Object.hasOwn(looks,kind)||typeof id!=='string')throw Error('Некоректний запит.');
+    if(kind==='avatar'&&(id===''||heroes.includes(id))){avatar=id;continue;}
+    const item=find(kind,id);if(!item)throw Error('Некоректний запит.');
+    if(!open(p,item))throw Error('Це ще не відкрито.');
+    if(kind==='avatar')avatar=id;else if(id)look[kind]=id;else delete look[kind];
+  }
+  return {avatar,look};
+}
+
+return {WIN,LOSS,points,level,awards,count,tier,looks,find,best,open,earned,badges,dress};})();

@@ -4,7 +4,7 @@ html body #mainMenu .game-update{position:absolute;top:20px;right:clamp(16px,4vw
 
 html body #mainMenu .game-update strong{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
 html body #mainMenu .game-update span{font-size:16px;font-weight:800}
-html:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t#u#v#w#x#y#z) body #mainMenu .game-update button{margin:0;padding:8px 0!important;min-width:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;color:var(--amber)!important;font:900 26px/1.2 var(--display)!important;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;transform:none!important;transition:color .15s ease-out!important}
+html:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t#u#v#w#x#y#z) body #mainMenu .game-update button{margin:0;padding:8px 0!important;min-width:0;background:none!important;border:0!important;box-shadow:none!important;cursor:var(--cursor-hand);color:var(--amber)!important;font:900 26px/1.2 var(--display)!important;text-shadow:0 1px 3px #0a1040e6,0 2px 10px #0a1040b3!important;transform:none!important;transition:color .15s ease-out!important}
 
 html:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t#u#v#w#x#y#z) body #mainMenu .game-update button:focus-visible{outline:none!important;color:#fff!important}
 @media (hover:hover) and (pointer:fine){html:not(#a#b#c#d#e#f#g#h#i#j#k#l#m#n#o#p#q#r#s#t#u#v#w#x#y#z) body #mainMenu .game-update button:hover{color:#fff!important}}

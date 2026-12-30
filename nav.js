@@ -7,15 +7,15 @@
  let pending=null;
  const TEXT={
   match:['Вийти в головне меню?','Поточну гру буде завершено. Прогрес не зберігається.','Залишитись у грі'],
-  online:['Вийти з онлайн-партії?','Партія не зникне: повернутися можна за тим самим кодом кімнати. Якщо не ходити 3 хвилини, суперник зможе забрати перемогу.','Залишитись у грі'],
-  waiting:['Вийти з кімнати?','Кімната не зникне: повернутися можна за тим самим кодом.','Залишитись'],
+  online:['Вийти з онлайн-партії?','Партія не зникне: повернутися можна у вікні «Онлайн». Якщо не ходити 3 хвилини, суперник зможе забрати перемогу.','Залишитись у грі'],
   app:['Закрити Lineborn?','Гру буде закрито повністю.','Залишитись']
  };
  function confirmExit(kind,action){
-  const [title,text,stay]=TEXT[kind];dlg.querySelector('h2').textContent=title;dlg.querySelector('p').textContent=text;$('exitStay').textContent=stay;$('exitSurrender').hidden=kind!=='online';
+  const [title,text,stay]=TEXT[kind],lose=kind==='match'&&LBPoints.atStake(),give=kind==='online'&&LBAccount.profile&&phaseState?.cycles>=1;
+  dlg.querySelector('h2').textContent=title;dlg.querySelector('p').textContent=lose?'Партія зарахується як поразка: −50 очок.':give?text+' Здатися — це поразка й −50 очок.':text;$('exitStay').textContent=stay;$('exitSurrender').hidden=kind!=='online';
   pending=action;if(!dlg.open)dlg.showModal();dlg.tabIndex=-1;dlg.focus();/* щоб «Залишитись» не підсвічувалась одразу при відкритті */
  }
- function ask(action){if(!gameOpen()||phaseState?.outcome){action();return;}confirmExit(!roomId?'match':roomJoined?'online':'waiting',action);} // партію завершено — питати нема про що
+ function ask(action){if(!gameOpen()||phaseState?.outcome){action();return;}confirmExit(roomId?'online':'match',()=>{LBPoints.abandon();action();});} // партію завершено — питати нема про що
  $('exitStay').onclick=()=>{pending=null;dlg.close();};
  $('exitLeave').onclick=()=>{const a=pending;pending=null;LBWindows.closeAll();if(a)a();};
  $('exitSurrender').onclick=()=>{pending=null;LBWindows.closeAll();sendAction({type:'surrender'});};

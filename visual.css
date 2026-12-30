@@ -80,7 +80,7 @@ html body .rest-weapon>span{overflow-wrap:normal;text-align:center;font-size:min
 
 /* список знищених карток противника відкривається з його смітника */
 
-html body .opponent .pile[role=button]{cursor:pointer}
+html body .opponent .pile[role=button]{cursor:var(--cursor-hand)}
 html body .pile-top{text-align:center} /* у противника смітник — не кнопка, тож напис у два рядки сам не центрується */
 html:not(#_v) body #gameView .fit-content .pile-top>strong{font-size:min(1em,calc((var(--card-w) - 10px) / var(--word,8) / .68))!important} /* довга назва («Душеносець») не вилазить за рамку Смітника */
 

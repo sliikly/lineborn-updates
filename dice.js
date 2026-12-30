@@ -56,7 +56,7 @@ window.LBDice=(function(){
  const baseRender=render;render=function(){if(held||answered(pendingItemAttack())){held.render=true;return;}return baseRender.apply(this,arguments);};
  const baseRoom=applyRoom;applyRoom=function(data){
   if(held?.room&&data.revision<held.room.revision)return; // запізніла відповідь на старе опитування
-  if(held||waiting)window.roomLog=(data.log||[]).map(e=>({...e,text:String(e.text??'').replaceAll('Кремеч','Крімер').replaceAll('повне лікування','лікування')}));
+  if(held||waiting)window.roomLog=data.log||[];
   if(held||answered(data.pendingAttack)){held.room=data;return;}
   return baseRoom(data);
  };

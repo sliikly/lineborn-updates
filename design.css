@@ -94,7 +94,7 @@ aside,.panel{border-radius:8px}
 .release-new{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:700;animation:none}
 .release-notes h2 small{font-size:12px;font-weight:400;color:var(--ivory-dim);margin-left:6px}
 .release-older{margin-top:10px;border-top:1px solid var(--rule-soft);padding-top:6px}
-.release-older summary{cursor:pointer;color:var(--ivory-dim);font-size:13px;padding:3px 0}
+.release-older summary{cursor:var(--cursor-hand);color:var(--ivory-dim);font-size:13px;padding:3px 0}
 .release-older ul{margin-top:6px}
 
 /* ---------- targeting and drag ---------- */
@@ -127,7 +127,7 @@ b{color:var(--saffron)}
 #phaseNumber,.fit-content #phaseNumber{font-family:var(--display);font-size:20px;line-height:1;}
 
 /* logo returns to the menu */
-.header-logo{cursor:pointer;border-radius:4px;transition:opacity .15s var(--ease-out)}
+.header-logo{cursor:var(--cursor-hand);border-radius:4px;transition:opacity .15s var(--ease-out)}
 .header-logo:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.header-logo:hover{opacity:.8}}
 
@@ -160,7 +160,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:2
 
 /* focus ring is yellow everywhere (summary, inputs, links) */
 :focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
-summary{cursor:pointer;color:var(--ivory)}
+summary{cursor:var(--cursor-hand);color:var(--ivory)}
 summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:4px}
 details>summary{border:0}
 *{scrollbar-width:thin}

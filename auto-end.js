@@ -5,7 +5,7 @@
  const PAUSE=900,IDLE=1800; // щоб гравець побачив удар; відлік починається, коли закрито вікна й картка повернулась на місце. Без дій — довше: хід міг щойно початися
  let timer=0,quietFrom=0,idle=false,told=false;
  // Хід гравця, і ніхто нічого не вибирає: ні реакцію «Переворот», ні результат кубика, ні картку для Last Chance
- const ready=()=>!window.LBTutorial?.on()&&!!phaseState?.myTurn&&!phaseState.outcome&&!$('gameView').hidden&&!(roomId&&!roomJoined)&&!pendingItemAttack()&&!state.itemChoice&&!state.lastChanceCard&&!enemyNow()?.lastChanceCard;
+ const ready=()=>!window.LBTutorial?.on()&&!!phaseState?.myTurn&&!phaseState.outcome&&!$('gameView').hidden&&!pendingItemAttack()&&!state.itemChoice&&!state.lastChanceCard&&!enemyNow()?.lastChanceCard;
  const spent=()=>ready()&&(state.attackers?.length||0)>=LBRules.attackLimit(actionContext(),0);
 
  // ---------- що ще можна зробити ----------

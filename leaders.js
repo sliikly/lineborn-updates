@@ -1,6 +1,6 @@
-// «Топ гравців»: кнопка-кубок біля версії в головному меню. Усі зареєстровані за досвідом. Дані — сервер (supabase/functions/game, top), по 100 гравців за раз.
+// «Топ гравців»: кнопка-кубок біля версії в головному меню. Усі зареєстровані за очками; натиснеш на гравця — його профіль (profile.js). Дані — сервер (supabase/functions/game, top), по 100 гравців за раз.
 (function(){
- const A=window.LBAccount,{el,avatar}=window.LBProfile,T=(uk,en)=>window.LBLocale?.t(uk,en)??uk;
+ const A=window.LBAccount,P=window.LBProgress,L=window.LBLooks,{el,avatar,T}=L;
  const menuButton=el('button',{id:'leadersButton',type:'button',title:'Топ гравців','aria-label':'Топ гравців'}),news=document.getElementById('releaseNotes'),menu=news.parentElement,corner=el('div',{id:'menuCorner'},menuButton); // сюди ж nav.js додає «Вийти з гри»
  // іконка Tabler «trophy»
  menuButton.innerHTML=lineIcon('width="30" height="30"','<path d="M8 21h8M12 17v4M7 4h10M17 4v8a5 5 0 0 1-10 0V4"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/>');
@@ -34,12 +34,13 @@
   const me=p.nick===A.profile?.nick;
   return el('tr',{className:(me?'me ':'')+(i<3&&p.xp?'podium':'')},
    el('td',{className:'place',textContent:i+1}),
-   el('th',{scope:'row'},el('div',{className:'leader'},avatar(p,'small'),el('b',{textContent:p.nick}),me?el('small',{textContent:T('це ти','you')}):null)),
-   ...[A.level(p.xp).n,p.wins,p.games,p.xp].map(n=>el('td',{textContent:n.toLocaleString(T('uk-UA','en-GB'))})));
+   el('th',{scope:'row'},el('button',{type:'button',className:'leader profile-pick','aria-label':T('Профіль: ','Profile: ')+p.nick,onclick:()=>visit(p.nick)},avatar(p,'small'),el('span',{},el('b',{textContent:p.nick}),me||L.titleOf(p)?el('small',{textContent:[me?T('це ти','you'):'',L.titleOf(p)].filter(Boolean).join(' · ')}):null))),
+   ...[P.level(p.xp).n,p.wins,p.games,p.xp].map(n=>el('td',{textContent:n.toLocaleString(T('uk-UA','en-GB'))})));
  }
+ async function visit(nick){error='';try{await LBProfile.visit(nick);}catch(e){error=window.LBLocale?.translate(e.message)||e.message;draw();}}
  function draw(){
   title.textContent=T('Топ гравців','Top players');close.textContent=T('Закрити','Close');
-  const head=[T('Місце','Place'),T('Гравець','Player'),T('Рівень','Level'),T('Перемоги','Wins'),T('Партії','Games'),T('Досвід','XP')];
+  const head=[T('Місце','Place'),T('Гравець','Player'),T('Рівень','Level'),T('Перемоги','Wins'),T('Партії','Games'),T('Очки','Points')];
   const table=()=>el('table',{className:'profile-stats leaders'},el('thead',{},el('tr',{},...head.map(t=>el('th',{scope:'col',textContent:t})))),el('tbody',{},...players.map(row)));
   body.setAttribute('aria-busy',String(loading));
   body.replaceChildren(...[

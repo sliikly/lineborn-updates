@@ -34,7 +34,7 @@ function tile(deck){
  else if(ready)actions.append(button('Обрати',()=>choose(deck?.id||''),'win-main'));
  if(deck)actions.append(button('Редагувати',()=>editDeck(deck.id)));
  el.append(picture,name,state,actions);
- if(deck){const corner=make('div','deck-tile-corner'),copy=iconButton('copy','Зробити копію',()=>{LBDecks.copy(deck.id);renderDeckShelf();});if(!LBDecks.room()){copy.disabled=true;copy.title=FULL_SHELF;}corner.append(copy,iconButton('remove','Видалити колоду…',()=>removeDeck(deck.id)));el.append(corner);}
+ if(deck){const corner=make('div','deck-tile-corner'),copy=iconButton('copy','Зробити копію',()=>{LBDecks.copy(deck.id);renderDeckShelf();});copy.dataset.cursor='copy';if(!LBDecks.room()){copy.disabled=true;copy.title=FULL_SHELF;}corner.append(copy,iconButton('remove','Видалити колоду…',()=>removeDeck(deck.id)));el.append(corner);}
  return el;
 }
 window.renderDeckShelf=function(){

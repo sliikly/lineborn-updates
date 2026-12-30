@@ -12,10 +12,6 @@ html body dialog#leadersDialog .profile-main:not(#a#b#c#d#e#f#g#h#i#j#k#l){font-
 .leaders :is(.place,thead th:first-child){width:58px}
 .leaders :is(tbody th,thead th:nth-child(2)){text-align:left}
 .leaders .place{font-family:var(--display);font-weight:900;font-size:20px}
-.leaders .leader{display:flex;align-items:center;gap:12px;min-width:0}
-.leaders .leader b{overflow-wrap:anywhere;min-width:0;font-size:17px;font-weight:900}
-.leaders .leader small{white-space:nowrap;font-size:14px;font-weight:800}
 html body dialog#leadersDialog .leaders .podium .place{color:var(--amber)!important;font-size:26px}
-html body dialog#leadersDialog .leaders .podium .profile-avatar{border-color:var(--amber)}
 html body dialog#leadersDialog .leaders .me :is(.place,.leader b,.leader small,td){color:var(--orange)!important}
-@media (max-width:560px){.leaders :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}.leaders tbody th{width:100%}.leaders .leader{gap:8px}.leaders .profile-avatar.small{width:34px;height:34px}}
+@media (max-width:560px){.leaders :is(th,td):is(:nth-child(4),:nth-child(5)){display:none}.leaders tbody th{width:100%}}

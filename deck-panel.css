@@ -16,7 +16,7 @@ html body.collection-open #collectionView #deckPanel{
 /* ---------- шапка ---------- */
 #deckPanel .db-head{flex:0 0 auto;padding:16px 16px 12px;border-bottom:1px solid #ffffff1f}
 #deckPanel .db-top{display:flex;align-items:center;gap:10px}
-#deckPanel .db-link{background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;cursor:pointer}
+#deckPanel .db-link{background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;cursor:var(--cursor-hand)}
 
 #deckPanel .db-sheet-close{display:none;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font-size:26px;line-height:1;padding:0 6px!important}
 #deckPanel .db-stats{display:grid;gap:12px;margin-top:12px}
@@ -65,7 +65,7 @@ html body.collection-open #collectionView #deckPanel{
 #deckPanel .db-glyph{display:grid;place-items:center;background:#ffffff1a;color:#ffcf8f;font-size:18px;border-color:#ffffff40}
 #deckPanel[data-mode="visual"] .db-thumb{width:54px;height:54px;border-radius:10px}
 #deckPanel[data-mode="visual"] .db-row{padding:7px 6px}
-#deckPanel .db-name{min-width:0;display:grid;gap:2px;text-align:left;background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;padding:2px 0!important;color:#fff!important;cursor:pointer}
+#deckPanel .db-name{min-width:0;display:grid;gap:2px;text-align:left;background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;padding:2px 0!important;color:#fff!important;cursor:var(--cursor-hand)}
 html body.collection-open #collectionView #deckPanel .db-name:is(:hover,:focus-visible) .db-name-t{color:var(--amber)!important}
 html body.collection-open #collectionView #deckPanel .db-name.db-seek .db-name-t{color:var(--cyan)!important;transition:color 2s linear}
 #deckPanel .db-name-t{font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;}
@@ -81,7 +81,7 @@ html body.collection-open #collectionView #deckPanel .deck-controls button::befo
 /* ---------- футер ---------- */
 #deckPanel .db-foot{flex:0 0 auto;padding:12px 16px 14px;border-top:1px solid #ffffff1f;display:grid;gap:8px;position:relative}
 html body.collection-open #collectionView #deckPanel #saveDeck{width:100%;padding:12px 16px!important;}
-#deckPanel #saveDeck:disabled{border:2px solid #ffffff33!important;cursor:not-allowed;}
+#deckPanel #saveDeck:disabled{border:2px solid #ffffff33!important;cursor:var(--cursor-no);}
 #deckPanel .db-foot-row{display:flex;}
 #deckPanel .db-foot-row>button{line-height:1.2}
 #deckPanel .db-more{position:relative;flex:0 0 auto}

@@ -207,7 +207,8 @@ html body #mainMenu::before{
   left:50%;top:50%;width:min(760px,90vw);height:min(760px,100%);border-radius:50%;transform:translate(-50%,-50%);
   background:radial-gradient(closest-side,#0a1040b3 0,#0a104066 55%,#0a104000 100%)!important;
   box-shadow:none!important;backdrop-filter:none!important;}
-html body #mainMenu .menu-logo{filter:drop-shadow(0 3px 0 #0a1040) drop-shadow(0 10px 18px #0a1040b3)}
+/* м'яка темна пляма під логотипом; чорнильна тінь — у самому малюнку (menu-logo.js) */
+html body #mainMenu .menu-logo::before{content:"";position:absolute;inset:4% 12% -4%;background:radial-gradient(closest-side,#0a104073,#0a104000)}
 html body #mainMenu .menu-buttons{gap:clamp(2px,.8vh,8px)}
 html body #mainMenu .menu-buttons button{
   position:relative;padding:clamp(4px,.9vh,10px) 22px!important;font-size:clamp(22px,3.6vh,34px)!important;letter-spacing:.01em;
@@ -331,7 +332,7 @@ html body:has(#mainMenu:not([hidden])){background:transparent!important}
 
 /* новини: згортаються донизу до однієї смужки */
 
-html body #mainMenu .release-notes .release-toggle{display:flex;align-items:center;cursor:pointer;margin:0;user-select:none}
+html body #mainMenu .release-notes .release-toggle{display:flex;align-items:center;cursor:var(--cursor-hand);margin:0;user-select:none}
 html body #mainMenu .release-notes .release-toggle:focus-visible{outline-offset:4px;border-radius:6px}
 html body #mainMenu .release-notes .release-chev{flex:0 0 auto;transition:transform .4s cubic-bezier(.22,1,.36,1)}
 

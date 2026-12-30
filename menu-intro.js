@@ -2,7 +2,7 @@
 (function(){
  const menu=document.getElementById('mainMenu'),logo=menu?.querySelector('.menu-logo'),h1=menu?.querySelector('h1'),box=menu?.querySelector('.menu-buttons');
  if(!logo||!box||!menu.classList.contains('intro'))return;
- const label='Відкрити меню',alt=logo.alt;
+ const label='Відкрити меню',name=logo.getAttribute('aria-label');
  // offset* не враховують translate/scale, тож це справжні місця елементів у відкритому меню
  const mid=e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2];
  function place(){
@@ -15,7 +15,7 @@
  logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-label',label);box.inert=true;
  place();
  const show=()=>{place();requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('intro-ready')));};
- if(logo.complete)show();else{logo.addEventListener('load',show,{once:true});logo.addEventListener('error',show,{once:true});}
+ show();
 
  let opened=false;
  function open(){
@@ -23,10 +23,11 @@
   const byKey=document.activeElement===logo;
   place();ro.disconnect();
   document.removeEventListener('keydown',onKey);logo.removeEventListener('click',open);watch.disconnect();
-  logo.removeAttribute('role');logo.removeAttribute('tabindex');logo.removeAttribute('aria-label');logo.alt=alt;box.inert=false;
+  logo.setAttribute('role','img');logo.removeAttribute('tabindex');logo.setAttribute('aria-label',name);box.inert=false;
   menu.classList.add('intro-ready','intro-opening');menu.classList.remove('intro');
   if(byKey)box.querySelector('button:not([hidden])')?.focus();
   menu.classList.add('intro-done');
+  if(!menu.hidden)setTimeout(()=>window.LBLogo?.play(),140); // логотип іде на місце, і картки на ньому розкриваються (menu-logo.js)
   setTimeout(()=>menu.classList.remove('intro-ready','intro-opening'),1500); // далі працюють звичайні ефекти наведення
   // intro-done тримаємо, доки меню на екрані: інакше стара анімація появи кнопок зіграла б удруге
   const settle=()=>{if(!menu.hidden)return;menu.classList.remove('intro-opening','intro-done');end.disconnect();};

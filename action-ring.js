@@ -85,7 +85,7 @@ const actionRing=(function(){
   layer=make('div','ring-layer'+(still?' ring-still':''));layer.setAttribute('role','toolbar');layer.setAttribute('aria-label','Дії картки');box.append(layer);
   layer.append(make('i','ring-bridge'),...actions.map(a=>{
    const b=make('button',a.art?'ring-target':a.card?'ring-info':'');b.type='button';b.ring=a;b.innerHTML=(a.art?'<img src="'+a.art+'" alt="" draggable="false">':a.icon)+(a.badge?'<span class="ring-badge">'+a.badge+'</span>':'');
-   b.setAttribute('aria-label',a.card?a.card.name+'. '+a.lines.join(' '):a.label+(a.why?'. '+a.why:''));if(a.why)b.setAttribute('aria-disabled','true');
+   b.setAttribute('aria-label',a.card?a.card.name+'. '+a.lines.join(' '):a.label+(a.why?'. '+a.why:''));if(a.why)b.setAttribute('aria-disabled','true');if(a.cursor)b.dataset.cursor=a.cursor;
    b.onpointerdown=e=>{touch=e.pointerType==='touch';};b.onpointerenter=e=>{if(e.pointerType!=='touch')show(b);};b.onpointerleave=e=>{if(e.pointerType!=='touch'&&shown===b)hide();};
    b.onfocus=()=>{if(b.matches(':focus-visible'))show(b);};b.onblur=()=>{if(shown===b)hide();};
    // Пальцем: перший дотик показує підказку, другий виконує дію

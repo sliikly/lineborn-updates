@@ -135,7 +135,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 .opp-hand b{font-weight:900;}
 
 .opp-fly{background:url(backs/colab.png) center/100% 100% no-repeat;border:2px solid var(--ink);border-radius:6px;box-shadow:0 6px 12px #0006}
-.opponent .piles .card-pile{cursor:default}
+.opponent .piles .card-pile{cursor:var(--cursor)}
 
 /* deck: the top card sits right on the stack; hover = spinning hop */
 .card-pile[data-back]{perspective:700px}
@@ -164,7 +164,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 .rules-tools{display:flex;gap:8px;margin:0 0 12px}
 .rules-tools button{padding:6px 12px;font-size:14px}
 .rules-doc details.rule-sec{margin:0 0 12px;background:var(--graphite-2);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);overflow:hidden}
-.rules-doc details.rule-sec>summary{cursor:pointer;list-style:none;padding:12px 16px;font-family:var(--display);font-size:18px;font-weight:900;display:flex;align-items:center;gap:10px}
+.rules-doc details.rule-sec>summary{cursor:var(--cursor-hand);list-style:none;padding:12px 16px;font-family:var(--display);font-size:18px;font-weight:900;display:flex;align-items:center;gap:10px}
 .rules-doc details.rule-sec>summary::-webkit-details-marker{display:none}
 .rules-doc details.rule-sec>summary::before{content:"▶";font-size:12px;transition:transform .2s var(--ease-out)}
 .rules-doc details.rule-sec[open]>summary::before{transform:rotate(90deg)}

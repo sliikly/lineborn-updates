@@ -1,5 +1,5 @@
 // «Обери режим» за кнопкою «Грати»: одна плашка, поділена блискавками на три режими зі своїми краєвидами, — бот, онлайн, сюжет (скоро); під ними навчальна гра.
-// Режим під курсором розширюється й розсуває сусідів. Самі режими запускають coin.js, online.js і tutorial.js. Вигляд — unify.css, телефон — phone.css.
+// Режим під курсором розширюється й розсуває сусідів, а його краєвид оживає (відео). Самі режими запускають coin.js, online.js і tutorial.js. Вигляд — unify.css, телефон — phone.css.
 (function(){
  const dlg=$('modeDialog'),stage=dlg.querySelector('.mode-stage');
 
@@ -55,12 +55,33 @@
   const done=at.every((x,i)=>Math.abs(x-goal[i])<.15&&Math.abs(speed[i])<2);if(done){at=[...goal];speed=[0,0];}
   paint();frame=done?0:requestAnimationFrame(tick);
  }
+ // Відео з'являється поверх картинки лише в режимі під курсором; картинка — його перший кадр, тому переходу не видно.
+ // Елементи створюємо, коли вікно відкрили вперше, і лише там, де є курсор: на телефоні відео не вантажиться
+ const mouse=matchMedia('(hover:hover) and (pointer:fine)'),FADE=450;
+ function addVideos(){
+  if(!mouse.matches||MODES.botGame.video)return;
+  for(const m of Object.values(MODES)){
+   const v=m.video=make('video'),src=m.art.replace('.webp','.mp4');
+   v.muted=v.loop=v.playsInline=true;v.preload='auto';v.tabIndex=-1;v.src=''+src;m.view.append(v);
+  }
+ }
+ function play(id,on,instant){
+  const {video:v,view}=MODES[id],m=MODES[id];if(!v)return;
+  if(on){
+   clearTimeout(m.timer);m.timer=0;
+   v.play().then(()=>{if(picked===id)view.classList.add('live');}).catch(()=>{}); // показуємо, коли відео справді пішло
+  }else if(!v.paused||view.classList.contains('live')){
+   view.classList.remove('live');
+   const rest=()=>{m.timer=0;v.pause();v.currentTime=0;}; // спершу згасає, тоді повертається на перший кадр
+   clearTimeout(m.timer);if(instant)rest();else m.timer=setTimeout(rest,FADE);
+  }
+ }
  function pick(id,instant=false){
   picked=id;goal=id?[...MODES[id].push]:[0,0];
   for(const [key,m] of Object.entries(MODES)){
    // Обраний режим ловить курсор і там, де був, і там, куди розширився, — інакше біля зубців вибір перескакував би сам
    const rest=shapeOf(key,[0,0]),wide=key===id?shapeOf(key,goal):null;
-   m.hit.style.clipPath=clip(wide?[...rest,rest[0],...wide,wide[0]]:rest);m.button.classList.toggle('picked',key===id);
+   m.hit.style.clipPath=clip(wide?[...rest,rest[0],...wide,wide[0]]:rest);m.button.classList.toggle('picked',key===id);play(key,key===id,instant);
   }
   if(instant||motionReduced.matches){cancelAnimationFrame(frame);frame=0;at=[...goal];speed=[0,0];paint();}
   else if(!frame){last=performance.now();frame=requestAnimationFrame(tick);}
@@ -73,7 +94,8 @@
   button.addEventListener('blur',()=>{if(picked===id)pick(null);});
  }
 
- $('playButton').onclick=()=>{dlg.showModal();pick(null,true);};
+ $('playButton').onclick=()=>{addVideos();dlg.showModal();pick(null,true);};
+ dlg.addEventListener('close',()=>pick(null,true));
  $('modeClose').onclick=()=>dlg.close();
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();}); // вікно на весь екран, тож «клік поруч» — це клік повз панелі
  // Режим обрано: вікно закриваємо до того, як режим відкриє своє

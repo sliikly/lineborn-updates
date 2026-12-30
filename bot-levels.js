@@ -61,7 +61,8 @@
  show();
 
  const begin=startCoinMatch;
- startCoinMatch=()=>{playing=level;begin();};
+ startCoinMatch=()=>{window.LBPoints?.abandon();playing=level;begin();}; // нова партія замість незавершеної: та зараховується як поразка (points.js)
+ window.LBBotLevel={get playing(){return playing;}};
 
  // Якщо «мозок» помилився, партія не зависає: бот робить найпростішу дозволену дію
  function plainMove(m){

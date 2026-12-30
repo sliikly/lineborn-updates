@@ -105,11 +105,5 @@ document.addEventListener('lineborn-language-change',()=>{catalogCards.clear();i
 const collectionStartTest=$('startGame').onclick;
 $('startGame').onclick=()=>{reset();collectionStartTest();};
 
-const activeDeckNote=document.createElement('p');$('onlineDialog').append(activeDeckNote);
-function updateActiveDeckNote(){
- const deck=LBDecks.chosen(),name=make('span','',deck?.name);name.dataset.noTranslate='';
- activeDeckNote.replaceChildren(...(deck?['Твоя колода: ',name,LBDecks.playing()?' · 50 карток.':' — неповна, тому гратимеш стандартною. Доповни її в Колекції.']:['Твоя колода: стандартна · 50 карток. Власну можна скласти у Колекції.']));
-}
-updateActiveDeckNote();const collectionOpenOnline=$('onlineButton').onclick;
-$('onlineButton').onclick=()=>{updateActiveDeckNote();collectionOpenOnline();};
+
 

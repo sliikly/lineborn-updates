@@ -4,7 +4,7 @@ const itemWait=document.createElement('div');itemWait.id='itemWait';itemWait.hid
 let itemDialogKey='';
 function pendingItemAttack(){return roomId?window.itemPending:testMatch.pendingAttack;}
 function itemSend(a){itemDialog.close();itemDialogKey='';return doAction(a);}
-function itemUsable(id){return state.hand.includes(id)&&info(id).type==='item'&&info(id).itemEffect!=='redirect'&&phaseState.myTurn&&!phaseState.outcome&&!pendingItemAttack()&&!state.itemChoice&&(!roomId||roomJoined);}
+function itemUsable(id){return state.hand.includes(id)&&info(id).type==='item'&&info(id).itemEffect!=='redirect'&&phaseState.myTurn&&!phaseState.outcome&&!pendingItemAttack()&&!state.itemChoice;}
 // Item можна кинути на поле (тоді гра спитає, на кого) або одразу на свого Героя
 function itemDragChoices(c){
  const field=document.querySelector('.arena');if(!itemUsable(c.id)||!field)return [];

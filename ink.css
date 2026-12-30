@@ -214,12 +214,12 @@ html body .rules-doc .rule-steps>li::before,html body .rules-doc .rule-steps>li:
 html body #rulesDialog>details>summary{display:none!important}
 
 /* галочки: іконки Tabler — square (вимкнено) і square-check (увімкнено) замість системних прапорців */
-html body input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:26px!important;height:26px!important;flex:0 0 26px;margin:0;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;cursor:pointer;
+html body input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:26px!important;height:26px!important;flex:0 0 26px;margin:0;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;cursor:var(--cursor-hand);
   background:#ffffffb3!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3C/svg%3E") center/contain no-repeat;transition:background-color .15s,transform .15s var(--ease-out)}
 html body input[type="checkbox"]:checked{background:var(--cyan)!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3Cpath d='M9 12l2 2l4 -4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3Cpath d='M9 12l2 2l4 -4'/%3E%3C/svg%3E")}
 @media (hover:hover) and (pointer:fine){html body input[type="checkbox"]:not(:disabled):hover{background:#fff!important;transform:scale(1.08)}html body input[type="checkbox"]:checked:not(:disabled):hover{background:#a8fff7!important}}
 html body input[type="checkbox"]:focus-visible{background:#fff!important}
-html body input[type="checkbox"]:disabled{opacity:.4;cursor:default}
+html body input[type="checkbox"]:disabled{opacity:.4;cursor:var(--cursor-no)}
 
 /* панель колоди в колекції — нерухоме вікно на одному місці праворуч (не їде зі сторінкою) */
 @media (min-width:621px){
@@ -329,7 +329,7 @@ html body #settingsDialog .setting-select select::picker(select){
 html body #settingsDialog .setting-select select:open::picker(select){opacity:1;translate:0 0}
 @starting-style{html body #settingsDialog .setting-select select:open::picker(select){opacity:0;translate:0 6px}}
 html body #settingsDialog .setting-select option{
-  display:flex;align-items:center;min-height:36px;padding:0 8px;border-radius:7px;background:transparent;color:#fff;font-weight:700;cursor:pointer;outline:none}
+  display:flex;align-items:center;min-height:36px;padding:0 8px;border-radius:7px;background:transparent;color:#fff;font-weight:700;cursor:var(--cursor-hand);outline:none}
 html body #settingsDialog .setting-select option::checkmark{display:none}
 html body #settingsDialog .setting-select option:is(:hover,:focus-visible){background:#ffffff24}
 html body #settingsDialog .setting-select option:checked{color:var(--amber)}

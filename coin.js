@@ -27,6 +27,7 @@ function openCoin(){
  if(coinFromGame){clearTimeout(botTimer);botTimer=null;}else{stopBot();menuOpen();}
  $('coinCancel').textContent=coinFromGame?'Повернутися до гри':'До меню';coinDialog.classList.remove('coin-online');
  coinReady(true,'Вгадаєш сторону монети — починаєш ти, інакше — бот.','Обидві сторони мають шанс 50%.');
+ if(coinFromGame&&window.LBPoints?.atStake())$('coinResult').textContent='Нова партія зарахує поточну як поразку: −50 очок.';
  coinDialog.showModal();
 }
 function tossCoin(choice){
@@ -70,7 +71,7 @@ function onlineCoin(data){
    onlineToss={data:null};coinDialog.classList.add('coin-online');$('coinCancel').textContent='До меню';
    if(data.toss.mine)coinReady(true,'Вгадаєш сторону монети — починаєш ти, інакше — суперник.','Обидві сторони мають шанс 50%.');
    else coinReady(false,'Монету кидає суперник. Вгадає сторону — починає він, інакше — ти.','Чекаємо на вибір суперника…');
-   clearTargeting();if(!coinDialog.open)coinDialog.showModal();
+   LBPoints.versus(data);clearTargeting();if(!coinDialog.open)coinDialog.showModal();
   }
   return false;
  }
@@ -91,7 +92,7 @@ async function tossOnline(choice){
  if(onlineToss!==toss||toss.data)return;
  coinDialog.querySelectorAll('[data-side]').forEach(b=>b.disabled=false);$('coinResult').textContent=$('status').textContent; // не вдалося надіслати: можна обрати ще раз
 }
-function closeOnlineCoin(){if(!onlineToss)return;onlineToss=null;coinRun++;coin3d.reset('Joop');coinDialog.close();}
+function closeOnlineCoin(){if(!onlineToss)return;onlineToss=null;LBPoints.versus(null);coinRun++;coin3d.reset('Joop');coinDialog.close();}
 function startOnlineMatch(){const data=onlineToss?.data;closeOnlineCoin();if(data){applyRoom(data);say(coinLog);}}
 coinDialog.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>tossCoin(Number(b.dataset.side)));
 // Партія з ботом; рівень бота додає bot-levels.js

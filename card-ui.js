@@ -12,7 +12,7 @@ function smallMenu(anchor,title,description,actions,preferredSide='auto',card=nu
  weaponPopup.hidden=false;placeWeaponPopup();
 }
 const aboutHero=id=>(info(id).lives?'Життів: '+(state.effects?.[id]?.lives??info(id).lives)+'. Кожне нове життя має 35 ХП; один удар забирає максимум одне життя. ':'')+(info(id).heroTypes?'Тип: '+info(id).heroTypes.join(' / ')+'. ':'');
-// Дії Героя на полі: кожна — кружечок (action-ring.js). why — чому зараз не можна
+// Дії Героя на полі: кожна — кружечок (action-ring.js). why — чому зараз не можна, cursor — вигляд курсора над ним (cursors.css)
 function heroCircles(id,place){
  const weapon=state.field['weapon'+place.slice(-1)],targets=targetsNow(),bonus=heroBonusOf(id),penalty=state.restVisits?.[id]?15:5,list=[];
  if(bonus)list.push({icon:bonusGlyph(info(id).heroBonus),label:'Застосувати БГ «'+bonus.name+'»',text:bonus.text,why:heroBonusBan(id,place),run:()=>startHeroBonus(id,place)});
@@ -33,6 +33,7 @@ const abilityCircles={
  upgrade:['upgrade','БЗ · Підвищити ХП і зцілити Героя'],heal:['heal','БЗ · Повністю зцілити Героя'],extraLife:['hearts','БЗ · Додати 1 життя'],drawTwo:['cards','БЗ · Взяти до 2 карток'],pickaxeSweep:['pick','БЗ · Ударити всіх Героїв'],
  burst:['target'],coinStrike:['coin'],coinBoost:['coin'],multiCoinStrike:['coin'],clawStrike:['paw'],windStrike:['wind'],fireStrike:['flame'],diceStrike:['dice'],fearEye:['eye']
 };
+const abilityCursors={freeze:'freeze',upgrade:'heal',heal:'heal',extraLife:'heal',pickaxeSweep:'attack'};
 const selfAbilities=['upgrade','heal','extraLife','drawTwo','pickaxeSweep'];
 const usesLeft=(id,c=info(id))=>c.bonusUses?'Залишилось використань: '+Math.max(0,c.bonusUses-(state.usedBonuses||[]).filter(x=>x===id).length)+'.':'';
 function aboutWeapon(id){const c=info(id);return ['БЗ: '+c.bonus,('Герой: '+c.bond+(/[?.]$/.test(c.bond)?'':'.')+' '+usesLeft(id)).trim()];}
@@ -72,7 +73,7 @@ function weaponCircles(id,place){
  const {ability}=info(id),prepare=LBRules.attackBonus(ability),[icon,label]=abilityCircles[ability]||[];
  return [{
   icon:ability==='sleep'?bonusGlyph('dream'):ability==='shock'?bonusGlyph('shock'):ringIcon(icon||'target'),badge:prepare?ringIcon('swords'):'',
-  label:prepare?'Підготувати БЗ до атаки':label||'БЗ · Активувати здібність',text:info(id).bonus,why:weaponBan(id,place),
+  label:prepare?'Підготувати БЗ до атаки':label||'БЗ · Активувати здібність',text:info(id).bonus,cursor:prepare?'attack':abilityCursors[ability],why:weaponBan(id,place),
   run:()=>{if(ability==='fireStrike')beginFireTargetSelection(place,id);else if(prepare)armBurst(place,id);else if(selfAbilities.includes(ability))doAction({type:'bonus',zone:place});else chooseMode('bonus',place,id);}
  }];
 }
@@ -82,13 +83,13 @@ function handCircles(id,place){
  const c=info(id),list=[],drop={type:'discard',id};
  if(c.type==='item'){
   const wait=c.itemEffect==='redirect';
-  list.push({icon:ringIcon(heroItems[c.itemEffect]?.[0]||itemIcons[c.itemEffect]||'sparkles'),label:'Використати Item',text:c.description,why:wait?'Чекає на атаку противника':itemUsable(id)?'':'Зараз ця дія недоступна.',run:()=>startItem(id)});
+  list.push({icon:ringIcon(heroItems[c.itemEffect]?.[0]||itemIcons[c.itemEffect]||'sparkles'),label:'Використати Item',cursor:'play',text:c.description,why:wait?'Чекає на атаку противника':itemUsable(id)?'':'Зараз ця дія недоступна.',run:()=>startItem(id)});
  }else{
   const own=zones.filter(z=>z.startsWith(c.type)),free=own.filter(z=>!state.field[z]),fits=zone=>canDo({type:'play',id,zone});
   const main=c.type==='hero'?(c.hp>=110?free.filter(z=>z==='hero0'):free.filter(z=>z!=='hero0')):free; // причину кажемо про місце, яке картці підходить
-  list.push({icon:ringIcon('place'),label:'Обрати місце на полі',why:own.some(fits)?'':whyNot({type:'play',id,zone:main[0]||own.at(-1)}),run:()=>select(id)});
+  list.push({icon:ringIcon('place'),label:'Обрати місце на полі',cursor:'play',why:own.some(fits)?'':whyNot({type:'play',id,zone:main[0]||own.at(-1)}),run:()=>select(id)});
  }
- if(place==='hand')list.push({icon:ringIcon('trash'),label:'Скинути в смітник',why:whyNot(drop),run:()=>doAction(drop)});
+ if(place==='hand')list.push({icon:ringIcon('trash'),label:'Скинути в смітник',cursor:'discard',why:whyNot(drop),run:()=>doAction(drop)});
  return list;
 }
 // Усі кружечки картки: спершу «i» з описом. У чужий хід діяти не можна, тож лишається тільки він
